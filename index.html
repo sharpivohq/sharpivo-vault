@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sharpivo AI — Builder Workflows &amp; Automation Vault</title>
+  <meta name="description" content="Free production-ready AI workflows, open-source SaaS alternatives, and automation blueprints. Copy-paste code & 1-click templates by Sharpivo.">
+  <link rel="icon" type="image/png" href="./assets/sharpivo_pfp.png">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #090A0F;
+      --bg-card: #13151C;
+      --bg-card-hover: #1A1D26;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-accent: rgba(229, 169, 60, 0.38);
+      --accent: #E5A93C;
+      --accent-glow: rgba(229, 169, 60, 0.22);
+      --text-main: #F4F4F5;
+      --text-muted: #A1A1AA;
+      --text-dim: #71717A;
+      --font-heading: 'Space Grotesk', system-ui, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      overflow-x: clip;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      max-width: 100%;
+    }
+
+    /* Ambient Background Glow */
+    .bg-glow-top {
+      position: absolute;
+      top: -150px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 800px;
+      height: 450px;
+      background: radial-gradient(circle, rgba(229, 169, 60, 0.08) 0%, rgba(9, 10, 15, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      min-width: 0;
+    }
+
+    main.container {
+      min-width: 0;
+    }
+
+    /* Header / Nav */
+    header {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: rgba(9, 10, 15, 0.85);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-pfp {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      object-fit: cover;
+    }
+
+    .brand-text h1 {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-text span {
+      color: var(--accent);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .social-btn {
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .social-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .social-icon {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 60px 0 40px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(229, 169, 60, 0.12);
+      border: 1px solid rgba(229, 169, 60, 0.35);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 20px;
+    }
+
+    .hero-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .hero h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto 32px;
+    }
+
+    /* Lead Capture Box */
+    .lead-box {
+      background: linear-gradient(180deg, #1A1D26 0%, #0D0F15 100%);
+      border: 1px solid var(--border-accent);
+      border-radius: 16px;
+      padding: 24px 28px;
+      width: 100%;
+      max-width: 680px;
+      min-width: 0;
+      margin: 0 auto 50px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lead-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+
+    .lead-content h3 {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .lead-content p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .lead-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lead-input {
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: #090A0F;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .lead-input:focus {
+      border-color: var(--accent);
+    }
+
+    .lead-btn {
+      padding: 12px 24px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #090A0F;
+      border: none;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .lead-btn:hover {
+      background: #F2B94B;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 15px var(--accent-glow);
+    }
+
+    .lead-btn:disabled {
+      opacity: 0.7;
+      cursor: wait;
+      transform: none;
+    }
+
+    /* Filter & Search Bar */
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: min(260px, 100%);
+      width: 100%;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 16px 12px 42px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-glow);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      font-size: 1rem;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      max-width: 100%;
+      min-width: 0;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .pill {
+      padding: 8px 14px;
+      border-radius: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .pill:hover, .pill.active {
+      background: rgba(229, 169, 60, 0.12);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Workflow Cards Grid */
+    .vault-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-bottom: 60px;
+      min-width: 0;
+      width: 100%;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      transition: all 0.25s ease;
+      position: relative;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .card:hover {
+      border-color: var(--border-accent);
+      background: var(--bg-card-hover);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 14px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .card-meta {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .badge-cat {
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(229, 169, 60, 0.12);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-type {
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #1A1D26;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .badge-savings {
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      color: #38BDF8;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .card-title {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .card-desc {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 20px;
+    }
+
+    /* Code Snippet Box */
+    .snippet-box {
+      background: #07080C;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .snippet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      background: #0D0F15;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      flex-wrap: wrap;
+    }
+
+    .copy-btn {
+      padding: 5px 12px;
+      border-radius: 6px;
+      background: #1A1D26;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent);
+      color: #090A0F;
+      border-color: var(--accent);
+    }
+
+    .copy-btn.copied {
+      background: var(--accent);
+      color: #090A0F;
+    }
+
+    pre {
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    pre code {
+      display: block;
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: #E2E8F0;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+
+    :not(pre) > code {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    /* Table Styling for SaaS Matrix */
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 0.88rem;
+    }
+
+    .matrix-table th {
+      text-align: left;
+      padding: 10px 14px;
+      background: #0D0F15;
+      border-bottom: 2px solid var(--border);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .matrix-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .matrix-table tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .repo-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .repo-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Download Action Buttons */
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      background: #1A1D26;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .btn-action:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-primary-drop {
+      background: var(--accent);
+      color: #090A0F;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .btn-primary-drop:hover {
+      background: #F2B94B;
+      color: #090A0F;
+    }
+
+    .card.featured-drop {
+      border-color: rgba(229, 169, 60, 0.50);
+      box-shadow: 0 0 0 1px rgba(229, 169, 60, 0.20), 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .card.hash-target {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(229, 169, 60, 0.45), 0 16px 40px rgba(229, 169, 60, 0.14);
+    }
+
+    .drops-quicknav {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin: 0 0 20px;
+      padding: 12px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .drops-quicknav-label {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .drop-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #1A1D26;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .drop-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+      padding: 40px 0;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+
+    /* ManyChat Reminder Banner */
+    .dm-hint {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--accent);
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      .nav-inner { gap: 10px; }
+      .brand { min-width: 0; }
+      .brand-text h1 { font-size: 1.05rem; white-space: nowrap; }
+      .social-links { gap: 6px; flex-shrink: 0; }
+      .hero { padding: 40px 0 28px; }
+      .hero h2 { font-size: 1.75rem; }
+      .lead-box { padding: 20px 16px; }
+      .lead-form { flex-direction: column; }
+      .lead-btn { width: 100%; }
+      .card { padding: 18px 16px; }
+      .social-btn { padding: 8px; }
+      .social-btn span { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow-top"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <img src="./assets/sharpivo_pfp.png" alt="Sharpivo Logo" class="brand-pfp" onerror="this.style.display='none'">
+        <div class="brand-text">
+          <h1>SHARPIVO <span>AI</span></h1>
+        </div>
+      </a>
+      <div class="social-links">
+        <a href="https://youtube.com/@sharpivoai" target="_blank" rel="noopener" class="social-btn" aria-label="YouTube">
+          <svg class="social-icon" role="img" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          <span>YouTube</span>
+        </a>
+        <a href="https://instagram.com/sharpivoai" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram">
+          <svg class="social-icon" role="img" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>
+          <span>Instagram</span>
+        </a>
+        <a href="https://x.com/sharpivoai" target="_blank" rel="noopener" class="social-btn" aria-label="X">
+          <svg class="social-icon" role="img" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg>
+          <span>X</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        FREE BUILDER RESOURCE VAULT
+      </div>
+      <h2>Production AI Workflows &amp;<br>Open-Source Alternatives</h2>
+      <p>
+        Every tool, script, and prompt featured on <strong>@sharpivoai</strong>. Copy-paste code, download blueprints, and save 5+ hours every week.
+      </p>
+
+      <!-- Email Lead Capture -->
+      <div class="lead-box">
+        <div class="lead-content">
+          <h3>⚡️ The Sharpivo Dispatch</h3>
+          <p>Get 1 battle-tested AI workflow and automation blueprint delivered to your inbox every Sunday. Zero fluff, 100% builder signal.</p>
+        </div>
+        <form class="lead-form" action="https://app.kit.com/forms/10267675/subscriptions" method="post" onsubmit="handleSubscribe(event)">
+          <input type="email" id="subscriber-email" name="email_address" class="lead-input" placeholder="Enter your email address..." required>
+          <button type="submit" class="lead-btn" id="sub-btn">Get Free Workflows →</button>
+        </form>
+        <div id="sub-message" style="display:none; color: var(--accent); font-size: 0.9rem; font-weight: 600;">
+          ✓ Success! Check your inbox to confirm your email and unlock The Sharpivo Dispatch.
+        </div>
+        <div id="sub-error" style="display:none; color: #F87171; font-size: 0.88rem; font-weight: 500;"></div>
+      </div>
+    </section>
+
+    <!-- Video Drops Quick-Jump Index -->
+    <div class="drops-quicknav" id="dropsQuickNav" style="display:none;">
+      <span class="drops-quicknav-label">🎬 LATEST VIDEO DROPS:</span>
+      <div id="dropsQuickLinks" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
+    </div>
+
+    <!-- Controls: Search & Category Filter -->
+    <div class="controls">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search tools &amp; videos (e.g. photoshop, flow, antigravity)..." oninput="filterWorkflows()">
+      </div>
+      <div class="filter-pills" id="filterPills">
+        <button class="pill active" id="allPill" onclick="setCategory('all', this)">All</button>
+      </div>
+    </div>
+
+    <!-- Workflow Cards Directory -->
+    <div class="vault-grid" id="vaultGrid">
+      <!-- Dynamic Video Drops from data/drops.json are rendered here -->
+      <div id="dynamicDropsAnchor" style="display:contents;"></div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>Sharpivo AI</strong> — Practical AI Workflows &amp; Tool Arbitrage.
+      </div>
+      <div class="dm-hint">
+        💡 Watching on Instagram or YouTube? Comment <strong>"FLOW"</strong> on any Reel or Short to get templates sent directly to your DMs.
+      </div>
+      <div>
+        &copy; 2026 Sharpivo Studio. All rights reserved. Built for builders.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderDropCard(drop, isLatest) {
+      const linksHtml = (drop.links || []).map(l => `
+        <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener" class="btn-action ${l.primary ? 'btn-primary-drop' : ''}">
+          ${escapeHtml(l.label)}
+        </a>
+      `).join('');
+
+      const promptsHtml = (drop.prompts || []).map((p, idx) => {
+        const pid = `dropPrompt_${drop.slug}_${idx}`;
+        return `
+          <div class="snippet-box" style="margin-bottom: 12px;">
+            <div class="snippet-header">
+              <span>${escapeHtml(p.title)}</span>
+              <button class="copy-btn" onclick="copyCode('${pid}', this)">
+                <span>Copy</span>
+              </button>
+            </div>
+            <pre><code id="${pid}">${escapeHtml(p.code)}</code></pre>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="card ${isLatest ? 'featured-drop' : ''}" id="${escapeHtml(drop.slug)}" data-category="${escapeHtml(drop.category || 'desktop-ai')}" data-keywords="${escapeHtml(drop.keywords || '')}">
+          <div class="card-header">
+            <div class="card-meta">
+              ${isLatest ? '<span class="badge-cat" style="background:var(--accent);color:#090A0F;">🔥 Latest Reel</span>' : ''}
+              <span class="badge-cat">${escapeHtml(drop.badgeCat || 'Video Drop')}</span>
+              <span class="badge-type">${escapeHtml(drop.badgeType || ('Video #' + drop.postNumber))}</span>
+              ${drop.badgeSavings ? `<span class="badge-savings">${escapeHtml(drop.badgeSavings)}</span>` : ''}
+            </div>
+            <button class="copy-btn" onclick="copyShareLink('${escapeHtml(drop.slug)}', this)">Copy Direct Link</button>
+          </div>
+          <h3 class="card-title">${escapeHtml(drop.title)}</h3>
+          <p class="card-desc">${escapeHtml(drop.summary)}</p>
+          ${linksHtml ? `<div style="display:flex; gap:12px; margin-bottom:16px; flex-wrap:wrap;">${linksHtml}</div>` : ''}
+          ${promptsHtml}
+          ${drop.quickRun ? `<div style="font-size:0.85rem; color:var(--text-dim);">⚡️ <strong>Quick Setup:</strong> ${escapeHtml(drop.quickRun)}</div>` : ''}
+        </div>
+      `;
+    }
+
+    function copyShareLink(slug, btn) {
+      const url = `${window.location.origin}${window.location.pathname}#${slug}`;
+      navigator.clipboard.writeText(url).then(() => {
+        const originalText = btn.innerText;
+        btn.innerText = 'Link Copied! ✓';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.innerText = originalText;
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    }
+
+    function highlightHashTarget() {
+      const slug = (window.location.hash || '').replace(/^#/, '').trim();
+      document.querySelectorAll('.card.hash-target').forEach(el => el.classList.remove('hash-target'));
+      if (!slug) return;
+      const target = document.getElementById(slug);
+      if (target && target.classList.contains('card')) {
+        target.classList.add('hash-target');
+        setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+      }
+    }
+
+    async function loadDrops() {
+      const fallbackDrops = [
+        {
+          slug: 'antigravity',
+          postNumber: 1,
+          category: 'desktop-ai',
+          badgeCat: 'Desktop AI',
+          badgeType: 'Video #1 Drop',
+          badgeSavings: 'Saves $20–$200/mo',
+          keywords: 'antigravity google claude desktop free app workspace gmail drive docs sheets calendar scheduled tasks voice mode remote control',
+          title: 'Google Antigravity App — Free Claude Desktop Alternative',
+          summary: 'Download the official Antigravity Desktop App ($0/mo Individual tier), drop in any folder, connect Notion/GitHub/Google Workspace in Marketplace, and automate morning email & Monday calendar briefs.',
+          links: [
+            { label: '⬇️ Download Antigravity App (antigravity.google)', url: 'https://antigravity.google/download', primary: true },
+            { label: '💰 View Free $0/mo Individual Tier', url: 'https://antigravity.google/pricing', primary: false }
+          ],
+          prompts: [
+            {
+              title: '1. Connect Google Workspace & Morning Brief (Scheduled Task)',
+              code: 'Go to Customizations → Marketplace → Add Google Docs, Sheets, Drive, Calendar & Gmail.\n\nPrompt to save as a Daily 8:30 AM Automation:\n"Read my unread Gmail from the last 12 hours, group urgent client replies vs newsletters, check today\'s Google Calendar events, and give me a 5-bullet morning brief."'
+            },
+            {
+              title: '2. Messy Folder Organizer + PDF to Google Sheet',
+              code: 'Open your Downloads or Client folder inside Antigravity App and run:\n"Read every PDF invoice in this folder, extract vendor, date, and total amount into a clean summary spreadsheet, and organize the PDFs into subfolders by month."'
+            }
+          ],
+          quickRun: 'Install Antigravity App → Open Customizations → Marketplace → Add Google Workspace & partner tools.'
+        }
+      ];
+
+      let drops = fallbackDrops;
+      try {
+        const res = await fetch('./data/drops.json', { cache: 'no-store' });
+        if (res.ok) {
+          const parsed = await res.json();
+          if (Array.isArray(parsed) && parsed.length > 0) drops = parsed;
+        }
+      } catch (_) {}
+
+      const anchor = document.getElementById('dynamicDropsAnchor');
+      const quickNav = document.getElementById('dropsQuickNav');
+      const quickLinks = document.getElementById('dropsQuickLinks');
+      if (anchor) {
+        anchor.innerHTML = drops.map((d, idx) => renderDropCard(d, idx === 0)).join('');
+      }
+      if (quickNav && quickLinks && drops.length > 0) {
+        quickLinks.innerHTML = drops.map((d, idx) => `
+          <a href="#${escapeHtml(d.slug)}" class="drop-chip">
+            ${idx === 0 ? '🔥' : '#' + d.postNumber} ${escapeHtml(d.slug.replace(/-/g, ' '))}
+          </a>
+        `).join('');
+        quickNav.style.display = 'flex';
+      }
+
+      const filterPills = document.getElementById('filterPills');
+      if (filterPills) {
+        const categories = [];
+        const seen = new Set();
+        drops.forEach(d => {
+          const cat = d.category || 'desktop-ai';
+          if (!seen.has(cat)) {
+            seen.add(cat);
+            categories.push({ id: cat, label: d.badgeCat || cat });
+          }
+        });
+        filterPills.innerHTML = [
+          `<button class="pill active" id="allPill" onclick="setCategory('all', this)">All (${drops.length})</button>`,
+          ...categories.map(c => `<button class="pill" onclick="setCategory('${escapeHtml(c.id)}', this)">${escapeHtml(c.label)}</button>`)
+        ].join('');
+      }
+      highlightHashTarget();
+    }
+
+    window.addEventListener('hashchange', highlightHashTarget);
+    document.addEventListener('DOMContentLoaded', loadDrops);
+
+    let activeCategory = 'all';
+
+    function setCategory(cat, el) {
+      activeCategory = cat;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      filterWorkflows();
+    }
+
+    function filterWorkflows() {
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      const cards = document.querySelectorAll('#vaultGrid .card');
+
+      cards.forEach(card => {
+        const cat = card.getAttribute('data-category');
+        const keywords = card.getAttribute('data-keywords') || '';
+        const title = card.querySelector('.card-title').innerText.toLowerCase();
+        const desc = card.querySelector('.card-desc').innerText.toLowerCase();
+
+        const matchesCategory = (activeCategory === 'all' || cat === activeCategory);
+        const matchesQuery = !query || title.includes(query) || desc.includes(query) || keywords.includes(query);
+
+        if (matchesCategory && matchesQuery) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function copyCode(elementId, btn) {
+      const code = document.getElementById(elementId).innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const originalText = btn.innerText;
+        btn.innerText = 'Copied! ✓';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.innerText = originalText;
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    }
+
+    async function handleSubscribe(e) {
+      e.preventDefault();
+      const form = e.target;
+      const emailInput = document.getElementById('subscriber-email');
+      const btn = document.getElementById('sub-btn');
+      const errBox = document.getElementById('sub-error');
+      const email = emailInput.value.trim();
+      if (!email) return;
+
+      errBox.style.display = 'none';
+      errBox.textContent = '';
+      btn.disabled = true;
+      const originalText = btn.textContent;
+      btn.textContent = 'Subscribing...';
+
+      try {
+        const formData = new FormData(form);
+        formData.append('referrer', document.referrer);
+        formData.append('host', document.location.href);
+        formData.append('search', document.location.search);
+
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: formData,
+          headers: { Accept: 'application/json' }
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.status === 'failed') {
+          const msg = (data.errors && data.errors.messages && data.errors.messages[0])
+            || 'Could not subscribe right now. Please double-check your email and try again.';
+          throw new Error(msg);
+        }
+
+        form.style.display = 'none';
+        document.getElementById('sub-message').style.display = 'block';
+      } catch (err) {
+        errBox.textContent = err.message || 'Something went wrong. Please try again.';
+        errBox.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
+    }
+  </script>
+</body>
+</html>

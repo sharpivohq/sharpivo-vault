@@ -1,0 +1,245 @@
+[
+  {
+    "slug": "rattle-antt",
+    "postNumber": 7,
+    "category": "ai-engineering",
+    "badgeCat": "AI Engineering",
+    "badgeType": "Video #7 Drop",
+    "badgeSavings": "Instant Compile-Time Proofs",
+    "keywords": "anthropic rattle antt formal verification proof checker ai coding agent loop invariant requires ensures sudoku compiler receipts x86-64",
+    "title": "Anthropic Rattle & AnTT — Instant Math Proof Feedback for AI Agents",
+    "summary": "Forget the 'Rattle replaces Rust' hype. Rattle is just a Rust-like language where you bolt math rules onto functions. The real breakthrough is AnTT — a standalone, embeddable proof checker that verifies compiler-emitted math receipts bottom-up (like checking a finished Sudoku), turning slow test suites into instant pass/fail feedback for AI agents.",
+    "links": [
+      {
+        "label": "💻 Official Repo: anthropics/rattle (GitHub)",
+        "url": "https://github.com/anthropics/rattle",
+        "primary": true
+      }
+    ],
+    "prompts": [
+      {
+        "title": "1. Rules vs. Hints (Why Loops Need Extra Notes)",
+        "code": "// SIMPLE FUNCTION — rules alone are enough\nrequires x > 0\nfn double_pos(x: u32) -> u32 { x * 2 }\n\n// LOOP FUNCTION — add a hint proving every pass holds\nrequires n >= 0\nensures  out == n\nfn add_n_times(n: u32) -> u32 {\n  let mut sum = 0;\n  for i in 0..n {\n    invariant sum == i   // ← HINT (written by you or AI)\n    sum = sum + 1;\n  }\n  return sum;\n}\n// Skip a needed hint → build refuses to compile (instant feedback)."
+      },
+      {
+        "title": "2. How AnTT Checks It (The Sudoku Mental Model)",
+        "code": "1. Set the rule (`requires` / `ensures`) — WHAT must be true.\n2. You or your AI write the code + any needed loop hints — WHY it's true.\n3. Compiler lowers code to x86-64 (`x * 2 → shl x, 1`) and attaches step-by-step math receipts.\n4. AnTT walks those receipts mechanically bottom-up:\n   • Every step matches an axiom → BUILD PASSES\n   • One broken or missing step → BUILD FAILS immediately"
+      }
+    ]
+  },
+  {
+    "slug": "local-ai-myth",
+    "postNumber": 6,
+    "category": "local-ai",
+    "badgeCat": "Local AI",
+    "badgeType": "Video #6 Drop",
+    "badgeSavings": "Works on 8–16GB RAM",
+    "keywords": "local ai ollama qwen3 mcp router whisper paddleocr kokoro bge-m3 vram openrouter zdr deepseek",
+    "title": "Offline AI Router Stack — The Only Local Setup That Actually Works",
+    "summary": "Stop forcing one tiny 8B chatbot to replace ChatGPT or Claude (real frontier Q8/FP8 models need 80–700+ GB VRAM). Copy Google & Anthropic's trick offline: use a thin Qwen3 router wired via MCP to specialized single-purpose local tools like Whisper for voice, PaddleOCR for OCR, Kokoro for speech, and BGE-M3 for search.",
+    "links": [
+      {
+        "label": "🦙 Pull Qwen3 Router (ollama.com)",
+        "url": "https://ollama.com/library/qwen3",
+        "primary": true
+      },
+      {
+        "label": "🎙️ whisper.cpp (Offline Voice)",
+        "url": "https://github.com/ggml-org/whisper.cpp",
+        "primary": false
+      },
+      {
+        "label": "📄 PaddleOCR-VL (Offline OCR)",
+        "url": "https://github.com/PaddlePaddle/PaddleOCR",
+        "primary": false
+      },
+      {
+        "label": "🔒 OpenRouter ZDR (Private Cloud Fallback)",
+        "url": "https://openrouter.ai/docs/features/zdr",
+        "primary": false
+      }
+    ],
+    "prompts": [
+      {
+        "title": "1. Pull Thin Tool-Calling Router (Pick Based on Your RAM)",
+        "code": "# 8–12GB RAM laptops (keep active MCP tools <= 8 per turn)\nollama pull qwen3:8b\n\n# 16GB+ RAM laptops (much stronger multi-step tool chaining)\nollama pull qwen3:14b"
+      },
+      {
+        "title": "2. Modular Offline Specialist Stack (Plug Any Tools via MCP)",
+        "code": "• Voice-to-Text: whisper.cpp or faster-whisper (blazing fast on CPU/Apple Silicon)\n• Document & Table OCR: PaddleOCR-VL or GLM-OCR (turns PDFs/scans into clean Markdown/JSON)\n• Natural Voice Output: Kokoro TTS or Piper (runs cleanly on laptop CPU)\n• Semantic File Search: BAAI/bge-m3 or Qwen3-Embedding-0.6B + SQLite\n• Exact Math / Automation: Local Python & Bash MCP server (never let an 8B model guess math)"
+      },
+      {
+        "title": "3. Real Frontier Speed & Precision VRAM Floor (Why 1-Model Hype Fails)",
+        "code": "• 70B (Q8 / FP16 high precision): 80–140 GB VRAM (exceeds a single RTX 5090 32GB)\n• Qwen3 235B (FP8): 250+ GB VRAM (multi-GPU cluster for 30–80 tok/s)\n• DeepSeek-R1 671B (FP8): 700+ GB VRAM (8× H100/H200 enterprise node)\n• Need heavy coding + privacy without $4,000+ hardware? Route sensitive heavy tasks to a Zero-Data-Retention (ZDR) API."
+      }
+    ],
+    "quickRun": "Install Ollama → pull qwen3:8b or qwen3:14b → connect specialized local MCP tools (e.g. Whisper + PaddleOCR + Python) → keep active tools scoped per task."
+  },
+  {
+    "slug": "telegram-drive",
+    "postNumber": 4,
+    "category": "cloud-storage",
+    "badgeCat": "Cloud Storage",
+    "badgeType": "Video #4 Drop",
+    "badgeSavings": "$0 vs $10–$20/mo Cloud",
+    "keywords": "telegram drive free unlimited cloud storage google drive alternative webdav encryption open source windows mac linux android",
+    "title": "Telegram Drive — Free Unlimited Cloud Storage ($0 Forever)",
+    "summary": "Turn your Telegram account (Saved Messages & private channels) into a clean desktop and phone cloud drive across Windows, macOS, Linux, and Android. Upload files or folders, stream HD videos, auto-sync, and lock private folders with local encryption.",
+    "links": [
+      {
+        "label": "⬇️ Download Telegram Drive (telegram-drive.com)",
+        "url": "https://telegram-drive.com",
+        "primary": true
+      },
+      {
+        "label": "🔑 Step 1: Get Free Telegram API Key (my.telegram.org)",
+        "url": "https://my.telegram.org",
+        "primary": false
+      },
+      {
+        "label": "💻 GitHub Repo & All Platform Releases",
+        "url": "https://github.com/caamer20/Telegram-Drive/releases",
+        "primary": false
+      }
+    ],
+    "prompts": [
+      {
+        "title": "1. 2-Minute Setup Checklist (Desktop & Android)",
+        "code": "1. Open https://my.telegram.org and sign in with your Telegram phone number\n2. Click 'API development tools' → create an app (any name/short name) → copy your api_id and api_hash\n3. Download & install Telegram Drive from https://telegram-drive.com (Windows, macOS, Linux, or Android APK)\n4. Paste your api_id & api_hash into the app and sign in via QR code or Telegram login code"
+      },
+      {
+        "title": "2. Organizing, Streaming & Private Encryption",
+        "code": "• Saved Messages = Your home root drive\n• Private Channels = Dedicated folders (click '+ Create Folder' in the sidebar)\n• Stream HD videos, preview PDFs/images, and enable Folder Sync or WebDAV (localhost) in Preferences\n• Turn on client-side encryption (TDENC2) before uploading sensitive files so only your local key can unlock them"
+      },
+      {
+        "title": "3. Best Practice for Large Archives",
+        "code": "• Desktop 4.6.0+ handles >2GB files automatically via multi-part splitting (TDMP1)\n• Great for movies, cold media archives, screenshots, and cross-device transfers — always keep an independent backup of irreplaceable personal files."
+      }
+    ],
+    "quickRun": "my.telegram.org → API development tools → copy api_id & api_hash → open Telegram Drive → sign in & upload."
+  },
+  {
+    "slug": "flow-nano-banana",
+    "postNumber": 3,
+    "category": "creative-ai",
+    "badgeCat": "Creative AI",
+    "badgeType": "Video #3 Drop",
+    "badgeSavings": "$0 vs $20/mo Photoshop",
+    "keywords": "photoshop nano banana 3 google flow image editor layers transparent png hex recolor veo omni flash mcp",
+    "title": "Spend $0 Instead of $20/mo for Photoshop (Google Flow + Nano Banana 3)",
+    "summary": "Use Google's Dec 2026 Nano Banana 3 inside Google Flow ($0 tier includes 50 daily credits, Nano Banana 3 & Pro, Interactive Image Editor, and short Omni/Veo clips). Auto Image-to-Layers unlocks on Google AI Plus ($4.99/mo).",
+    "links": [
+      {
+        "label": "🎨 Open Google Flow (flow.google.com)",
+        "url": "https://flow.google.com",
+        "primary": true
+      },
+      {
+        "label": "📋 View Flow Pricing & Models",
+        "url": "https://labs.google/fx/tools/flow",
+        "primary": false
+      },
+      {
+        "label": "🔌 Developer Bonus: flow-mcp (GitHub)",
+        "url": "https://github.com/GTAI-1/flow-mcp",
+        "primary": false
+      }
+    ],
+    "prompts": [
+      {
+        "title": "Prompt 1 — Swap Desk Backdrop & Lighting",
+        "code": "Open flow.google.com -> Create -> Select Nano Banana 3 -> Upload your photo:\n\n\"Replace the cluttered desk background with a dark matte studio surface and dramatic warm golden rim lighting, keeping the matte black tumbler identical.\""
+      },
+      {
+        "title": "Prompt 2 — Emboss Branding & Metallic Gold Ring",
+        "code": "\"Wrap a subtle metallic champagne gold (#E5A93C) accent ring near the base and add crisp embossed 'SHARPIVO' lettering vertically along the front of the tumbler, keeping the studio backdrop and lighting untouched.\""
+      },
+      {
+        "title": "Prompt 3 — Add Water Droplets & Commercial Ad Polish",
+        "code": "\"Add subtle condensation droplets, a soft dark studio floor reflection underneath, and turn this into a sleek commercial product ad shot.\""
+      }
+    ],
+    "quickRun": "Open flow.google.com -> Sign in with Google -> Select Nano Banana -> Generate or open Interactive Image Editor."
+  },
+  {
+    "slug": "antigravity-remote",
+    "postNumber": 2,
+    "category": "desktop-ai",
+    "badgeCat": "Remote AI",
+    "badgeType": "Video #2 Drop",
+    "badgeSavings": "$0 Remote Access",
+    "keywords": "antigravity remote control phone mobile pwa push notifications remote agents laptop claude code",
+    "title": "Control Google Antigravity From Your Phone ($0 Setup)",
+    "summary": "Enable Remote Control in Antigravity Desktop Settings, open antigravity.google on mobile, and install it to your Home Screen for push alerts, plan approvals, and live agent prompts on the go.",
+    "links": [
+      {
+        "label": "📱 Open Antigravity Web / Remote Dashboard",
+        "url": "https://antigravity.google",
+        "primary": true
+      },
+      {
+        "label": "📘 Official Remote Control Docs",
+        "url": "https://antigravity.google/docs/remote-control",
+        "primary": false
+      },
+      {
+        "label": "☁️ Remote Agents (Cloud Execution)",
+        "url": "https://antigravity.google/docs/remote-agents",
+        "primary": false
+      }
+    ],
+    "prompts": [
+      {
+        "title": "1. Desktop Setup (60-Second Checklist)",
+        "code": "1. Open Antigravity Desktop App -> Settings (Cmd+, / Ctrl+,)\n2. Go to Application -> Toggle Enable Remote Control ON\n3. Optional: Set a recognizable Device Name (e.g. home-workstation)\n4. Keep your computer awake & connected to the internet (or run CLI: agy --remote-control)"
+      },
+      {
+        "title": "2. Mobile PWA Setup (iOS / Android)",
+        "code": "1. Open https://antigravity.google in Safari or Chrome on your phone\n2. Sign in with the exact same Google account as your desktop\n3. Select your computer from the Instance Switcher\n4. Tap Share / Menu -> Add to Home Screen for full-screen UI + push notifications"
+      },
+      {
+        "title": "3. Commute Prompt Template (Fire & Review)",
+        "code": "\"Audit the open PR / current repo branch, fix any failing tests, and summarize the diff in 4 bullets for my approval before committing.\""
+      }
+    ],
+    "quickRun": "Desktop Settings -> Application -> Enable Remote Control -> Open antigravity.google on phone -> Add to Home Screen."
+  },
+  {
+    "slug": "antigravity",
+    "postNumber": 1,
+    "category": "desktop-ai",
+    "badgeCat": "Desktop AI",
+    "badgeType": "Video #1 Drop",
+    "badgeSavings": "Saves $20–$200/mo",
+    "keywords": "antigravity google claude desktop free app workspace gmail drive docs sheets calendar scheduled tasks voice mode remote control",
+    "title": "Google Antigravity App — Free Claude Desktop Alternative",
+    "summary": "Download the official Antigravity Desktop App ($0/mo Individual tier), drop in any folder, connect Notion/GitHub/Google Workspace in Marketplace, and automate morning email & Monday calendar briefs.",
+    "links": [
+      {
+        "label": "⬇️ Download Antigravity App (antigravity.google)",
+        "url": "https://antigravity.google/download",
+        "primary": true
+      },
+      {
+        "label": "💰 View Free $0/mo Individual Tier",
+        "url": "https://antigravity.google/pricing",
+        "primary": false
+      }
+    ],
+    "prompts": [
+      {
+        "title": "1. Connect Google Workspace & Morning Brief (Scheduled Task)",
+        "code": "Go to Customizations → Marketplace → Add Google Docs, Sheets, Drive, Calendar & Gmail.\n\nPrompt to save as a Daily 8:30 AM Automation:\n\"Read my unread Gmail from the last 12 hours, group urgent client replies vs newsletters, check today's Google Calendar events, and give me a 5-bullet morning brief.\""
+      },
+      {
+        "title": "2. Messy Folder Organizer + PDF to Google Sheet",
+        "code": "Open your Downloads or Client folder inside Antigravity App and run:\n\"Read every PDF invoice in this folder, extract vendor, date, and total amount into a clean summary spreadsheet, and organize the PDFs into subfolders by month.\""
+      },
+      {
+        "title": "3. Monday Calendar Prep (Weekly Autopilot)",
+        "code": "Open Automations → + New → Weekly Monday at 9:00 AM:\n\"Review my upcoming meetings for the week on Google Calendar, pull context from matching Google Docs & emails, and draft a 1-page prep note for each call.\""
+      }
+    ],
+    "quickRun": "Install Antigravity App → Open Customizations → Marketplace → Add Google Workspace & partner tools."
+  }
+]
