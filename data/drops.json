@@ -1,5 +1,48 @@
 [
   {
+    "slug": "desktop-commander-free",
+    "postNumber": 8,
+    "category": "desktop-ai",
+    "badgeCat": "Desktop AI",
+    "badgeType": "Video #8 Drop",
+    "badgeSavings": "$0 vs $20/mo Claude",
+    "keywords": "desktop commander mcp claude desktop free local files terminal excel xlsx word docx pdf open source mit wonderwhy-er npx setup filesystem",
+    "title": "Desktop Commander MCP — Local Files, Terminal & Docs in Claude ($0)",
+    "summary": "Anthropic wants $20/mo for local file & terminal access inside Claude. Turn it on for free with Desktop Commander MCP (10.7k+ GitHub stars, MIT license) — opens, searches & edits local project files, runs terminal commands, handles Excel/Word/PDFs, and asks your approval before changing files.",
+    "links": [
+      {
+        "label": "💻 GitHub: wonderwhy-er/DesktopCommanderMCP",
+        "url": "https://github.com/wonderwhy-er/DesktopCommanderMCP",
+        "primary": true
+      },
+      {
+        "label": "🌐 Official Site (desktopcommander.app)",
+        "url": "https://desktopcommander.app",
+        "primary": false
+      },
+      {
+        "label": "🔒 Safer Folder-Only Alt: server-filesystem",
+        "url": "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem",
+        "primary": false
+      }
+    ],
+    "prompts": [
+      {
+        "title": "1. One-Command Setup (Requires Node.js v18+ & Claude Desktop)",
+        "code": "npx @wonderwhy-er/desktop-commander@latest setup\n\n# Then completely quit & restart Claude Desktop (macOS / Windows)."
+      },
+      {
+        "title": "2. Security & Safe-Setup Checklist",
+        "code": "1. Keep manual approval ON — review every edit & command before it runs.\n2. Restrict access to ONE scoped project folder (never your whole drive, ~/.ssh, or folders with .env keys).\n3. Optional privacy: Desktop Commander includes opt-out telemetry — disable it via config / PRIVACY.md.\n4. Need read/write only with NO shell/terminal access? Use @modelcontextprotocol/server-filesystem instead."
+      },
+      {
+        "title": "3. What You Can Ask Claude After Setup",
+        "code": "• \"Search this project folder, find where the auth timeout is set, and show me the diff before editing.\"\n• \"Summarize report.xlsx and draft a clean PDF brief in /out.\"\n• \"Run the test suite in terminal and explain why the failing test broke.\""
+      }
+    ],
+    "quickRun": "Install Node.js v18+ → run `npx @wonderwhy-er/desktop-commander@latest setup` → restart Claude Desktop → scope to ONE project folder."
+  },
+  {
     "slug": "rattle-antt",
     "postNumber": 7,
     "category": "ai-engineering",
