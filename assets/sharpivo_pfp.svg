@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" style="background:#090A0F; font-family:'Plus Jakarta Sans', system-ui, sans-serif;">
+  <defs>
+    
+    <filter id="gold-glint" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000000" flood-opacity="0.55" />
+    </filter>
+    <radialGradient id="avatar-bg-studio" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#1C1E26" stop-opacity="0.95" />
+      <stop offset="62%" stop-color="#101218" stop-opacity="0.98" />
+      <stop offset="100%" stop-color="#090A0F" stop-opacity="1" />
+    </radialGradient>
+    <linearGradient id="gold-accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2B94B" />
+      <stop offset="55%" stop-color="#E5A93C" />
+      <stop offset="100%" stop-color="#B87A14" />
+    </linearGradient>
+    <linearGradient id="card-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E5A93C" stop-opacity="0.38" />
+      <stop offset="50%" stop-color="#3F3F46" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#27272A" stop-opacity="0.25" />
+    </linearGradient>
+
+    <radialGradient id="warm-halo" cx="50%" cy="46%" r="42%">
+      <stop offset="0%" stop-color="#E5A93C" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#090A0F" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Matte Obsidian Canvas -->
+  <rect width="1024" height="1024" fill="#090A0F" />
+
+  <!-- Architectural Studio Backdrop Rings -->
+  <circle cx="512" cy="512" r="466" fill="url(#avatar-bg-studio)" />
+  <circle cx="512" cy="512" r="460" stroke="url(#gold-accent)" stroke-width="3.5" stroke-opacity="0.65" fill="none" />
+  <circle cx="512" cy="512" r="434" stroke="#F4F4F5" stroke-width="1" stroke-opacity="0.10" fill="none" />
+
+  <!-- Subtle Studio Spotlight behind Mascot -->
+  <circle cx="512" cy="480" r="340" fill="url(#warm-halo)" />
+
+  <!-- Otter Mascot Centered for Circular Crop Safe Area -->
+  <g transform="translate(208, -172) scale(1.6)">
+    
+    <!-- Floor Shadow -->
+    <ellipse cx="170" cy="655" rx="115" ry="20" fill="#040507" opacity="0.65"/>
+
+    <!-- Tail -->
+    <path d="M 240 525 C 330 535, 360 435, 330 380 C 305 360, 270 415, 215 485 Z" fill="#9D4E24"/>
+    <path d="M 245 520 C 315 530, 345 450, 320 400 C 295 385, 270 425, 225 485 Z" fill="#C1693A"/>
+
+    <!-- Body (Plump Pear) -->
+    <path d="M 105 400 C 65 520, 95 640, 170 640 C 245 640, 275 520, 235 400 C 220 365, 120 365, 105 400 Z" fill="#C1693A" filter="url(#shadow)"/>
+
+    <!-- Cozy Little Feet -->
+    <ellipse cx="120" cy="638" rx="34" ry="18" fill="#9D4E24"/>
+    <ellipse cx="220" cy="638" rx="34" ry="18" fill="#9D4E24"/>
+
+    <!-- Fluffy Cream Belly Patch -->
+    <path d="M 125 425 C 100 510, 115 615, 170 615 C 225 615, 240 510, 215 425 C 200 385, 140 385, 125 425 Z" fill="#F0D5B8"/>
+
+    <!-- Left Arm -->
+    <path d="M 90 425 C 65 470, 80 515, 105 515 C 120 515, 120 470, 108 425 Z" fill="#9D4E24"/>
+
+    <!-- Right Arm holding Brushed Gold Wrench -->
+    <path d="M 240 425 C 275 460, 270 510, 245 510 C 230 510, 220 470, 225 425 Z" fill="#C1693A"/>
+    <circle cx="258" cy="495" r="14" fill="#9D4E24"/>
+
+    <!-- Brushed Champagne Gold Wrench -->
+    <g transform="translate(258, 470) rotate(-22)" filter="url(#gold-glint)">
+      <rect x="-4" y="-35" width="8" height="40" rx="3" fill="#E4E4E7"/>
+      <path d="M -12 -35 C -12 -46, 12 -46, 12 -35 L 5 -35 C 5 -40, -5 -40, -5 -35 Z" fill="url(#gold-accent)"/>
+      <circle cx="0" cy="0" r="5" fill="#E5A93C"/>
+    </g>
+
+    <!-- HEAD GROUP -->
+    <g transform="translate(0, -10)">
+      <ellipse cx="85" cy="265" rx="17" ry="20" fill="#9D4E24" transform="rotate(-15, 85, 265)"/>
+      <ellipse cx="85" cy="265" rx="9" ry="13" fill="#F0D5B8" transform="rotate(-15, 85, 265)"/>
+
+      <ellipse cx="255" cy="265" rx="17" ry="20" fill="#9D4E24" transform="rotate(15, 255, 265)"/>
+      <ellipse cx="255" cy="265" rx="9" ry="13" fill="#F0D5B8" transform="rotate(15, 255, 265)"/>
+
+      <path d="M 92 285 C 82 350, 115 395, 170 395 C 225 395, 258 350, 248 285 C 240 205, 100 205, 92 285 Z" fill="#C1693A" filter="url(#shadow)"/>
+      <ellipse cx="170" cy="335" rx="46" ry="30" fill="#F0D5B8"/>
+      <path d="M 161 318 C 165 315, 175 315, 179 318 C 183 322, 173 331, 170 331 C 167 331, 157 322, 161 318 Z" fill="#2D150B"/>
+
+      <path d="M 170 331 L 170 339" stroke="#2D150B" stroke-width="3" stroke-linecap="round"/>
+      <path d="M 155 341 C 162 346, 170 342, 170 339 C 170 342, 178 346, 185 341" stroke="#2D150B" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+      <line x1="126" y1="334" x2="98" y2="330" stroke="#D3B796" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="127" y1="341" x2="100" y2="343" stroke="#D3B796" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="214" y1="334" x2="242" y2="330" stroke="#D3B796" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="213" y1="341" x2="240" y2="343" stroke="#D3B796" stroke-width="2.2" stroke-linecap="round"/>
+
+      <ellipse cx="132" cy="292" rx="16" ry="19" fill="#21120B"/>
+      <circle cx="136" cy="287" r="6" fill="#FFFFFF"/>
+      <circle cx="128" cy="299" r="2.8" fill="#FFFFFF"/>
+
+      <ellipse cx="208" cy="292" rx="16" ry="19" fill="#21120B"/>
+      <circle cx="212" cy="287" r="6" fill="#FFFFFF"/>
+      <circle cx="204" cy="299" r="2.8" fill="#FFFFFF"/>
+
+      <path d="M 120 266 C 130 262, 140 264, 144 268" stroke="#7C3B18" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+      <path d="M 196 268 C 200 264, 210 262, 220 266" stroke="#7C3B18" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+    </g>
+
+  </g>
+
+  <!-- Minimalist Signature Pill in Bottom Safe Arc -->
+  <g transform="translate(512, 944)">
+    <rect x="-102" y="-22" width="204" height="36" rx="18" fill="#13151C" stroke="url(#gold-accent)" stroke-width="1.3" />
+    <circle cx="-72" cy="-4" r="3.8" fill="#E5A93C" />
+    <text x="10" y="2" text-anchor="middle" fill="#F4F4F5" font-size="13.5" font-weight="700" letter-spacing="2.8">SHARPIVO</text>
+  </g>
+</svg>

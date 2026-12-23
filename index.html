@@ -5,702 +5,135 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sharpivo AI — Builder Workflows &amp; Automation Vault</title>
   <meta name="description" content="Free production-ready AI workflows, open-source SaaS alternatives, and automation blueprints. Copy-paste code & 1-click templates by Sharpivo.">
-  <link rel="icon" type="image/png" href="./assets/sharpivo_pfp.png">
+  <link rel="icon" type="image/svg+xml" href="./assets/sharpivo_pfp.svg">
   
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
-  
+  <link rel="preload" href="./assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    :root {
-      --bg: #090A0F;
-      --bg-card: #13151C;
-      --bg-card-hover: #1A1D26;
-      --border: rgba(255, 255, 255, 0.09);
-      --border-accent: rgba(229, 169, 60, 0.38);
-      --accent: #E5A93C;
-      --accent-glow: rgba(229, 169, 60, 0.22);
-      --text-main: #F4F4F5;
-      --text-muted: #A1A1AA;
-      --text-dim: #71717A;
-      --font-heading: 'Space Grotesk', system-ui, sans-serif;
-      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      overflow-x: clip;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text-main);
-      font-family: var(--font-body);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: clip;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      max-width: 100%;
-    }
-
-    /* Ambient Background Glow */
-    .bg-glow-top {
-      position: absolute;
-      top: -150px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 800px;
-      height: 450px;
-      background: radial-gradient(circle, rgba(229, 169, 60, 0.08) 0%, rgba(9, 10, 15, 0) 70%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* Container */
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 0 24px;
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      min-width: 0;
-    }
-
-    main.container {
-      min-width: 0;
-    }
-
-    /* Header / Nav */
-    header {
-      padding: 24px 0;
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      background: rgba(9, 10, 15, 0.85);
-      backdrop-filter: blur(12px);
-      z-index: 100;
-    }
-
-    .nav-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .brand-pfp {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      border: 2px solid var(--accent);
-      object-fit: cover;
-    }
-
-    .brand-text h1 {
-      font-family: var(--font-heading);
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-    }
-
-    .brand-text span {
-      color: var(--accent);
-    }
-
-    .social-links {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .social-btn {
-      padding: 8px 14px;
-      border-radius: 20px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.2s ease;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-    }
-
-    .social-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateY(-1px);
-    }
-
-    .social-icon {
-      width: 15px;
-      height: 15px;
-      fill: currentColor;
-      flex-shrink: 0;
-    }
-
-    /* Hero Section */
-    .hero {
-      padding: 60px 0 40px;
-      text-align: center;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(229, 169, 60, 0.12);
-      border: 1px solid rgba(229, 169, 60, 0.35);
-      color: var(--accent);
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      margin-bottom: 20px;
-    }
-
-    .hero-badge-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
-    }
-
-    .hero h2 {
-      font-family: var(--font-heading);
-      font-size: clamp(2.2rem, 5vw, 3.2rem);
-      font-weight: 800;
-      letter-spacing: -1px;
-      line-height: 1.15;
-      margin-bottom: 18px;
-    }
-
-    .hero p {
-      font-size: 1.12rem;
-      color: var(--text-muted);
-      max-width: 640px;
-      margin: 0 auto 32px;
-    }
-
-    /* Lead Capture Box */
-    .lead-box {
-      background: linear-gradient(180deg, #1A1D26 0%, #0D0F15 100%);
-      border: 1px solid var(--border-accent);
-      border-radius: 16px;
-      padding: 24px 28px;
-      width: 100%;
-      max-width: 680px;
-      min-width: 0;
-      margin: 0 auto 50px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .lead-box::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent);
-    }
-
-    .lead-content h3 {
-      font-family: var(--font-heading);
-      font-size: 1.25rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .lead-content p {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      margin: 0;
-    }
-
-    .lead-form {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .lead-input {
-      flex: 1;
-      min-width: 0;
-      width: 100%;
-      padding: 12px 18px;
-      border-radius: 10px;
-      background: #090A0F;
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 0.95rem;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .lead-input:focus {
-      border-color: var(--accent);
-    }
-
-    .lead-btn {
-      padding: 12px 24px;
-      border-radius: 10px;
-      background: var(--accent);
-      color: #090A0F;
-      border: none;
-      font-family: var(--font-heading);
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      white-space: nowrap;
-    }
-
-    .lead-btn:hover {
-      background: #F2B94B;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 15px var(--accent-glow);
-    }
-
-    .lead-btn:disabled {
-      opacity: 0.7;
-      cursor: wait;
-      transform: none;
-    }
-
-    /* Filter & Search Bar */
-    .controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 32px;
-      flex-wrap: wrap;
-    }
-
-    .search-box {
-      flex: 1;
-      min-width: min(260px, 100%);
-      width: 100%;
-      position: relative;
-    }
-
-    .search-box input {
-      width: 100%;
-      padding: 12px 16px 12px 42px;
-      border-radius: 12px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 0.92rem;
-      outline: none;
-      transition: all 0.2s;
-    }
-
-    .search-box input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 2px var(--accent-glow);
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-dim);
-      font-size: 1rem;
-    }
-
-    .filter-pills {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      max-width: 100%;
-      min-width: 0;
-      padding-bottom: 4px;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .pill {
-      padding: 8px 14px;
-      border-radius: 20px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-      white-space: nowrap;
-    }
-
-    .pill:hover, .pill.active {
-      background: rgba(229, 169, 60, 0.12);
-      color: var(--accent);
-      border-color: var(--accent);
-    }
-
-    /* Workflow Cards Grid */
-    .vault-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-      margin-bottom: 60px;
-      min-width: 0;
-      width: 100%;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px;
-      transition: all 0.25s ease;
-      position: relative;
-      min-width: 0;
-      max-width: 100%;
-    }
-
-    .card:hover {
-      border-color: var(--border-accent);
-      background: var(--bg-card-hover);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
-    }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 14px;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .card-meta {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .badge-cat {
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: rgba(229, 169, 60, 0.12);
-      color: var(--accent);
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .badge-type {
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: #1A1D26;
-      color: var(--text-muted);
-      font-size: 0.75rem;
-      font-weight: 600;
-    }
-
-    .badge-savings {
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: rgba(56, 189, 248, 0.12);
-      color: #38BDF8;
-      font-size: 0.75rem;
-      font-weight: 700;
-    }
-
-    .card-title {
-      font-family: var(--font-heading);
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 8px;
-    }
-
-    .card-desc {
-      color: var(--text-muted);
-      font-size: 0.98rem;
-      margin-bottom: 20px;
-    }
-
-    /* Code Snippet Box */
-    .snippet-box {
-      background: #07080C;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      margin-bottom: 18px;
-      max-width: 100%;
-      min-width: 0;
-    }
-
-    .snippet-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 16px;
-      background: #0D0F15;
-      border-bottom: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--text-dim);
-      flex-wrap: wrap;
-    }
-
-    .copy-btn {
-      padding: 5px 12px;
-      border-radius: 6px;
-      background: #1A1D26;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: var(--text-main);
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: all 0.2s;
-    }
-
-    .copy-btn:hover {
-      background: var(--accent);
-      color: #090A0F;
-      border-color: var(--accent);
-    }
-
-    .copy-btn.copied {
-      background: var(--accent);
-      color: #090A0F;
-    }
-
-    pre {
-      max-width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    pre code {
-      display: block;
-      padding: 16px;
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      color: #E2E8F0;
-      overflow-x: auto;
-      line-height: 1.5;
-    }
-
-    :not(pre) > code {
-      overflow-wrap: anywhere;
-      word-break: break-word;
-    }
-
-    /* Table Styling for SaaS Matrix */
-    .matrix-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 14px;
-      font-size: 0.88rem;
-    }
-
-    .matrix-table th {
-      text-align: left;
-      padding: 10px 14px;
-      background: #0D0F15;
-      border-bottom: 2px solid var(--border);
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .matrix-table td {
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--border);
-      color: var(--text-main);
-    }
-
-    .matrix-table tr:hover td {
-      background: rgba(255, 255, 255, 0.02);
-    }
-
-    .repo-link {
-      color: var(--accent);
-      text-decoration: none;
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-    }
-
-    .repo-link:hover {
-      text-decoration: underline;
-    }
-
-    /* Download Action Buttons */
-    .btn-action {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 8px;
-      background: #1A1D26;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--text-main);
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 600;
-      transition: all 0.2s;
-    }
-
-    .btn-action:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .btn-primary-drop {
-      background: var(--accent);
-      color: #090A0F;
-      border-color: var(--accent);
-      font-weight: 700;
-    }
-
-    .btn-primary-drop:hover {
-      background: #F2B94B;
-      color: #090A0F;
-    }
-
-    .card.featured-drop {
-      border-color: rgba(229, 169, 60, 0.50);
-      box-shadow: 0 0 0 1px rgba(229, 169, 60, 0.20), 0 14px 36px rgba(0, 0, 0, 0.45);
-    }
-
-    .card.hash-target {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 2px rgba(229, 169, 60, 0.45), 0 16px 40px rgba(229, 169, 60, 0.14);
-    }
-
-    .drops-quicknav {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      flex-wrap: wrap;
-      margin: 0 0 20px;
-      padding: 12px 16px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-    }
-
-    .drops-quicknav-label {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--accent);
-      font-weight: 700;
-      letter-spacing: 0.4px;
-    }
-
-    .drop-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: #1A1D26;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--text-main);
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: all 0.2s;
-    }
-
-    .drop-chip:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* Footer */
-    footer {
-      margin-top: auto;
-      border-top: 1px solid var(--border);
-      padding: 40px 0;
-      text-align: center;
-      color: var(--text-dim);
-      font-size: 0.85rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      align-items: center;
-    }
-
-    /* ManyChat Reminder Banner */
-    .dm-hint {
-      margin-top: 12px;
-      font-size: 0.85rem;
-      color: var(--accent);
-    }
-
-    @media (max-width: 640px) {
-      .container { padding: 0 16px; }
-      .nav-inner { gap: 10px; }
-      .brand { min-width: 0; }
-      .brand-text h1 { font-size: 1.05rem; white-space: nowrap; }
-      .social-links { gap: 6px; flex-shrink: 0; }
-      .hero { padding: 40px 0 28px; }
-      .hero h2 { font-size: 1.75rem; }
-      .lead-box { padding: 20px 16px; }
-      .lead-form { flex-direction: column; }
-      .lead-btn { width: 100%; }
-      .card { padding: 18px 16px; }
-      .social-btn { padding: 8px; }
-      .social-btn span { display: none; }
-    }
+@font-face{font-family:'Instrument Serif';src:url(./assets/fonts/instrument-serif.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Instrument Serif';font-style:italic;src:url(./assets/fonts/instrument-serif-italic.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Space Grotesk';font-weight:300 700;src:url(./assets/fonts/space-grotesk.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:200 800;src:url(./assets/fonts/plus-jakarta-sans.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'JetBrains Mono';font-weight:100 800;src:url(./assets/fonts/jetbrains-mono.woff2) format('woff2');font-display:swap}
+:root{--night:#0F1722;--navy:#172331;--deep:#0A131C;--sand:#EBD6B7;--sand2:#DFC29A;--cream:#F6EFE2;--soft:#C8C0B2;--accent:#E5A93C;--sun:#F0C362;--clay:#C1693A;--clay2:#7C3919;--serif:'Instrument Serif',Georgia,serif;--head:'Space Grotesk',system-ui,sans-serif;--body:'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{background:var(--deep);color:var(--cream);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.container{max-width:1040px;margin:0 auto;padding:0 24px;width:100%;min-width:0;position:relative;z-index:2}
+header{position:sticky;top:0;z-index:100;padding:14px 0;background:rgba(10,19,28,.94);border-bottom:1px solid rgba(229,169,60,.25)}
+.progress{position:absolute;left:0;bottom:-2px;height:3px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
+.nav-inner{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;min-width:0}
+.brand-pfp{width:42px;height:42px;border-radius:50%;border:2px solid var(--accent)}
+.brand-text h1{font-family:var(--head);font-size:1.2rem;white-space:nowrap}
+.brand-text span{color:var(--accent)}
+.social-links{display:flex;gap:8px}
+.social-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:20px;font-size:.82rem;font-weight:600;text-decoration:none;color:var(--cream);background:var(--navy);border:1px solid rgba(255,255,255,.1);transition:transform .2s,color .2s,border-color .2s}
+.social-btn:hover{transform:translateY(-2px);color:var(--accent);border-color:var(--accent)}
+.social-icon{width:15px;height:15px;fill:currentColor}
+.hero{position:relative;text-align:center;background:linear-gradient(#0F1722,#1E2D3F);padding-top:64px;overflow:hidden}
+.stars i{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--sun);animation:twinkle 3s ease-in-out infinite}
+.sun{position:absolute;top:10px;left:50%;width:460px;height:460px;margin-left:-230px;border-radius:50%;background:radial-gradient(circle,#F0C362 0 39%,rgba(193,105,58,.5) 40% 52%,rgba(193,105,58,.2) 53% 69%,transparent 70%);animation:rise 1.4s cubic-bezier(.2,.8,.2,1) both,breathe 6s 1.4s ease-in-out infinite;opacity:.9}
+.paper{position:absolute;width:18px;height:13px;border-radius:2px;background:var(--cream);animation:drift 9s ease-in-out infinite}
+.paper:nth-child(even){background:var(--accent)}
+.hero h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,7vw,4.8rem);line-height:1.05;text-shadow:0 3px 18px rgba(10,19,28,.95),0 0 4px rgba(10,19,28,.9);animation:up .8s .1s both}
+.ribbon{display:inline-block;margin-top:18px;padding:5px 30px;background:var(--accent);color:var(--night);font:italic 1.2rem var(--serif);clip-path:polygon(0 0,100% 0,calc(100% - 12px) 50%,100% 100%,0 100%,12px 50%);animation:unfurl .7s .5s both}
+.ribbon.dark{background:var(--navy);color:var(--cream)}
+.hero-copy{max-width:600px;margin:18px auto 0;font-size:1.05rem;background:rgba(10,19,28,.82);border-radius:16px;padding:12px 18px;animation:up .8s .7s both}
+.stage{display:flex;justify-content:center;align-items:flex-end;gap:clamp(4px,4vw,48px);margin-top:36px;position:relative;z-index:2}
+.critter{display:flex;flex-direction:column;align-items:center;width:clamp(68px,13vw,130px);animation:up .9s both}
+.critter.lead{width:clamp(100px,18vw,180px)}
+.critter svg{width:100%;height:auto;display:block;animation:bob 3.6s ease-in-out infinite;transform-origin:50% 100%}
+.critter:hover svg{animation:hop .6s ease}
+.plinth{width:105%;height:30px;margin-top:-10px;background:var(--clay2);border-radius:0 0 50% 50%;position:relative}
+.plinth::before{content:'';position:absolute;left:0;right:0;top:-8px;height:18px;border-radius:50%;background:var(--clay)}
+
+.water{position:relative;height:90px;margin-top:-34px;z-index:3;overflow:hidden;pointer-events:none}
+.water svg{position:absolute;bottom:0;left:0;width:200%;height:100%;animation:flow 14s linear infinite}
+.water svg+svg{height:70%;animation-duration:9s;animation-direction:reverse}
+.lead-wrap{position:relative;background:var(--deep);padding:10px 0 56px;margin-top:-1px;z-index:4}
+.lead-box{max-width:680px;margin:0 auto;padding:26px 28px;display:flex;flex-direction:column;gap:14px;background:var(--navy);border:2px solid var(--accent);border-radius:120px 120px 18px 18px/60px 60px 18px 18px;text-align:center}
+.lead-content h3{font:400 1.8rem var(--serif)}
+.lead-content p{font-size:.92rem;color:var(--soft)}
+.lead-form{display:flex;gap:10px;flex-wrap:wrap}
+.lead-input{flex:1;min-width:0;padding:12px 18px;border-radius:10px;background:var(--deep);border:1px solid rgba(255,255,255,.14);color:var(--cream);font:inherit}
+.lead-btn{padding:12px 22px;border:0;border-radius:10px;background:var(--accent);color:var(--night);font:700 .95rem var(--head);cursor:pointer;transition:transform .2s}
+.lead-btn:hover{transform:translateY(-2px) scale(1.02)}
+.lead-btn:disabled{opacity:.7;cursor:wait}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.vault{background:linear-gradient(#EBD6B7,#DFC29A);color:var(--night);padding:56px 0 90px;position:relative;overflow:hidden}
+.vault::before,.vault::after{content:'';position:absolute;top:70px;width:340px;height:640px;border:2px solid rgba(193,105,58,.3);border-bottom:0;border-radius:170px 170px 0 0;background:rgba(193,105,58,.07)}
+.vault::before{left:-130px}.vault::after{right:-130px}
+.section-head{text-align:center;margin-bottom:32px}
+.section-head h2{font:400 clamp(2.2rem,5vw,3.2rem) var(--serif);line-height:1.1}
+.section-head .ribbon{margin-top:8px}
+.drops-quicknav{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.drops-quicknav-label{font:700 .78rem var(--mono);color:var(--clay2)}
+.drop-chip{padding:5px 12px;border-radius:999px;background:var(--cream);border:1px solid rgba(124,57,25,.25);color:var(--night);font-size:.8rem;font-weight:600;text-decoration:none;transition:transform .2s,background .2s}
+.drop-chip:hover{transform:translateY(-2px) rotate(-1deg);background:var(--accent)}
+.controls{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:40px}
+.search-box{flex:1;min-width:min(260px,100%);position:relative}
+.search-box input{width:100%;padding:12px 16px 12px 42px;border-radius:12px;border:2px solid var(--navy);background:var(--cream);color:var(--night);font:inherit;font-size:.92rem}
+.search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%)}
+.filter-pills{display:flex;gap:8px;overflow-x:auto;max-width:100%;padding:3px}
+.pill{padding:8px 14px;border-radius:20px;background:transparent;border:1px solid rgba(23,35,49,.35);color:var(--navy);font:600 .82rem var(--body);cursor:pointer;white-space:nowrap}
+.pill.active,.pill:hover{background:var(--navy);color:var(--sun);border-color:var(--navy)}
+.vault-grid{display:flex;flex-direction:column;gap:36px}
+.card{position:relative;min-width:0;padding:28px;background:var(--navy);color:var(--cream);border-radius:4px 18px 18px 18px;border:2px solid transparent;scroll-margin-top:110px;box-shadow:0 14px 0 -4px rgba(124,57,25,.28)}
+.card::before{content:'';position:absolute;left:-2px;top:-16px;width:130px;height:18px;background:var(--navy);border-radius:10px 10px 0 0}
+.card:nth-child(even)::before{background:var(--clay)}
+.card:nth-child(even){border-color:var(--clay)}
+.card.featured-drop,.card.hash-target{border-color:var(--accent)}
+.card.featured-drop::before{background:var(--accent)}
+.card.hash-target{box-shadow:0 0 0 4px rgba(229,169,60,.55)}
+.card.reveal{opacity:0;transform:translateY(46px);transition:opacity .6s,transform .6s cubic-bezier(.2,1.3,.4,1)}
+.card.reveal.in{opacity:1;transform:none}
+.card-header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.card-meta{display:flex;gap:8px;flex-wrap:wrap}
+.badge-cat,.badge-type,.badge-savings{padding:4px 10px;border-radius:6px;font-size:.75rem;font-weight:700}
+.badge-cat{background:rgba(229,169,60,.16);color:var(--sun);text-transform:uppercase;letter-spacing:.5px}
+.badge-type{background:var(--deep);color:var(--soft)}
+.badge-savings{background:rgba(88,179,136,.16);color:#7FD3AA}
+.card-title{font:400 1.9rem/1.2 var(--serif);margin-bottom:8px}
+.card-desc{color:var(--soft);margin-bottom:20px}
+.card strong{color:var(--sun)}
+.snippet-box{background:var(--deep);border:1px solid rgba(255,255,255,.1);border-radius:10px;overflow:hidden;margin-bottom:16px;min-width:0}
+.snippet-header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid rgba(255,255,255,.08);font:.8rem var(--mono);color:var(--soft)}
+.copy-btn{padding:5px 12px;border-radius:6px;background:var(--navy);border:1px solid rgba(255,255,255,.16);color:var(--cream);font:600 .75rem var(--mono);cursor:pointer}
+.copy-btn:hover,.copy-btn.copied{background:var(--accent);color:var(--night)}
+.copy-btn.copied{animation:pop .4s}
+pre{max-width:100%;overflow-x:auto}
+pre code{display:block;padding:16px;font:.85rem/1.5 var(--mono);color:#E2E8F0}
+.btn-action{display:inline-block;padding:10px 18px;border-radius:8px;border:1px solid rgba(255,255,255,.18);color:var(--cream);text-decoration:none;font-size:.85rem;font-weight:600;transition:transform .2s;overflow-wrap:anywhere}
+.btn-action:hover{transform:translateY(-2px);border-color:var(--accent)}
+.btn-primary-drop{background:var(--accent);border-color:var(--accent);color:var(--night);font-weight:700}
+footer{position:relative;text-align:center;background:linear-gradient(#2a1d2e,#6b3a30 70%,#0A131C);padding-top:60px;overflow:hidden}
+footer .sun{top:130px}
+footer .container{display:flex;flex-direction:column;align-items:center;gap:14px}
+footer h2{font:400 clamp(2.4rem,6vw,3.6rem) var(--serif);text-shadow:0 3px 16px rgba(10,19,28,.9)}
+.dm-hint{max-width:560px;background:rgba(10,19,28,.84);border-radius:14px;padding:12px 18px;font-size:.9rem}
+.fine{position:relative;z-index:4;background:var(--deep);padding:6px 24px 28px;font-size:.82rem;color:var(--soft)}
+@keyframes twinkle{50%{opacity:.15}}
+@keyframes rise{from{transform:translateY(140px);opacity:0}}
+@keyframes breathe{50%{transform:scale(1.06)}}
+@keyframes drift{50%{transform:translate(24px,-34px) rotate(160deg)}}
+@keyframes up{from{opacity:0;transform:translateY(34px)}}
+@keyframes unfurl{from{transform:scaleX(0)}}
+@keyframes bob{50%{transform:translateY(-9px) scale(.99,1.015)}}
+@keyframes hop{40%{transform:translateY(-22px) rotate(-5deg)}70%{transform:translateY(0) scale(1.05,.95)}}
+@keyframes flow{to{transform:translateX(-50%)}}
+@keyframes pop{50%{transform:scale(1.15)}}
+.paused *{animation-play-state:paused!important}
+@media(max-width:640px){.hero h2{font-size:2.45rem}.hero h2 br{display:none}.container{padding:0 16px}.brand-text h1{font-size:1rem}.social-btn{padding:8px}.social-btn span{display:none}.lead-box{padding:22px 16px;border-radius:40px 40px 16px 16px}.lead-form{flex-direction:column}.card{padding:20px 16px}.sun{width:340px;height:340px;margin-left:-170px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.card.reveal{opacity:1;transform:none}}
   </style>
 </head>
 <body>
-  <div class="bg-glow-top"></div>
 
   <!-- Header -->
   <header>
     <div class="container nav-inner">
       <a href="#" class="brand">
-        <img src="./assets/sharpivo_pfp.png" alt="Sharpivo Logo" class="brand-pfp" onerror="this.style.display='none'">
+        <img src="./assets/sharpivo_pfp.svg" alt="Sharpivo Logo" class="brand-pfp" onerror="this.style.display='none'">
         <div class="brand-text">
           <h1>SHARPIVO <span>AI</span></h1>
         </div>
@@ -720,20 +153,131 @@
         </a>
       </div>
     </div>
+    <div class="progress" id="progress"></div>
   </header>
 
-  <main class="container">
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="hero-badge">
-        <div class="hero-badge-dot"></div>
-        FREE BUILDER RESOURCE VAULT
-      </div>
-      <h2>Production AI Workflows &amp;<br>Open-Source Alternatives</h2>
-      <p>
-        Every tool, script, and prompt featured on <strong>@sharpivoai</strong>. Copy-paste code, download blueprints, and save 5+ hours every week.
-      </p>
-
+  <section class="hero scene">
+    <div class="stars"><i style="left:7%;top:5%;animation-delay:0.0s"></i><i style="left:44%;top:28%;animation-delay:0.3s"></i><i style="left:81%;top:51%;animation-delay:0.7s"></i><i style="left:21%;top:19%;animation-delay:1.0s"></i><i style="left:58%;top:42%;animation-delay:1.4s"></i><i style="left:95%;top:10%;animation-delay:1.8s"></i><i style="left:35%;top:33%;animation-delay:2.1s"></i><i style="left:72%;top:1%;animation-delay:2.4s"></i><i style="left:12%;top:24%;animation-delay:2.8s"></i><i style="left:49%;top:47%;animation-delay:3.1s"></i><i style="left:86%;top:15%;animation-delay:3.5s"></i><i style="left:26%;top:38%;animation-delay:3.8s"></i><i style="left:63%;top:6%;animation-delay:4.2s"></i><i style="left:3%;top:29%;animation-delay:4.5s"></i></div><div class="sun"></div><span class="paper" style="left:12%;top:90px;animation-delay:-0.0s"></span><span class="paper" style="left:82%;top:130px;animation-delay:-1.3s"></span><span class="paper" style="left:22%;top:300px;animation-delay:-2.6s"></span><span class="paper" style="left:74%;top:330px;animation-delay:-3.9s"></span><span class="paper" style="left:8%;top:230px;animation-delay:-5.2s"></span><span class="paper" style="left:90%;top:260px;animation-delay:-6.5s"></span>
+    <div class="container">
+      <h2>Production AI Workflows &amp; <br>Open-Source Alternatives</h2>
+      <div class="ribbon dark">free builder resource vault</div>
+      <p class="hero-copy">Every tool, script, and prompt featured on <strong>@sharpivoai</strong>. Copy-paste code, download blueprints, and save 5+ hours every week.</p>
+    </div>
+    <div class="stage"><div class="critter " style="animation-delay:0.50s"><svg viewBox="20 40 200 236" aria-hidden="true"><ellipse cx="120" cy="264" rx="68" ry="12" fill="#080E16" opacity="0.4" />
+    <ellipse cx="96" cy="256" rx="18" ry="9" fill="#E5A93C" />
+    <ellipse cx="144" cy="256" rx="18" ry="9" fill="#E5A93C" />
+    <path d="M 62 96 L 44 48 L 92 78 Z" fill="#2A3E57" />
+    <path d="M 178 96 L 196 48 L 148 78 Z" fill="#2A3E57" />
+    <ellipse cx="120" cy="166" rx="76" ry="92" fill="#324B68" />
+    <ellipse cx="120" cy="192" rx="48" ry="58" fill="#F0DFC8" />
+    <path d="M 96 178 Q 108 190 120 178 Q 132 190 144 178" fill="none" stroke="#C9B293" stroke-width="4" stroke-linecap="round" />
+    <path d="M 102 204 Q 111 214 120 204 Q 129 214 138 204" fill="none" stroke="#C9B293" stroke-width="4" stroke-linecap="round" />
+    <path d="M 46 154 C 24 178, 30 226, 56 232 C 64 210, 62 176, 54 156 Z" fill="#24384F" />
+    <path d="M 194 154 C 216 178, 210 226, 184 232 C 176 210, 178 176, 186 156 Z" fill="#24384F" />
+    <ellipse cx="92" cy="118" rx="34" ry="34" fill="#F0DFC8" />
+    <ellipse cx="148" cy="118" rx="34" ry="34" fill="#F0DFC8" />
+    <circle cx="92" cy="118" r="16" fill="#18202B" />
+    <circle cx="97" cy="112" r="6" fill="#FFFFFF" />
+    <circle cx="148" cy="118" r="16" fill="#18202B" />
+    <circle cx="153" cy="112" r="6" fill="#FFFFFF" />
+    <circle cx="92" cy="118" r="26" fill="none" stroke="#E5A93C" stroke-width="6" />
+    <circle cx="148" cy="118" r="26" fill="none" stroke="#E5A93C" stroke-width="6" />
+    <line x1="118" y1="118" x2="122" y2="118" stroke="#E5A93C" stroke-width="6" />
+    <path d="M 110 132 L 130 132 L 120 150 Z" fill="#E5A93C" /></svg><div class="plinth"></div></div><div class="critter " style="animation-delay:0.65s"><svg viewBox="40 30 220 246" aria-hidden="true"><ellipse cx="122" cy="264" rx="68" ry="12" fill="#080E16" opacity="0.4" />
+    <path d="M 164 218 C 228 228, 250 156, 224 114 C 194 128, 174 172, 152 204 Z" fill="#C95E2C" />
+    <path d="M 224 114 C 236 128, 238 148, 228 164 L 198 148 C 204 132, 214 120, 224 114 Z" fill="#F4E5CE" />
+    <ellipse cx="96" cy="256" rx="18" ry="10" fill="#231915" />
+    <ellipse cx="144" cy="256" rx="18" ry="10" fill="#231915" />
+    <path d="M 68 156 C 50 206, 68 258, 120 258 C 172 258, 190 206, 172 156 Z" fill="#D46A34" />
+    <path d="M 88 166 C 78 206, 88 248, 120 248 C 152 248, 162 206, 152 166 Z" fill="#F4E5CE" />
+    <path d="M 74 152 Q 120 174 166 152 L 170 168 Q 120 190 70 168 Z" fill="#E5A93C" />
+    <path d="M 68 104 L 54 34 L 112 78 Z" fill="#D46A34" />
+    <path d="M 72 94 L 64 50 L 98 80 Z" fill="#231915" />
+    <path d="M 172 104 L 186 34 L 128 78 Z" fill="#D46A34" />
+    <path d="M 168 94 L 176 50 L 142 80 Z" fill="#231915" />
+    <ellipse cx="120" cy="116" rx="64" ry="50" fill="#D46A34" />
+    <path d="M 56 122 Q 84 164 120 156 Q 156 164 184 122 Q 152 128 120 116 Q 88 128 56 122 Z" fill="#F4E5CE" />
+    <circle cx="94" cy="108" r="11" fill="#1C1410" />
+    <circle cx="98" cy="104" r="4" fill="#FFFFFF" />
+    <circle cx="146" cy="108" r="11" fill="#1C1410" />
+    <circle cx="150" cy="104" r="4" fill="#FFFFFF" />
+    <ellipse cx="120" cy="134" rx="10" ry="7" fill="#1C1410" /></svg><div class="plinth"></div></div><div class="critter lead" style="animation-delay:0.35s"><svg viewBox="50 185 310 485" aria-hidden="true"><ellipse cx="170" cy="655" rx="115" ry="20" fill="#060910" opacity="0.6" />
+      <path
+        d="M 240 525 C 330 535, 360 435, 330 380 C 305 360, 270 415, 215 485 Z"
+        fill="#9D4E24"
+      />
+      <path
+        d="M 245 520 C 315 530, 345 450, 320 400 C 295 385, 270 425, 225 485 Z"
+        fill="#C1693A"
+      />
+      <path
+        d="M 105 400 C 65 520, 95 640, 170 640 C 245 640, 275 520, 235 400 C 220 365, 120 365, 105 400 Z"
+        fill="#C1693A"
+      />
+      <ellipse cx="120" cy="638" rx="34" ry="18" fill="#9D4E24" />
+      <ellipse cx="220" cy="638" rx="34" ry="18" fill="#9D4E24" />
+      <path
+        d="M 125 425 C 100 510, 115 615, 170 615 C 225 615, 240 510, 215 425 C 200 385, 140 385, 125 425 Z"
+        fill="#F0D5B8"
+      />
+          <path d="M 90 425 C 65 470, 80 515, 105 515 C 120 515, 120 470, 108 425 Z" fill="#9D4E24" />
+          <path d="M 240 425 C 275 460, 270 510, 245 510 C 230 510, 220 470, 225 425 Z" fill="#C1693A" />
+          <circle cx="258" cy="495" r="14" fill="#9D4E24" /><g transform="translate(0,-10)"><ellipse cx="85" cy="265" rx="17" ry="20" fill="#9D4E24" transform="rotate(-15, 85, 265)" />
+        <ellipse cx="85" cy="265" rx="9" ry="13" fill="#F0D5B8" transform="rotate(-15, 85, 265)" />
+        <ellipse cx="255" cy="265" rx="17" ry="20" fill="#9D4E24" transform="rotate(15, 255, 265)" />
+        <ellipse cx="255" cy="265" rx="9" ry="13" fill="#F0D5B8" transform="rotate(15, 255, 265)" />
+        <path
+          d="M 92 285 C 82 350, 115 395, 170 395 C 225 395, 258 350, 248 285 C 240 205, 100 205, 92 285 Z"
+          fill="#C1693A"
+        />
+        <ellipse cx="170" cy="335" rx="46" ry="30" fill="#F0D5B8" />
+        <path
+          d="M 161 318 C 165 315, 175 315, 179 318 C 183 322, 173 331, 170 331 C 167 331, 157 322, 161 318 Z"
+          fill="#2D150B"
+        />
+            <path d="M 170 331 L 170 339" stroke="#2D150B" stroke-width="3" stroke-linecap="round" />
+            <path
+              d="M 155 341 C 162 346, 170 342, 170 339 C 170 342, 178 346, 185 341"
+              stroke="#2D150B"
+              stroke-width="3"
+              fill="none"
+              stroke-linecap="round"
+            />
+        <line x1="126" y1="334" x2="98" y2="330" stroke="#D3B796" stroke-width="2.2" stroke-linecap="round" />
+        <line x1="127" y1="341" x2="100" y2="343" stroke="#D3B796" stroke-width="2.2" stroke-linecap="round" />
+        <line x1="214" y1="334" x2="242" y2="330" stroke="#D3B796" stroke-width="2.2" stroke-linecap="round" />
+        <line x1="213" y1="341" x2="240" y2="343" stroke="#D3B796" stroke-width="2.2" stroke-linecap="round" />
+            <ellipse cx="132" cy="292" rx="16" ry="19" fill="#21120B" />
+            <circle cx="136" cy="287" r="6" fill="#FFFFFF" />
+            <circle cx="128" cy="299" r="2.8" fill="#FFFFFF" />
+            <ellipse cx="208" cy="292" rx="16" ry="19" fill="#21120B" />
+            <circle cx="212" cy="287" r="6" fill="#FFFFFF" />
+            <circle cx="204" cy="299" r="2.8" fill="#FFFFFF" />
+            <path d="M 120 266 C 130 262, 140 264, 144 268" stroke="#7C3B18" stroke-width="3.8" stroke-linecap="round" fill="none" />
+            <path d="M 196 268 C 200 264, 210 262, 220 266" stroke="#7C3B18" stroke-width="3.8" stroke-linecap="round" fill="none" /></g></svg><div class="plinth"></div></div><div class="critter " style="animation-delay:0.80s"><svg viewBox="36 55 216 221" aria-hidden="true"><ellipse cx="122" cy="264" rx="74" ry="12" fill="#080E16" opacity="0.4" />
+    <path d="M 164 218 C 218 228, 244 202, 232 178 C 218 162, 182 178, 158 202 Z" fill="#462B1E" />
+    <line x1="184" y1="204" x2="216" y2="188" stroke="#2D1B12" stroke-width="3" stroke-linecap="round" />
+    <line x1="194" y1="214" x2="226" y2="198" stroke="#2D1B12" stroke-width="3" stroke-linecap="round" />
+    <ellipse cx="94" cy="256" rx="22" ry="10" fill="#462B1E" />
+    <ellipse cx="146" cy="256" rx="22" ry="10" fill="#462B1E" />
+    <path d="M 56 150 C 40 206, 60 258, 120 258 C 180 258, 200 206, 184 150 Z" fill="#6F442C" />
+    <ellipse cx="120" cy="204" rx="46" ry="44" fill="#E6CAA8" />
+    <circle cx="72" cy="82" r="16" fill="#462B1E" />
+    <circle cx="168" cy="82" r="16" fill="#462B1E" />
+    <ellipse cx="120" cy="116" rx="60" ry="50" fill="#6F442C" />
+    <path d="M 68 92 A 52 38 0 0 1 172 92 Z" fill="#E5A93C" />
+    <rect x="60" y="88" width="120" height="12" rx="6" fill="#C48622" />
+    <ellipse cx="120" cy="134" rx="28" ry="18" fill="#E6CAA8" />
+    <rect x="111" y="142" width="8" height="12" rx="2" fill="#FFFFFF" />
+    <rect x="121" y="142" width="8" height="12" rx="2" fill="#FFFFFF" />
+    <ellipse cx="120" cy="126" rx="10" ry="7" fill="#2A170E" />
+    <circle cx="94" cy="110" r="10" fill="#1C1410" />
+    <circle cx="97" cy="106" r="3.5" fill="#FFFFFF" />
+    <circle cx="146" cy="110" r="10" fill="#1C1410" />
+    <circle cx="149" cy="106" r="3.5" fill="#FFFFFF" /></svg><div class="plinth"></div></div></div>
+    <div class="water"><svg viewBox="0 0 2400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q75 10 150 40 T300 40 Q375 10 450 40 T600 40 Q675 10 750 40 T900 40 Q975 10 1050 40 T1200 40 Q1275 10 1350 40 T1500 40 Q1575 10 1650 40 T1800 40 Q1875 10 1950 40 T2100 40 Q2175 10 2250 40 T2400 40 V90 H0Z" fill="#13212E" stroke="#7a6231" stroke-width="2"/></svg><svg viewBox="0 0 2400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q75 10 150 40 T300 40 Q375 10 450 40 T600 40 Q675 10 750 40 T900 40 Q975 10 1050 40 T1200 40 Q1275 10 1350 40 T1500 40 Q1575 10 1650 40 T1800 40 Q1875 10 1950 40 T2100 40 Q2175 10 2250 40 T2400 40 V90 H0Z" fill="#0A131C" stroke="#4d4530" stroke-width="2"/></svg></div>
+  </section>
+  <div class="lead-wrap"><div class="container">
       <!-- Email Lead Capture -->
       <div class="lead-box">
         <div class="lead-content">
@@ -749,7 +293,10 @@
         </div>
         <div id="sub-error" style="display:none; color: #F87171; font-size: 0.88rem; font-weight: 500;"></div>
       </div>
-    </section>
+  </div></div>
+
+  <main class="vault"><div class="container">
+    <div class="section-head"><h2>The Vault</h2><div class="ribbon dark">every drop from the videos</div></div>
 
     <!-- Video Drops Quick-Jump Index -->
     <div class="drops-quicknav" id="dropsQuickNav" style="display:none;">
@@ -773,21 +320,130 @@
       <!-- Dynamic Video Drops from data/drops.json are rendered here -->
       <div id="dynamicDropsAnchor" style="display:contents;"></div>
     </div>
-  </main>
+  </div></main>
 
   <!-- Footer -->
-  <footer>
-    <div class="container footer-inner">
-      <div>
-        <strong>Sharpivo AI</strong> — Practical AI Workflows &amp; Tool Arbitrage.
-      </div>
-      <div class="dm-hint">
-        💡 Watching on Instagram or YouTube? Comment <strong>"FLOW"</strong> on any Reel or Short to get templates sent directly to your DMs.
-      </div>
-      <div>
-        &copy; 2026 Sharpivo Studio. All rights reserved. Built for builders.
-      </div>
+  <footer class="scene">
+    <div class="sun"></div>
+    <div class="container">
+      <h2>Comment FLOW</h2>
+      <div class="ribbon">templates straight to your DMs</div>
+      <p class="dm-hint">Watching on Instagram or YouTube? Comment <strong>"FLOW"</strong> on any Reel or Short to get templates sent directly to your DMs.</p>
     </div>
+    <div class="stage"><div class="critter " style="animation-delay:0.50s"><svg viewBox="20 40 200 236" aria-hidden="true"><ellipse cx="120" cy="264" rx="68" ry="12" fill="#080E16" opacity="0.4" />
+    <ellipse cx="96" cy="256" rx="18" ry="9" fill="#E5A93C" />
+    <ellipse cx="144" cy="256" rx="18" ry="9" fill="#E5A93C" />
+    <path d="M 62 96 L 44 48 L 92 78 Z" fill="#2A3E57" />
+    <path d="M 178 96 L 196 48 L 148 78 Z" fill="#2A3E57" />
+    <ellipse cx="120" cy="166" rx="76" ry="92" fill="#324B68" />
+    <ellipse cx="120" cy="192" rx="48" ry="58" fill="#F0DFC8" />
+    <path d="M 96 178 Q 108 190 120 178 Q 132 190 144 178" fill="none" stroke="#C9B293" stroke-width="4" stroke-linecap="round" />
+    <path d="M 102 204 Q 111 214 120 204 Q 129 214 138 204" fill="none" stroke="#C9B293" stroke-width="4" stroke-linecap="round" />
+    <path d="M 46 154 C 24 178, 30 226, 56 232 C 64 210, 62 176, 54 156 Z" fill="#24384F" />
+    <path d="M 194 154 C 216 178, 210 226, 184 232 C 176 210, 178 176, 186 156 Z" fill="#24384F" />
+    <ellipse cx="92" cy="118" rx="34" ry="34" fill="#F0DFC8" />
+    <ellipse cx="148" cy="118" rx="34" ry="34" fill="#F0DFC8" />
+    <circle cx="92" cy="118" r="16" fill="#18202B" />
+    <circle cx="97" cy="112" r="6" fill="#FFFFFF" />
+    <circle cx="148" cy="118" r="16" fill="#18202B" />
+    <circle cx="153" cy="112" r="6" fill="#FFFFFF" />
+    <circle cx="92" cy="118" r="26" fill="none" stroke="#E5A93C" stroke-width="6" />
+    <circle cx="148" cy="118" r="26" fill="none" stroke="#E5A93C" stroke-width="6" />
+    <line x1="118" y1="118" x2="122" y2="118" stroke="#E5A93C" stroke-width="6" />
+    <path d="M 110 132 L 130 132 L 120 150 Z" fill="#E5A93C" /></svg><div class="plinth"></div></div><div class="critter " style="animation-delay:0.65s"><svg viewBox="40 30 220 246" aria-hidden="true"><ellipse cx="122" cy="264" rx="68" ry="12" fill="#080E16" opacity="0.4" />
+    <path d="M 164 218 C 228 228, 250 156, 224 114 C 194 128, 174 172, 152 204 Z" fill="#C95E2C" />
+    <path d="M 224 114 C 236 128, 238 148, 228 164 L 198 148 C 204 132, 214 120, 224 114 Z" fill="#F4E5CE" />
+    <ellipse cx="96" cy="256" rx="18" ry="10" fill="#231915" />
+    <ellipse cx="144" cy="256" rx="18" ry="10" fill="#231915" />
+    <path d="M 68 156 C 50 206, 68 258, 120 258 C 172 258, 190 206, 172 156 Z" fill="#D46A34" />
+    <path d="M 88 166 C 78 206, 88 248, 120 248 C 152 248, 162 206, 152 166 Z" fill="#F4E5CE" />
+    <path d="M 74 152 Q 120 174 166 152 L 170 168 Q 120 190 70 168 Z" fill="#E5A93C" />
+    <path d="M 68 104 L 54 34 L 112 78 Z" fill="#D46A34" />
+    <path d="M 72 94 L 64 50 L 98 80 Z" fill="#231915" />
+    <path d="M 172 104 L 186 34 L 128 78 Z" fill="#D46A34" />
+    <path d="M 168 94 L 176 50 L 142 80 Z" fill="#231915" />
+    <ellipse cx="120" cy="116" rx="64" ry="50" fill="#D46A34" />
+    <path d="M 56 122 Q 84 164 120 156 Q 156 164 184 122 Q 152 128 120 116 Q 88 128 56 122 Z" fill="#F4E5CE" />
+    <circle cx="94" cy="108" r="11" fill="#1C1410" />
+    <circle cx="98" cy="104" r="4" fill="#FFFFFF" />
+    <circle cx="146" cy="108" r="11" fill="#1C1410" />
+    <circle cx="150" cy="104" r="4" fill="#FFFFFF" />
+    <ellipse cx="120" cy="134" rx="10" ry="7" fill="#1C1410" /></svg><div class="plinth"></div></div><div class="critter lead" style="animation-delay:0.35s"><svg viewBox="50 185 310 485" aria-hidden="true"><ellipse cx="170" cy="655" rx="115" ry="20" fill="#060910" opacity="0.6" />
+      <path
+        d="M 240 525 C 330 535, 360 435, 330 380 C 305 360, 270 415, 215 485 Z"
+        fill="#9D4E24"
+      />
+      <path
+        d="M 245 520 C 315 530, 345 450, 320 400 C 295 385, 270 425, 225 485 Z"
+        fill="#C1693A"
+      />
+      <path
+        d="M 105 400 C 65 520, 95 640, 170 640 C 245 640, 275 520, 235 400 C 220 365, 120 365, 105 400 Z"
+        fill="#C1693A"
+      />
+      <ellipse cx="120" cy="638" rx="34" ry="18" fill="#9D4E24" />
+      <ellipse cx="220" cy="638" rx="34" ry="18" fill="#9D4E24" />
+      <path
+        d="M 125 425 C 100 510, 115 615, 170 615 C 225 615, 240 510, 215 425 C 200 385, 140 385, 125 425 Z"
+        fill="#F0D5B8"
+      />
+          <path d="M 90 425 C 65 470, 80 515, 105 515 C 120 515, 120 470, 108 425 Z" fill="#9D4E24" />
+          <path d="M 240 425 C 275 460, 270 510, 245 510 C 230 510, 220 470, 225 425 Z" fill="#C1693A" />
+          <circle cx="258" cy="495" r="14" fill="#9D4E24" /><g transform="translate(0,-10)"><ellipse cx="85" cy="265" rx="17" ry="20" fill="#9D4E24" transform="rotate(-15, 85, 265)" />
+        <ellipse cx="85" cy="265" rx="9" ry="13" fill="#F0D5B8" transform="rotate(-15, 85, 265)" />
+        <ellipse cx="255" cy="265" rx="17" ry="20" fill="#9D4E24" transform="rotate(15, 255, 265)" />
+        <ellipse cx="255" cy="265" rx="9" ry="13" fill="#F0D5B8" transform="rotate(15, 255, 265)" />
+        <path
+          d="M 92 285 C 82 350, 115 395, 170 395 C 225 395, 258 350, 248 285 C 240 205, 100 205, 92 285 Z"
+          fill="#C1693A"
+        />
+        <ellipse cx="170" cy="335" rx="46" ry="30" fill="#F0D5B8" />
+        <path
+          d="M 161 318 C 165 315, 175 315, 179 318 C 183 322, 173 331, 170 331 C 167 331, 157 322, 161 318 Z"
+          fill="#2D150B"
+        />
+            <path d="M 170 331 L 170 339" stroke="#2D150B" stroke-width="3" stroke-linecap="round" />
+            <path
+              d="M 155 341 C 162 346, 170 342, 170 339 C 170 342, 178 346, 185 341"
+              stroke="#2D150B"
+              stroke-width="3"
+              fill="none"
+              stroke-linecap="round"
+            />
+        <line x1="126" y1="334" x2="98" y2="330" stroke="#D3B796" stroke-width="2.2" stroke-linecap="round" />
+        <line x1="127" y1="341" x2="100" y2="343" stroke="#D3B796" stroke-width="2.2" stroke-linecap="round" />
+        <line x1="214" y1="334" x2="242" y2="330" stroke="#D3B796" stroke-width="2.2" stroke-linecap="round" />
+        <line x1="213" y1="341" x2="240" y2="343" stroke="#D3B796" stroke-width="2.2" stroke-linecap="round" />
+            <ellipse cx="132" cy="292" rx="16" ry="19" fill="#21120B" />
+            <circle cx="136" cy="287" r="6" fill="#FFFFFF" />
+            <circle cx="128" cy="299" r="2.8" fill="#FFFFFF" />
+            <ellipse cx="208" cy="292" rx="16" ry="19" fill="#21120B" />
+            <circle cx="212" cy="287" r="6" fill="#FFFFFF" />
+            <circle cx="204" cy="299" r="2.8" fill="#FFFFFF" />
+            <path d="M 120 266 C 130 262, 140 264, 144 268" stroke="#7C3B18" stroke-width="3.8" stroke-linecap="round" fill="none" />
+            <path d="M 196 268 C 200 264, 210 262, 220 266" stroke="#7C3B18" stroke-width="3.8" stroke-linecap="round" fill="none" /></g></svg><div class="plinth"></div></div><div class="critter " style="animation-delay:0.80s"><svg viewBox="36 55 216 221" aria-hidden="true"><ellipse cx="122" cy="264" rx="74" ry="12" fill="#080E16" opacity="0.4" />
+    <path d="M 164 218 C 218 228, 244 202, 232 178 C 218 162, 182 178, 158 202 Z" fill="#462B1E" />
+    <line x1="184" y1="204" x2="216" y2="188" stroke="#2D1B12" stroke-width="3" stroke-linecap="round" />
+    <line x1="194" y1="214" x2="226" y2="198" stroke="#2D1B12" stroke-width="3" stroke-linecap="round" />
+    <ellipse cx="94" cy="256" rx="22" ry="10" fill="#462B1E" />
+    <ellipse cx="146" cy="256" rx="22" ry="10" fill="#462B1E" />
+    <path d="M 56 150 C 40 206, 60 258, 120 258 C 180 258, 200 206, 184 150 Z" fill="#6F442C" />
+    <ellipse cx="120" cy="204" rx="46" ry="44" fill="#E6CAA8" />
+    <circle cx="72" cy="82" r="16" fill="#462B1E" />
+    <circle cx="168" cy="82" r="16" fill="#462B1E" />
+    <ellipse cx="120" cy="116" rx="60" ry="50" fill="#6F442C" />
+    <path d="M 68 92 A 52 38 0 0 1 172 92 Z" fill="#E5A93C" />
+    <rect x="60" y="88" width="120" height="12" rx="6" fill="#C48622" />
+    <ellipse cx="120" cy="134" rx="28" ry="18" fill="#E6CAA8" />
+    <rect x="111" y="142" width="8" height="12" rx="2" fill="#FFFFFF" />
+    <rect x="121" y="142" width="8" height="12" rx="2" fill="#FFFFFF" />
+    <ellipse cx="120" cy="126" rx="10" ry="7" fill="#2A170E" />
+    <circle cx="94" cy="110" r="10" fill="#1C1410" />
+    <circle cx="97" cy="106" r="3.5" fill="#FFFFFF" />
+    <circle cx="146" cy="110" r="10" fill="#1C1410" />
+    <circle cx="149" cy="106" r="3.5" fill="#FFFFFF" /></svg><div class="plinth"></div></div></div>
+    <div class="water"><svg viewBox="0 0 2400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q75 10 150 40 T300 40 Q375 10 450 40 T600 40 Q675 10 750 40 T900 40 Q975 10 1050 40 T1200 40 Q1275 10 1350 40 T1500 40 Q1575 10 1650 40 T1800 40 Q1875 10 1950 40 T2100 40 Q2175 10 2250 40 T2400 40 V90 H0Z" fill="#13212E" stroke="#7a6231" stroke-width="2"/></svg><svg viewBox="0 0 2400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q75 10 150 40 T300 40 Q375 10 450 40 T600 40 Q675 10 750 40 T900 40 Q975 10 1050 40 T1200 40 Q1275 10 1350 40 T1500 40 Q1575 10 1650 40 T1800 40 Q1875 10 1950 40 T2100 40 Q2175 10 2250 40 T2400 40 V90 H0Z" fill="#0A131C" stroke="#4d4530" stroke-width="2"/></svg></div>
+    <div class="fine"><strong>Sharpivo AI</strong> — Practical AI Workflows &amp; Tool Arbitrage.<br>&copy; 2026 Sharpivo Studio. All rights reserved. Built for builders.</div>
   </footer>
 
   <!-- Scripts -->
@@ -936,8 +592,22 @@
           ...categories.map(c => `<button class="pill" onclick="setCategory('${escapeHtml(c.id)}', this)">${escapeHtml(c.label)}</button>`)
         ].join('');
       }
+      revealCards();
       highlightHashTarget();
     }
+
+    const revealer = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); revealer.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -40px 0px' });
+    function revealCards() {
+      document.querySelectorAll('#vaultGrid .card').forEach(c => { c.classList.add('reveal'); revealer.observe(c); });
+    }
+    const pauser = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('paused', !e.isIntersecting)));
+    document.querySelectorAll('.scene').forEach(s => pauser.observe(s));
+    addEventListener('scroll', () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      document.getElementById('progress').style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+    }, { passive: true });
 
     window.addEventListener('hashchange', highlightHashTarget);
     document.addEventListener('DOMContentLoaded', loadDrops);
