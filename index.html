@@ -125,6 +125,73 @@ footer h2{font:400 clamp(2.4rem,6vw,3.6rem) var(--serif);text-shadow:0 3px 16px 
 .paused *{animation-play-state:paused!important}
 @media(max-width:640px){.hero h2{font-size:2.45rem}.hero h2 br{display:none}.container{padding:0 16px}.brand-text h1{font-size:1rem}.social-btn{padding:8px}.social-btn span{display:none}.lead-box{padding:22px 16px;border-radius:40px 40px 16px 16px}.lead-form{flex-direction:column}.card{padding:20px 16px}.sun{width:340px;height:340px;margin-left:-170px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.card.reveal{opacity:1;transform:none}}
+header{background:#0A131C}
+.hero{padding-top:36px}
+.hero .lead-box{max-width:640px;margin:20px auto 0;padding:16px 20px;gap:8px;border-radius:18px;background:rgba(23,35,49,.96);animation:up .8s .6s both,glow 3s 1.6s ease-in-out infinite;position:relative;z-index:5}
+.hero .lead-content h3{font-size:1.45rem}
+.hero .lead-content p{font-size:.84rem}
+.hero .hero-copy{font-size:.95rem;margin-top:14px}
+.lead-wrap{display:none}
+.lead-btn,.btn-primary-drop{position:relative;overflow:hidden}
+.lead-btn::after,.btn-primary-drop::after,.ribbon::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 3.2s ease-in-out infinite}
+.ribbon{position:relative;overflow:hidden}
+.shoot{position:absolute;width:110px;height:2px;background:linear-gradient(90deg,transparent,var(--sun));opacity:0;transform:rotate(24deg);animation:shoot 7s linear infinite}
+.fly{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--sun);box-shadow:0 0 12px 4px rgba(240,195,98,.55);animation:fly 8s ease-in-out infinite}
+.vault{overflow:clip;padding-top:84px}
+.vault::before,.vault::after{display:none}
+.ambient{position:sticky;top:0;height:100vh;margin-bottom:-100vh;pointer-events:none;overflow:hidden;z-index:1}
+.arch{position:absolute;bottom:-20px;width:300px;height:76vh;border:2px solid rgba(193,105,58,.35);border-bottom:0;border-radius:150px 150px 0 0;background:rgba(193,105,58,.07);animation:sway 9s ease-in-out infinite}
+.arch.l{left:-150px}.arch.r{right:-150px;animation-delay:-4s}
+.lantern{position:absolute;top:70px;width:2px;height:var(--len);background:var(--clay2);transform-origin:top;animation:swing 4s ease-in-out infinite}
+.lantern::after{content:'';position:absolute;bottom:-34px;left:-13px;width:28px;height:36px;border-radius:14px 14px 9px 9px;background:var(--sun);border:3px solid var(--clay2);box-shadow:0 0 26px 8px rgba(240,195,98,.65)}
+.leaf{position:absolute;top:-30px;width:16px;height:12px;border-radius:2px 10px;background:var(--clay);animation:fall linear infinite}
+.leaf:nth-of-type(3n){background:var(--accent)}.leaf:nth-of-type(3n+1){background:var(--cream);border-radius:2px}
+.cloud{position:absolute;left:0;width:170px;height:38px;border-radius:40px;background:rgba(255,248,232,.55);animation:cross linear infinite}
+.cloud::before{content:'';position:absolute;left:36px;bottom:12px;width:76px;height:54px;border-radius:50%;background:inherit}
+.section-head{position:relative}
+.rays{position:absolute;left:50%;top:50%;width:380px;height:380px;margin:-190px 0 0 -190px;border-radius:50%;background:repeating-conic-gradient(rgba(229,169,60,.3) 0 8deg,transparent 8deg 24deg);-webkit-mask:radial-gradient(#000 15%,transparent 68%);mask:radial-gradient(#000 15%,transparent 68%);animation:spin 30s linear infinite}
+.section-head h2,.section-head .ribbon{position:relative}
+.letter{display:inline-block;white-space:pre;animation:letter 2.4s ease-in-out infinite}
+.drop-chip{animation:chip 4s ease-in-out infinite}
+.drop-chip:nth-child(even){animation-delay:-2s}
+.vault-grid{gap:92px;margin-top:88px}
+.perch{position:absolute;bottom:100%;right:34px;width:74px;cursor:pointer;animation:bob 2.8s ease-in-out infinite;transform-origin:50% 100%}
+.perch svg{display:block;width:100%;height:auto}
+.perch.jump,.critter.jump svg,.runner.jump svg{animation:flip .8s ease}
+.card{transition:translate .25s}
+.card:hover{translate:0 -7px}
+.card.reveal{transform:translateX(-70px) rotate(-3deg);transition:opacity .6s,transform .8s cubic-bezier(.2,1.5,.4,1),translate .25s}
+.card.reveal:nth-of-type(even){transform:translateX(70px) rotate(3deg)}
+.card.reveal.in{transform:none}
+.card.in .card-meta span{animation:popin .5s cubic-bezier(.2,1.8,.4,1) both}
+.card.in .card-meta span:nth-child(2){animation-delay:.12s}
+.card.in .card-meta span:nth-child(3){animation-delay:.24s}
+.card.in .card-meta span:nth-child(4){animation-delay:.36s}
+.card.in .snippet-box{animation:up .6s .3s both}
+.card.in .snippet-box~.snippet-box{animation-delay:.5s}
+.card.featured-drop{animation:glow 2.6s ease-in-out infinite}
+.confetti{position:fixed;width:10px;height:8px;border-radius:2px;z-index:200;pointer-events:none}
+.runner{position:fixed;left:0;bottom:0;width:40px;z-index:90;pointer-events:none}
+.runner svg{display:block;width:100%;height:auto}
+.runner.running svg{animation:waddle .35s linear infinite}
+footer .leaf{animation-duration:11s}
+@keyframes glow{50%{box-shadow:0 0 34px 6px rgba(229,169,60,.45)}}
+@keyframes shine{55%,100%{left:130%}}
+@keyframes shoot{0%{opacity:0;translate:0 0}4%{opacity:1}16%,100%{opacity:0;translate:320px 142px}}
+@keyframes fly{33%{transform:translate(38px,-46px)}66%{transform:translate(-30px,-18px);opacity:.3}}
+@keyframes sway{50%{transform:translateY(-22px)}}
+@keyframes swing{0%,100%{transform:rotate(9deg)}50%{transform:rotate(-9deg)}}
+@keyframes fall{to{transform:translate(90px,112vh) rotate(720deg)}}
+@keyframes cross{from{transform:translateX(-220px)}to{transform:translateX(105vw)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes letter{0%,60%,100%{transform:none}30%{transform:translateY(-10px) rotate(-4deg)}}
+@keyframes chip{50%{translate:0 -5px}}
+@keyframes popin{from{opacity:0;transform:scale(.3)}}
+@keyframes flip{45%{transform:translateY(-44px) rotate(180deg)}100%{transform:rotate(360deg)}}
+@keyframes waddle{25%{transform:translateY(-6px) rotate(-9deg)}75%{transform:translateY(-6px) rotate(9deg)}}
+@media(max-width:1200px){.lantern,.arch{display:none}}
+@media(max-width:640px){.hero{padding-top:24px}.hero .lead-content p{display:none}.perch{width:58px;right:16px}.runner{width:28px}}
+@media(prefers-reduced-motion:reduce){.ambient,.shoot,.fly,.runner,.confetti,.rays{display:none}.card.reveal,.card.reveal:nth-of-type(even){transform:none}}
   </style>
 </head>
 <body>
@@ -161,6 +228,21 @@ footer h2{font:400 clamp(2.4rem,6vw,3.6rem) var(--serif);text-shadow:0 3px 16px 
     <div class="container">
       <h2>Production AI Workflows &amp; <br>Open-Source Alternatives</h2>
       <div class="ribbon dark">free builder resource vault</div>
+      <!-- Email Lead Capture -->
+      <div class="lead-box">
+        <div class="lead-content">
+          <h3>⚡️ The Sharpivo Dispatch</h3>
+          <p>Get 1 battle-tested AI workflow and automation blueprint delivered to your inbox every Sunday. Zero fluff, 100% builder signal.</p>
+        </div>
+        <form class="lead-form" action="https://app.kit.com/forms/10267675/subscriptions" method="post" onsubmit="handleSubscribe(event)">
+          <input type="email" id="subscriber-email" name="email_address" class="lead-input" placeholder="Enter your email address..." required>
+          <button type="submit" class="lead-btn" id="sub-btn">Get Free Workflows →</button>
+        </form>
+        <div id="sub-message" style="display:none; color: var(--accent); font-size: 0.9rem; font-weight: 600;">
+          ✓ Success! Check your inbox to confirm your email and unlock The Sharpivo Dispatch.
+        </div>
+        <div id="sub-error" style="display:none; color: #F87171; font-size: 0.88rem; font-weight: 500;"></div>
+      </div>
       <p class="hero-copy">Every tool, script, and prompt featured on <strong>@sharpivoai</strong>. Copy-paste code, download blueprints, and save 5+ hours every week.</p>
     </div>
     <div class="stage"><div class="critter " style="animation-delay:0.50s"><svg viewBox="20 40 200 236" aria-hidden="true"><ellipse cx="120" cy="264" rx="68" ry="12" fill="#080E16" opacity="0.4" />
@@ -277,26 +359,8 @@ footer h2{font:400 clamp(2.4rem,6vw,3.6rem) var(--serif);text-shadow:0 3px 16px 
     <circle cx="149" cy="106" r="3.5" fill="#FFFFFF" /></svg><div class="plinth"></div></div></div>
     <div class="water"><svg viewBox="0 0 2400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q75 10 150 40 T300 40 Q375 10 450 40 T600 40 Q675 10 750 40 T900 40 Q975 10 1050 40 T1200 40 Q1275 10 1350 40 T1500 40 Q1575 10 1650 40 T1800 40 Q1875 10 1950 40 T2100 40 Q2175 10 2250 40 T2400 40 V90 H0Z" fill="#13212E" stroke="#7a6231" stroke-width="2"/></svg><svg viewBox="0 0 2400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q75 10 150 40 T300 40 Q375 10 450 40 T600 40 Q675 10 750 40 T900 40 Q975 10 1050 40 T1200 40 Q1275 10 1350 40 T1500 40 Q1575 10 1650 40 T1800 40 Q1875 10 1950 40 T2100 40 Q2175 10 2250 40 T2400 40 V90 H0Z" fill="#0A131C" stroke="#4d4530" stroke-width="2"/></svg></div>
   </section>
-  <div class="lead-wrap"><div class="container">
-      <!-- Email Lead Capture -->
-      <div class="lead-box">
-        <div class="lead-content">
-          <h3>⚡️ The Sharpivo Dispatch</h3>
-          <p>Get 1 battle-tested AI workflow and automation blueprint delivered to your inbox every Sunday. Zero fluff, 100% builder signal.</p>
-        </div>
-        <form class="lead-form" action="https://app.kit.com/forms/10267675/subscriptions" method="post" onsubmit="handleSubscribe(event)">
-          <input type="email" id="subscriber-email" name="email_address" class="lead-input" placeholder="Enter your email address..." required>
-          <button type="submit" class="lead-btn" id="sub-btn">Get Free Workflows →</button>
-        </form>
-        <div id="sub-message" style="display:none; color: var(--accent); font-size: 0.9rem; font-weight: 600;">
-          ✓ Success! Check your inbox to confirm your email and unlock The Sharpivo Dispatch.
-        </div>
-        <div id="sub-error" style="display:none; color: #F87171; font-size: 0.88rem; font-weight: 500;"></div>
-      </div>
-  </div></div>
-
-  <main class="vault"><div class="container">
-    <div class="section-head"><h2>The Vault</h2><div class="ribbon dark">every drop from the videos</div></div>
+  <main class="vault scene"><div class="ambient" aria-hidden="true"></div><div class="container">
+    <div class="section-head"><i class="rays"></i><h2>The Vault</h2><div class="ribbon dark">every drop from the videos</div></div>
 
     <!-- Video Drops Quick-Jump Index -->
     <div class="drops-quicknav" id="dropsQuickNav" style="display:none;">
@@ -698,6 +762,75 @@ footer h2{font:400 clamp(2.4rem,6vw,3.6rem) var(--serif);text-shadow:0 3px 16px 
         btn.textContent = originalText;
       }
     }
+  </script>
+  <script>
+    (() => {
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const rand = (a, b) => a + Math.random() * (b - a);
+      const add = (parent, cls, style) => {
+        const el = document.createElement('i');
+        el.className = cls; el.style.cssText = style || '';
+        parent.appendChild(el); return el;
+      };
+      const hero = document.querySelector('.hero');
+      for (let i = 0; i < 3; i++) add(hero, 'shoot', `left:${rand(0, 60)}%;top:${rand(4, 30)}%;animation-delay:${i * 2.3}s`);
+      for (let i = 0; i < 12; i++) add(hero, 'fly', `left:${rand(3, 95)}%;top:${rand(45, 92)}%;animation-delay:-${rand(0, 8)}s`);
+
+      const sky = document.querySelector('.ambient');
+      add(sky, 'arch l'); add(sky, 'arch r');
+      [['4%', 90, 0], ['9%', 190, -1.5], ['89%', 150, -.7], ['94%', 70, -2.4]].forEach(([x, len, d]) =>
+        add(sky, 'lantern', `left:${x};--len:${len}px;animation-delay:${d}s`));
+      for (let i = 0; i < 3; i++) add(sky, 'cloud', `top:${14 + i * 27}%;animation-duration:${38 + i * 14}s;animation-delay:-${i * 17}s`);
+      const few = innerWidth < 640 ? 9 : 20;
+      for (let i = 0; i < few; i++) add(sky, 'leaf', `left:${rand(0, 97)}%;animation-duration:${rand(7, 15)}s;animation-delay:-${rand(0, 15)}s`);
+
+      document.querySelectorAll('.section-head h2, footer h2').forEach(h => {
+        const text = h.textContent;
+        h.setAttribute('aria-label', text);
+        h.innerHTML = [...text].map((c, i) => `<span class="letter" aria-hidden="true" style="animation-delay:${i * .08}s">${c}</span>`).join('');
+      });
+
+      const art = [...document.querySelectorAll('.hero .critter svg')];
+      const jump = el => { el.classList.remove('jump'); void el.offsetWidth; el.classList.add('jump'); setTimeout(() => el.classList.remove('jump'), 850); };
+      document.querySelectorAll('.critter').forEach(c => c.addEventListener('click', () => jump(c)));
+
+      new MutationObserver(() => {
+        document.querySelectorAll('#vaultGrid .card').forEach((card, i) => {
+          if (card.querySelector('.perch')) return;
+          const p = add(card, 'perch');
+          p.appendChild(art[i % art.length].cloneNode(true));
+          p.addEventListener('click', () => jump(p));
+        });
+      }).observe(document.getElementById('vaultGrid'), { childList: true, subtree: true });
+
+      const runner = add(document.body, 'runner');
+      runner.appendChild(art[2].cloneNode(true));
+      let last = scrollY, stop;
+      const move = () => {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        const x = (max > 0 ? scrollY / max : 0) * (document.documentElement.clientWidth - runner.offsetWidth);
+        runner.style.transform = `translateX(${x}px) scaleX(${scrollY < last ? -1 : 1})`;
+        last = scrollY;
+        runner.classList.add('running');
+        clearTimeout(stop); stop = setTimeout(() => runner.classList.remove('running'), 180);
+      };
+      addEventListener('scroll', move, { passive: true });
+
+      const burst = (x, y) => {
+        if (calm) return;
+        const colors = ['#E5A93C', '#C1693A', '#F6EFE2', '#58B388'];
+        for (let i = 0; i < 26; i++) {
+          const bit = add(document.body, 'confetti', `left:${x}px;top:${y}px;background:${colors[i % 4]}`);
+          bit.animate([{ transform: 'none', opacity: 1 },
+            { transform: `translate(${rand(-130, 130)}px,${rand(-140, 90)}px) rotate(${rand(-540, 540)}deg)`, opacity: 0 }],
+            { duration: rand(600, 1100), easing: 'cubic-bezier(.15,.7,.3,1)' }).onfinish = () => bit.remove();
+        }
+      };
+      addEventListener('click', e => {
+        const b = e.target.closest('.copy-btn, .btn-action, .lead-btn, .pill');
+        if (b) burst(e.clientX, e.clientY);
+      });
+    })();
   </script>
 </body>
 </html>
