@@ -1,5 +1,38 @@
 [
   {
+    "slug": "folders-vs-subagents",
+    "postNumber": 10,
+    "category": "ai-engineering",
+    "badgeCat": "AI Engineering",
+    "badgeType": "Video #10 Drop",
+    "badgeSavings": "10x Less Context & Tokens",
+    "keywords": "folders vs subagents sub-agents claude code icm-architect plan code test workflow tokens read-only reviewer parallel helpers context window architecture",
+    "title": "Folders vs. Sub-Agents — Stop Wrecking Your Claude Output",
+    "summary": "Most people dump everything into one giant chat and wonder why Claude loses context. Split the job cleanly: use a folder structure (like icm-architect, 14.5k+ stars, MIT) for repo docs, saving tokens, and repeatable Plan → Code → Test workflows — and spawn sub-agents for noisy 40-file searches, read-only code reviewers, and parallel tasks.",
+    "links": [
+      {
+        "label": "💻 GitHub: RinDig/icm-architect (14.5k★, MIT)",
+        "url": "https://github.com/RinDig/icm-architect",
+        "primary": true
+      }
+    ],
+    "prompts": [
+      {
+        "title": "1. Decision Cheat Sheet (Folders vs. Sub-Agents)",
+        "code": "USE FOLDERS (icm-architect) FOR:\n• Project docs & codebase maps (put them right in your repo)\n• Saving tokens (AI opens ONLY the folder it needs, leaving the rest closed)\n• Repeatable workflows: 01-plan/ → 02-code/ → 03-test/\n  → If tests fail, fix ONLY 03-test/ and rerun instead of restarting the chat.\n\nUSE SUB-AGENTS FOR:\n• Noisy searches across 40+ files (keeps junk out of your main chat)\n• Read-only reviewers (block write access so they cannot edit your code)\n• Parallel tasks (multiple helpers run at once instead of waiting)"
+      },
+      {
+        "title": "2. Starter Plan → Code → Test Folder Layout",
+        "code": "project/\n├── docs/\n│   ├── architecture.md     # Stack, boundaries & key invariants\n│   └── codebase-map.md     # Short directory guide for AI navigation\n└── workflow/\n    ├── 01-plan/\n    │   ├── rules.md\n    │   └── output.json\n    ├── 02-code/\n    │   ├── rules.md\n    │   └── output.json\n    └── 03-test/\n        ├── rules.md\n        └── output.json"
+      },
+      {
+        "title": "3. Copy-Paste Prompt Rules",
+        "code": "• Navigating with folders:\n  \"Read docs/codebase-map.md first. Open ONLY the folder needed for this task and ignore unrelated directories.\"\n\n• Spawning a read-only reviewer sub-agent:\n  \"Launch a read-only sub-agent with NO write/edit tools. Inspect the diff for bugs, edge cases, and security risks. Return only a bullet list of findings.\""
+      }
+    ],
+    "quickRun": "Add docs/codebase-map.md → split repeatable tasks into 01-plan/ → 02-code/ → 03-test/ → isolate 40-file searches & read-only reviews in sub-agents."
+  },
+  {
     "slug": "desktop-commander-free",
     "postNumber": 8,
     "category": "desktop-ai",
