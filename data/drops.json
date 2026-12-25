@@ -1,5 +1,42 @@
 [
   {
+    "slug": "ai-physics-motion",
+    "postNumber": 12,
+    "category": "ai-engineering",
+    "badgeCat": "AI Engineering",
+    "badgeType": "Video #12 Drop",
+    "badgeSavings": "60 FPS · Deterministic",
+    "keywords": "ai motion graphics physics physics.ts remotion matter.js motion-skills remocn squash stretch camera shake sfx sync deterministic animation",
+    "title": "AI Physics Motion Library (physics.ts + Matter.js)",
+    "summary": "Instead of prompting harder, we built one reusable 685-line physics.ts library on top of a single installed engine (liabru/matter-js, MIT) for deterministic 60 fps gravity, volume-preserving squash, damped camera shake, and frame-locked SFX. Plus two reference GitHub repos (iart-ai/motion-skills and Remocn/remocn) for grabbing even more animations.",
+    "links": [
+      {
+        "label": "⚙️ Installed: liabru/matter-js (19k+★, MIT)",
+        "url": "https://github.com/liabru/matter-js",
+        "primary": true
+      },
+      {
+        "label": "🧠 Reference: iart-ai/motion-skills",
+        "url": "https://github.com/iart-ai/motion-skills"
+      },
+      {
+        "label": "🎬 Reference: Remocn/remocn (MIT Registry)",
+        "url": "https://github.com/Remocn/remocn"
+      }
+    ],
+    "prompts": [
+      {
+        "title": "1. The 4 Rules Inside Our physics.ts Library (60 fps)",
+        "code": "1. PRE-COMPUTE RIGID-BODY COLLISIONS (MATTER.JS)\n   - Run collisions once offline (substeps >= 3, cooldown >= 5 frames) and save every frame snapshot.\n   - Render static ramps/walls explicitly from shared constants — smooth and glitch-free.\n\n2. REAL GRAVITY & VOLUME-PRESERVING SQUASH\n   - Use pure quadratic fall (u * u) before impact — never ease-out into a floor.\n   - Conserve area on impact: scaleX = 1 / Math.sqrt(scaleY). Keep card/text squash subtle (4–16%); orbs/dots can go 30%+.\n\n3. DAMPED MULTI-FREQUENCY CAMERA SHAKE\n   - Blend incommensurate sine frequencies (2.9, 3.7, 2.3) with exponential decay so recoil fades out naturally.\n\n4. FRAME-LOCKED SFX CUE EXPORT\n   - Emit collision/bounce timestamps directly from physics math into an audio cue JSON so hits land on the exact frame."
+      },
+      {
+        "title": "2. Prompt to Build Your Own Reusable physics.ts",
+        "code": "Install matter-js (MIT). Build a single reusable TypeScript module `physics.ts` for deterministic 60 fps Remotion animations with: (1) an offline Matter.js runner that outputs per-frame body snapshots + collision events, (2) quadratic gravity bounce with volume-preserving squash (scaleX = 1 / sqrt(scaleY)), (3) damped multi-frequency camera shake, and (4) an audio cue exporter that converts impact frames + speeds into SFX JSON."
+      }
+    ],
+    "quickRun": "Install only `npm install matter-js @types/matter-js`, add your reusable `physics.ts`, and pull extra component ideas from `iart-ai/motion-skills` or `Remocn/remocn`."
+  },
+  {
     "slug": "folders-vs-subagents",
     "postNumber": 10,
     "category": "ai-engineering",
