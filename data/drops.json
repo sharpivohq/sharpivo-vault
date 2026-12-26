@@ -1,5 +1,46 @@
 [
   {
+    "slug": "agent-browser-guide",
+    "postNumber": 13,
+    "category": "ai-engineering",
+    "badgeCat": "AI Engineering",
+    "badgeType": "Video #13 Drop",
+    "badgeSavings": "25.6× Less RAM · -95.6% Page",
+    "keywords": "agent-browser lightpanda obscura vercel labs headless browser ai agents chrome alternative claude code cursor token saver free open source",
+    "title": "Free AI Browser Stack — agent-browser + Lightpanda + Obscura",
+    "summary": "Chrome is secretly killing your AI — burning thousands of tokens and draining RAM. Replace it with this free 2-part stack: Vercel's agent-browser translator (-95.6% smaller page) + Lightpanda browser (25.6× less idle RAM, 8.7× faster clicks), or plug in Obscura when you need built-in stealth mode. Works with Claude Code, Cursor, or any coding agent.",
+    "links": [
+      {
+        "label": "🌐 Vercel agent-browser (Apache-2.0)",
+        "url": "https://github.com/vercel-labs/agent-browser",
+        "primary": true
+      },
+      {
+        "label": "🐼 Lightpanda Browser (AGPL-3.0)",
+        "url": "https://github.com/lightpanda-io/browser"
+      },
+      {
+        "label": "🕵️ Obscura — Built-In Stealth (Apache-2.0)",
+        "url": "https://github.com/h4ckf0r0day/obscura"
+      }
+    ],
+    "prompts": [
+      {
+        "title": "1. Measured Results (Real Test, No Chrome)",
+        "code": "• Idle RAM:    322 MB  →  12.6 MB   (25.6× less)\n• Loaded RAM:  562 MB  →  108 MB    (5.2× less)\n• Page size:   532K    →  23K chars (-95.6% smaller, GitHub)\n• Click speed: 416 ms  →  48 ms     (8.7× faster)\n\nHOW THE 2-PART STACK WORKS:\n1. agent-browser (Translator) → strips messy HTML into a short labeled list\n   (Search, Login, Download) so your AI reads 95.6% less.\n2. Lightpanda (Browser underneath) → runs real JavaScript, skips drawing\n   graphics nobody sees.\n3. Obscura (Alt browser) → plug in with the same flag for built-in stealth."
+      },
+      {
+        "title": "2. Copy-Paste Beginner Setup Commands",
+        "code": "# 1. Install Vercel's agent-browser CLI\nnpm i -g agent-browser\n\n# 2. Read a page cleanly with Lightpanda (fast JS, no graphics)\nagent-browser --engine lightpanda read https://news.ycombinator.com\n\n# 3. Swap in Obscura when you need built-in stealth mode\nagent-browser --engine obscura read https://example.com\n\n# 4. Interactive labeled list (Search / Login / Download) + click by ref\nagent-browser --engine lightpanda snapshot -i\nagent-browser --engine lightpanda click @e1"
+      },
+      {
+        "title": "3. Rule to Paste into Claude Code / Cursor / Any Agent",
+        "code": "When reading or scraping text and links from the web, use `agent-browser --engine lightpanda read <url>` (or `snapshot -i` + `click @ref`) instead of launching Chrome or fetching raw HTML. Use `--engine obscura` when stealth mode is needed. Only fall back to headless Chrome for screenshots or CSS layout checks."
+      }
+    ],
+    "quickRun": "npm i -g agent-browser → run with --engine lightpanda (fast JS, no graphics) or --engine obscura (built-in stealth)."
+  },
+  {
     "slug": "ai-physics-motion",
     "postNumber": 12,
     "category": "ai-engineering",
