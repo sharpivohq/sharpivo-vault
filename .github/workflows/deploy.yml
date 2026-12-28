@@ -31,6 +31,7 @@ jobs:
           cp index.html .nojekyll _site/
           cp -r assets _site/assets
           if [ -d data ]; then cp -r data _site/data; fi
+          if [ -d code ]; then cp -r code _site/code; fi
           if [ -f CNAME ]; then cp CNAME _site/; fi
 
       - name: Setup Pages

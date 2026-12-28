@@ -3,10 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sharpivo AI — Builder Workflows &amp; Automation Vault</title>
-  <meta name="description" content="Free production-ready AI workflows, open-source SaaS alternatives, and automation blueprints. Copy-paste code & 1-click templates by Sharpivo.">
-  <link rel="icon" type="image/svg+xml" href="./assets/sharpivo_pfp.svg">
-  
+  <title>Sharpivo Vault — AI Workflows &amp; Software Engineering Internals</title>
+  <meta name="description" content="Free resource vault for Sharpivo AI (@sharpivoai) and Sharpivo Dev (@sharpivodev): production AI workflows, open-source alternatives, code diffs, and engineering internals cheat sheets.">
+  <link rel="icon" type="image/svg+xml" href="./assets/sharpivo_pfp.svg" id="siteFavicon">
   <link rel="preload" href="./assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
   <style>
 @font-face{font-family:'Instrument Serif';src:url(./assets/fonts/instrument-serif.woff2) format('woff2');font-display:swap}
@@ -14,168 +13,328 @@
 @font-face{font-family:'Space Grotesk';font-weight:300 700;src:url(./assets/fonts/space-grotesk.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Plus Jakarta Sans';font-weight:200 800;src:url(./assets/fonts/plus-jakarta-sans.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'JetBrains Mono';font-weight:100 800;src:url(./assets/fonts/jetbrains-mono.woff2) format('woff2');font-display:swap}
-:root{--night:#0F1722;--navy:#172331;--deep:#0A131C;--sand:#EBD6B7;--sand2:#DFC29A;--cream:#F6EFE2;--soft:#C8C0B2;--accent:#E5A93C;--sun:#F0C362;--clay:#C1693A;--clay2:#7C3919;--serif:'Instrument Serif',Georgia,serif;--head:'Space Grotesk',system-ui,sans-serif;--body:'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',monospace}
+
+/* ---- Channel Theme Tokens (AI default = warm twilight + sandstone + gold) ---- */
+:root,body[data-channel="ai"]{
+  --night:#0F1722;
+  --navy:#172331;
+  --surface2:#1E2D3F;
+  --deep:#0A131C;
+  --hero-bg:linear-gradient(#0F1722,#1E2D3F);
+  --vault-bg:linear-gradient(#EBD6B7,#DFC29A);
+  --vault-ink:#0F1722;
+  --vault-muted:#5A3820;
+  --vault-arch:rgba(193,105,58,.35);
+  --vault-arch-fill:rgba(193,105,58,.07);
+  --vault-cloud:rgba(255,248,232,.55);
+  --vault-rays:rgba(229,169,60,.3);
+  --vault-pill-border:rgba(23,35,49,.35);
+  --vault-pill-ink:#172331;
+  --vault-pill-active-bg:#172331;
+  --vault-pill-active-ink:#F0C362;
+  --vault-input-bg:#F6EFE2;
+  --vault-input-ink:#0F1722;
+  --vault-input-border:#172331;
+  --vault-chip-bg:#F6EFE2;
+  --vault-chip-border:rgba(124,57,25,.28);
+  --vault-chip-ink:#0F1722;
+  --vault-chip-hover-bg:#E5A93C;
+  --vault-chip-hover-ink:#0F1722;
+  --footer-bg:linear-gradient(#2a1d2e,#6b3a30 70%,#0A131C);
+  --sand:#EBD6B7;
+  --sand2:#DFC29A;
+  --cream:#F6EFE2;
+  --soft:#C8C0B2;
+  --text-dim:#B8B0A2;
+  --accent:#E5A93C;
+  --accent-rgb:229,169,60;
+  --accent-ink:#0F1722;
+  --sun:#F0C362;
+  --sun-glow:rgba(240,195,98,.65);
+  --orb-bg:radial-gradient(circle,#F0C362 0 39%,rgba(193,105,58,.5) 40% 52%,rgba(193,105,58,.2) 53% 69%,transparent 70%);
+  --clay:#C1693A;
+  --clay2:#7C3919;
+  --lantern-body:#F0C362;
+  --lantern-border:#7C3919;
+  --leaf-a:#C1693A;
+  --leaf-b:#E5A93C;
+  --leaf-c:#F6EFE2;
+  --wave-top-fill:#13212E;
+  --wave-top-stroke:#7a6231;
+  --wave-bot-fill:#0A131C;
+  --wave-bot-stroke:#4d4530;
+  --header-bg:rgba(10,19,28,.96);
+  --header-border:rgba(229,169,60,.28);
+  --lead-border:#E5A93C;
+  --card-bg:#172331;
+  --card-alt-border:#C1693A;
+  --card-shadow:rgba(124,57,25,.28);
+  --badge-good-bg:rgba(88,179,136,.16);
+  --badge-good-ink:#7FD3AA;
+  --serif:'Instrument Serif',Georgia,serif;
+  --head:'Space Grotesk',system-ui,sans-serif;
+  --body:'Plus Jakarta Sans',system-ui,sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+
+/* ---- Dev Channel Theme (Night Observatory = deep slate + muted indigo) ---- */
+body[data-channel="dev"]{
+  --night:#0D1117;
+  --navy:#161B22;
+  --surface2:#1E2533;
+  --deep:#070A0F;
+  --hero-bg:linear-gradient(#070A0F,#111827 72%,#0D1117);
+  --vault-bg:linear-gradient(#0D1117,#101622 50%,#0B0F18);
+  --vault-ink:#F0F6FC;
+  --vault-muted:#A5B4FC;
+  --vault-arch:rgba(129,140,248,.22);
+  --vault-arch-fill:rgba(79,70,229,.06);
+  --vault-cloud:rgba(129,140,248,.12);
+  --vault-rays:rgba(129,140,248,.26);
+  --vault-pill-border:rgba(129,140,248,.35);
+  --vault-pill-ink:#CBD5E1;
+  --vault-pill-active-bg:#818CF8;
+  --vault-pill-active-ink:#070A0F;
+  --vault-input-bg:#161B22;
+  --vault-input-ink:#F0F6FC;
+  --vault-input-border:rgba(129,140,248,.48);
+  --vault-chip-bg:#161B22;
+  --vault-chip-border:rgba(129,140,248,.34);
+  --vault-chip-ink:#E2E8F0;
+  --vault-chip-hover-bg:#818CF8;
+  --vault-chip-hover-ink:#070A0F;
+  --footer-bg:linear-gradient(#0D1117,#1E1B4B 68%,#070A0F);
+  --cream:#F0F6FC;
+  --soft:#9BA7B4;
+  --text-dim:#8B949E;
+  --accent:#818CF8;
+  --accent-rgb:129,140,248;
+  --accent-ink:#070A0F;
+  --sun:#A5B4FC;
+  --sun-glow:rgba(129,140,248,.58);
+  --orb-bg:radial-gradient(circle,#161B2A 0 36%,#818CF8 37% 39.5%,rgba(129,140,248,.45) 40% 52%,rgba(79,70,229,.18) 53% 69%,transparent 70%);
+  --clay:#4F46E5;
+  --clay2:#2E2A70;
+  --lantern-body:#A5B4FC;
+  --lantern-border:#312E81;
+  --leaf-a:#6366F1;
+  --leaf-b:#818CF8;
+  --leaf-c:#34D399;
+  --wave-top-fill:#111827;
+  --wave-top-stroke:#4F46E5;
+  --wave-bot-fill:#070A0F;
+  --wave-bot-stroke:#312E81;
+  --header-bg:rgba(7,10,15,.95);
+  --header-border:rgba(129,140,248,.3);
+  --lead-border:#818CF8;
+  --card-bg:#161B22;
+  --card-alt-border:#4F46E5;
+  --card-shadow:rgba(0,0,0,.45);
+  --badge-good-bg:rgba(52,211,153,.16);
+  --badge-good-ink:#6EE7B7;
+}
+
 *{box-sizing:border-box;margin:0;padding:0}
 html{overflow-x:clip;scroll-behavior:smooth}
-body{background:var(--deep);color:var(--cream);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{background:var(--deep);color:var(--cream);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip;transition:background-color .3s ease,color .3s ease}
 .container{max-width:1040px;margin:0 auto;padding:0 24px;width:100%;min-width:0;position:relative;z-index:2}
-header{position:sticky;top:0;z-index:100;padding:14px 0;background:rgba(10,19,28,.94);border-bottom:1px solid rgba(229,169,60,.25)}
-.progress{position:absolute;left:0;bottom:-2px;height:3px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
-.nav-inner{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;min-width:0}
-.brand-pfp{width:42px;height:42px;border-radius:50%;border:2px solid var(--accent)}
-.brand-text h1{font-family:var(--head);font-size:1.2rem;white-space:nowrap}
-.brand-text span{color:var(--accent)}
-.social-links{display:flex;gap:8px}
-.social-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:20px;font-size:.82rem;font-weight:600;text-decoration:none;color:var(--cream);background:var(--navy);border:1px solid rgba(255,255,255,.1);transition:transform .2s,color .2s,border-color .2s}
+
+/* ---- Dev-specific mascot gear & accent tinting ---- */
+.dev-gear{display:none}
+body[data-channel="dev"] .dev-gear{display:inline}
+body[data-channel="dev"] .critter-accent-fill{fill:#818CF8}
+body[data-channel="dev"] .critter-accent-fill-dark{fill:#4F46E5}
+body[data-channel="dev"] .critter-accent-stroke{stroke:#818CF8}
+
+/* ---- Header & Channel Switcher ---- */
+header{position:sticky;top:0;z-index:100;padding:12px 0;background:var(--header-bg);border-bottom:1px solid var(--header-border);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.progress{position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
+.nav-inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit;min-width:0;justify-self:start}
+.brand-pfp{width:40px;height:40px;border-radius:50%;border:2px solid var(--accent);object-fit:cover;flex-shrink:0;background:var(--deep)}
+.brand-text{display:flex;align-items:center;gap:8px;min-width:0}
+.brand-text h1{font-family:var(--head);font-size:1.15rem;letter-spacing:.02em;white-space:nowrap}
+.brand-channel-tag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:6px;background:rgba(var(--accent-rgb),.18);border:1px solid rgba(var(--accent-rgb),.45);color:var(--accent);font:700 .7rem var(--mono);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+
+.channel-switch{display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);justify-self:center}
+.ch-tab{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border:0;border-radius:999px;background:transparent;color:var(--soft);font:700 .8rem var(--head);cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,transform .15s}
+.ch-tab:hover{color:var(--cream)}
+.ch-tab .ch-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.ch-tab[data-target="ai"] .ch-dot{background:#E5A93C}
+.ch-tab[data-target="dev"] .ch-dot{background:#818CF8}
+.ch-tab .ch-count{font:700 .68rem var(--mono);padding:1px 6px;border-radius:999px;background:rgba(255,255,255,.08);color:inherit;opacity:.85}
+.ch-tab.active[data-target="ai"]{background:#E5A93C;color:#0F1722}
+.ch-tab.active[data-target="ai"] .ch-dot{background:#0F1722}
+.ch-tab.active[data-target="ai"] .ch-count{background:rgba(15,23,34,.18)}
+.ch-tab.active[data-target="dev"]{background:#818CF8;color:#070A0F}
+.ch-tab.active[data-target="dev"] .ch-dot{background:#070A0F}
+.ch-tab.active[data-target="dev"] .ch-count{background:rgba(7,10,15,.18)}
+
+.social-links{display:flex;gap:8px;justify-self:end}
+.social-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:20px;font-size:.8rem;font-weight:600;text-decoration:none;color:var(--cream);background:var(--navy);border:1px solid rgba(255,255,255,.11);transition:transform .2s,color .2s,border-color .2s}
 .social-btn:hover{transform:translateY(-2px);color:var(--accent);border-color:var(--accent)}
-.social-icon{width:15px;height:15px;fill:currentColor}
-.hero{position:relative;text-align:center;background:linear-gradient(#0F1722,#1E2D3F);padding-top:64px;overflow:hidden}
+.social-icon{width:15px;height:15px;fill:currentColor;flex-shrink:0}
+
+/* ---- Hero ---- */
+.hero{position:relative;text-align:center;background:var(--hero-bg);padding-top:38px;overflow:hidden}
 .stars i{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--sun);animation:twinkle 3s ease-in-out infinite}
-.sun{position:absolute;top:10px;left:50%;width:460px;height:460px;margin-left:-230px;border-radius:50%;background:radial-gradient(circle,#F0C362 0 39%,rgba(193,105,58,.5) 40% 52%,rgba(193,105,58,.2) 53% 69%,transparent 70%);animation:rise 1.4s cubic-bezier(.2,.8,.2,1) both,breathe 6s 1.4s ease-in-out infinite;opacity:.9}
-.paper{position:absolute;width:18px;height:13px;border-radius:2px;background:var(--cream);animation:drift 9s ease-in-out infinite}
+body[data-channel="dev"] .stars i:nth-child(3n){width:3px;height:3px;background:#F0F6FC;opacity:.8}
+.sun{position:absolute;top:8px;left:50%;width:460px;height:460px;margin-left:-230px;border-radius:50%;background:var(--orb-bg);animation:rise 1.4s cubic-bezier(.2,.8,.2,1) both,breathe 6s 1.4s ease-in-out infinite;opacity:.92}
+.paper{position:absolute;width:18px;height:13px;border-radius:2px;background:var(--cream);animation:drift 9s ease-in-out infinite;z-index:0;pointer-events:none}
 .paper:nth-child(even){background:var(--accent)}
-.hero h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,7vw,4.8rem);line-height:1.05;text-shadow:0 3px 18px rgba(10,19,28,.95),0 0 4px rgba(10,19,28,.9);animation:up .8s .1s both}
-.ribbon{display:inline-block;margin-top:18px;padding:5px 30px;background:var(--accent);color:var(--night);font:italic 1.2rem var(--serif);clip-path:polygon(0 0,100% 0,calc(100% - 12px) 50%,100% 100%,0 100%,12px 50%);animation:unfurl .7s .5s both}
-.ribbon.dark{background:var(--navy);color:var(--cream)}
-.hero-copy{max-width:600px;margin:18px auto 0;font-size:1.05rem;background:rgba(10,19,28,.82);border-radius:16px;padding:12px 18px;animation:up .8s .7s both}
-.stage{display:flex;justify-content:center;align-items:flex-end;gap:clamp(4px,4vw,48px);margin-top:36px;position:relative;z-index:2}
-.critter{display:flex;flex-direction:column;align-items:center;width:clamp(68px,13vw,130px);animation:up .9s both}
+body[data-channel="dev"] .paper{opacity:.38;border:1px solid rgba(129,140,248,.65);background:rgba(129,140,248,.16)}
+body[data-channel="dev"] .paper:nth-child(even){background:rgba(52,211,153,.14);border-color:rgba(52,211,153,.5)}
+.hero h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.5rem,7vw,4.75rem);line-height:1.05;text-shadow:0 3px 18px rgba(7,10,15,.95),0 0 4px rgba(7,10,15,.9);animation:up .8s .1s both;position:relative;z-index:2}
+.ribbon{display:inline-block;margin-top:16px;padding:5px 30px;background:var(--accent);color:var(--accent-ink);font:italic 1.2rem var(--serif);clip-path:polygon(0 0,100% 0,calc(100% - 12px) 50%,100% 100%,0 100%,12px 50%);animation:unfurl .7s .4s both;position:relative;overflow:hidden;z-index:2}
+.ribbon.dark{background:var(--navy);color:var(--cream);border:1px solid rgba(var(--accent-rgb),.3)}
+.hero .lead-box{max-width:640px;margin:20px auto 0;padding:16px 20px;display:flex;flex-direction:column;gap:8px;border-radius:18px;background:rgba(22,27,34,.94);border:2px solid var(--lead-border);text-align:center;animation:up .8s .5s both,glow 3.4s 1.4s ease-in-out infinite;position:relative;z-index:5}
+body[data-channel="ai"] .hero .lead-box{background:rgba(23,35,49,.95)}
+.hero .lead-content h3{font:400 1.48rem var(--serif)}
+.hero .lead-content p{font-size:.85rem;color:var(--soft)}
+.lead-form{display:flex;gap:10px;flex-wrap:wrap}
+.lead-input{flex:1;min-width:0;padding:12px 18px;border-radius:10px;background:var(--deep);border:1px solid rgba(255,255,255,.15);color:var(--cream);font:inherit}
+.lead-btn{padding:12px 22px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font:700 .95rem var(--head);cursor:pointer;transition:transform .2s;position:relative;overflow:hidden}
+.lead-btn:hover{transform:translateY(-2px) scale(1.02)}
+.lead-btn:disabled{opacity:.7;cursor:wait}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hero-copy{max-width:620px;margin:14px auto 0;font-size:.96rem;background:rgba(7,10,15,.82);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:11px 18px;animation:up .8s .65s both;position:relative;z-index:5}
+.hero-copy strong{color:var(--accent)}
+.channel-bridge{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 8px;margin-top:12px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:var(--cream);font:.8rem var(--body);font-weight:600;cursor:pointer;text-align:center;transition:transform .2s,border-color .2s,background .2s;position:relative;z-index:5}
+.channel-bridge:hover{transform:translateY(-2px);border-color:var(--bridge-accent,#818CF8);background:rgba(255,255,255,.1)}
+.channel-bridge .bridge-accent{color:var(--bridge-accent,#818CF8);font-weight:700;white-space:nowrap}
+
+.stage{display:flex;justify-content:center;align-items:flex-end;gap:clamp(4px,4vw,48px);margin-top:30px;position:relative;z-index:2}
+.critter{display:flex;flex-direction:column;align-items:center;width:clamp(68px,13vw,130px);animation:up .9s both;cursor:pointer}
 .critter.lead{width:clamp(100px,18vw,180px)}
 .critter svg{width:100%;height:auto;display:block;animation:bob 3.6s ease-in-out infinite;transform-origin:50% 100%}
 .critter:hover svg{animation:hop .6s ease}
 .plinth{width:105%;height:30px;margin-top:-10px;background:var(--clay2);border-radius:0 0 50% 50%;position:relative}
 .plinth::before{content:'';position:absolute;left:0;right:0;top:-8px;height:18px;border-radius:50%;background:var(--clay)}
-
-.water{position:relative;height:90px;margin-top:-34px;z-index:3;overflow:hidden;pointer-events:none}
+.water{position:relative;height:88px;margin-top:-34px;z-index:3;overflow:hidden;pointer-events:none}
 .water svg{position:absolute;bottom:0;left:0;width:200%;height:100%;animation:flow 14s linear infinite}
 .water svg+svg{height:70%;animation-duration:9s;animation-direction:reverse}
-.lead-wrap{position:relative;background:var(--deep);padding:10px 0 56px;margin-top:-1px;z-index:4}
-.lead-box{max-width:680px;margin:0 auto;padding:26px 28px;display:flex;flex-direction:column;gap:14px;background:var(--navy);border:2px solid var(--accent);border-radius:120px 120px 18px 18px/60px 60px 18px 18px;text-align:center}
-.lead-content h3{font:400 1.8rem var(--serif)}
-.lead-content p{font-size:.92rem;color:var(--soft)}
-.lead-form{display:flex;gap:10px;flex-wrap:wrap}
-.lead-input{flex:1;min-width:0;padding:12px 18px;border-radius:10px;background:var(--deep);border:1px solid rgba(255,255,255,.14);color:var(--cream);font:inherit}
-.lead-btn{padding:12px 22px;border:0;border-radius:10px;background:var(--accent);color:var(--night);font:700 .95rem var(--head);cursor:pointer;transition:transform .2s}
-.lead-btn:hover{transform:translateY(-2px) scale(1.02)}
-.lead-btn:disabled{opacity:.7;cursor:wait}
-input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.vault{background:linear-gradient(#EBD6B7,#DFC29A);color:var(--night);padding:56px 0 90px;position:relative;overflow:hidden}
-.vault::before,.vault::after{content:'';position:absolute;top:70px;width:340px;height:640px;border:2px solid rgba(193,105,58,.3);border-bottom:0;border-radius:170px 170px 0 0;background:rgba(193,105,58,.07)}
-.vault::before{left:-130px}.vault::after{right:-130px}
-.section-head{text-align:center;margin-bottom:32px}
-.section-head h2{font:400 clamp(2.2rem,5vw,3.2rem) var(--serif);line-height:1.1}
+
+/* ---- Vault Main Section ---- */
+.vault{background:var(--vault-bg);color:var(--vault-ink);padding:80px 0 96px;position:relative;overflow:clip;margin-top:-1px}
+.ambient{position:sticky;top:0;height:100vh;margin-bottom:-100vh;pointer-events:none;overflow:hidden;z-index:1}
+.arch{position:absolute;bottom:-20px;width:300px;height:76vh;border:2px solid var(--vault-arch);border-bottom:0;border-radius:150px 150px 0 0;background:var(--vault-arch-fill);animation:sway 9s ease-in-out infinite}
+.arch.l{left:-150px}.arch.r{right:-150px;animation-delay:-4s}
+.lantern{position:absolute;top:70px;width:2px;height:var(--len);background:var(--lantern-border);transform-origin:top;animation:swing 4s ease-in-out infinite}
+.lantern::after{content:'';position:absolute;bottom:-34px;left:-13px;width:28px;height:36px;border-radius:14px 14px 9px 9px;background:var(--lantern-body);border:3px solid var(--lantern-border);box-shadow:0 0 26px 8px var(--sun-glow)}
+.leaf{position:absolute;top:-30px;width:16px;height:12px;border-radius:2px 10px;background:var(--leaf-a);animation:fall linear infinite;opacity:.85}
+.leaf:nth-of-type(3n){background:var(--leaf-b)}.leaf:nth-of-type(3n+1){background:var(--leaf-c);border-radius:2px}
+body[data-channel="dev"] .leaf{width:10px;height:10px;border-radius:2px;opacity:.45}
+.cloud{position:absolute;left:0;width:170px;height:38px;border-radius:40px;background:var(--vault-cloud);animation:cross linear infinite}
+.cloud::before{content:'';position:absolute;left:36px;bottom:12px;width:76px;height:54px;border-radius:50%;background:inherit}
+body[data-channel="dev"] .cloud{opacity:.45}
+
+.section-head{text-align:center;margin-bottom:28px;position:relative}
+.rays{position:absolute;left:50%;top:50%;width:380px;height:380px;margin:-190px 0 0 -190px;border-radius:50%;background:repeating-conic-gradient(var(--vault-rays) 0 8deg,transparent 8deg 24deg);-webkit-mask:radial-gradient(#000 15%,transparent 68%);mask:radial-gradient(#000 15%,transparent 68%);animation:spin 30s linear infinite}
+.section-head h2{font:400 clamp(2.2rem,5vw,3.3rem) var(--serif);line-height:1.1;position:relative}
 .section-head .ribbon{margin-top:8px}
-.drops-quicknav{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
-.drops-quicknav-label{font:700 .78rem var(--mono);color:var(--clay2)}
-.drop-chip{padding:5px 12px;border-radius:999px;background:var(--cream);border:1px solid rgba(124,57,25,.25);color:var(--night);font-size:.8rem;font-weight:600;text-decoration:none;transition:transform .2s,background .2s}
-.drop-chip:hover{transform:translateY(-2px) rotate(-1deg);background:var(--accent)}
-.controls{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:40px}
+.letter{display:inline-block;white-space:pre;animation:letter 2.4s ease-in-out infinite}
+
+.drops-quicknav{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.drops-quicknav-label{font:700 .76rem var(--mono);color:var(--vault-muted);letter-spacing:.03em}
+.drop-chip{padding:5px 12px;border-radius:999px;background:var(--vault-chip-bg);border:1px solid var(--vault-chip-border);color:var(--vault-chip-ink);font-size:.79rem;font-weight:600;text-decoration:none;transition:transform .2s,background .2s,color .2s;animation:chip 4s ease-in-out infinite}
+.drop-chip:nth-child(even){animation-delay:-2s}
+.drop-chip:hover{transform:translateY(-2px) rotate(-1deg);background:var(--vault-chip-hover-bg);color:var(--vault-chip-hover-ink);border-color:var(--vault-chip-hover-bg)}
+
+.controls{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:28px}
 .search-box{flex:1;min-width:min(260px,100%);position:relative}
-.search-box input{width:100%;padding:12px 16px 12px 42px;border-radius:12px;border:2px solid var(--navy);background:var(--cream);color:var(--night);font:inherit;font-size:.92rem}
-.search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%)}
+.search-box input{width:100%;padding:12px 16px 12px 42px;border-radius:12px;border:2px solid var(--vault-input-border);background:var(--vault-input-bg);color:var(--vault-input-ink);font:inherit;font-size:.92rem}
+.search-box input::placeholder{color:var(--soft);opacity:.85}
+body[data-channel="ai"] .search-box input::placeholder{color:#6B7280}
+.search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);pointer-events:none}
 .filter-pills{display:flex;gap:8px;overflow-x:auto;max-width:100%;padding:3px}
-.pill{padding:8px 14px;border-radius:20px;background:transparent;border:1px solid rgba(23,35,49,.35);color:var(--navy);font:600 .82rem var(--body);cursor:pointer;white-space:nowrap}
-.pill.active,.pill:hover{background:var(--navy);color:var(--sun);border-color:var(--navy)}
-.vault-grid{display:flex;flex-direction:column;gap:36px}
-.card{position:relative;min-width:0;padding:28px;background:var(--navy);color:var(--cream);border-radius:4px 18px 18px 18px;border:2px solid transparent;scroll-margin-top:110px;box-shadow:0 14px 0 -4px rgba(124,57,25,.28)}
-.card::before{content:'';position:absolute;left:-2px;top:-16px;width:130px;height:18px;background:var(--navy);border-radius:10px 10px 0 0}
-.card:nth-child(even)::before{background:var(--clay)}
-.card:nth-child(even){border-color:var(--clay)}
+.pill{padding:8px 14px;border-radius:20px;background:transparent;border:1px solid var(--vault-pill-border);color:var(--vault-pill-ink);font:600 .82rem var(--body);cursor:pointer;white-space:nowrap;transition:background .18s,color .18s,border-color .18s}
+.pill.active,.pill:hover{background:var(--vault-pill-active-bg);color:var(--vault-pill-active-ink);border-color:var(--vault-pill-active-bg)}
+
+/* ---- Drop Cards ---- */
+.vault-grid{display:flex;flex-direction:column;gap:92px;margin-top:86px}
+.card{position:relative;min-width:0;padding:28px;background:var(--card-bg);color:var(--cream);border-radius:4px 18px 18px 18px;border:2px solid rgba(255,255,255,.06);scroll-margin-top:116px;box-shadow:0 14px 0 -4px var(--card-shadow);transition:translate .25s,box-shadow .25s}
+.card::before{content:'';position:absolute;left:-2px;top:-16px;width:130px;height:18px;background:var(--card-bg);border-radius:10px 10px 0 0}
+.card:nth-child(even)::before{background:var(--card-alt-border)}
+.card:nth-child(even){border-color:var(--card-alt-border)}
 .card.featured-drop,.card.hash-target{border-color:var(--accent)}
-.card.featured-drop::before{background:var(--accent)}
-.card.hash-target{box-shadow:0 0 0 4px rgba(229,169,60,.55)}
-.card.reveal{opacity:0;transform:translateY(46px);transition:opacity .6s,transform .6s cubic-bezier(.2,1.3,.4,1)}
+.card.featured-drop::before,.card.hash-target::before{background:var(--accent)}
+.card.featured-drop{animation:glow 2.8s ease-in-out infinite}
+.card.hash-target{box-shadow:0 0 0 4px rgba(var(--accent-rgb),.5)}
+.card:hover{translate:0 -7px}
+.card.reveal{opacity:0;transform:translateX(-64px) rotate(-2.5deg);transition:opacity .55s,transform .75s cubic-bezier(.2,1.35,.4,1),translate .25s}
+.card.reveal:nth-of-type(even){transform:translateX(64px) rotate(2.5deg)}
 .card.reveal.in{opacity:1;transform:none}
-.card-header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.card.in .card-meta span{animation:popin .45s cubic-bezier(.2,1.6,.4,1) both}
+.card.in .card-meta span:nth-child(2){animation-delay:.1s}
+.card.in .card-meta span:nth-child(3){animation-delay:.18s}
+.card.in .card-meta span:nth-child(4){animation-delay:.26s}
+.card.in .snippet-box{animation:up .55s .22s both}
+.card.in .snippet-box~.snippet-box{animation-delay:.38s}
+
+.card-header{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:14px}
 .card-meta{display:flex;gap:8px;flex-wrap:wrap}
-.badge-cat,.badge-type,.badge-savings{padding:4px 10px;border-radius:6px;font-size:.75rem;font-weight:700}
-.badge-cat{background:rgba(229,169,60,.16);color:var(--sun);text-transform:uppercase;letter-spacing:.5px}
-.badge-type{background:var(--deep);color:var(--soft)}
-.badge-savings{background:rgba(88,179,136,.16);color:#7FD3AA}
-.card-title{font:400 1.9rem/1.2 var(--serif);margin-bottom:8px}
-.card-desc{color:var(--soft);margin-bottom:20px}
+.badge-cat,.badge-type,.badge-savings{padding:4px 10px;border-radius:6px;font-size:.74rem;font-weight:700}
+.badge-cat{background:rgba(var(--accent-rgb),.16);color:var(--sun);text-transform:uppercase;letter-spacing:.45px}
+.badge-featured{background:var(--accent);color:var(--accent-ink)}
+.badge-type{background:var(--deep);color:var(--soft);border:1px solid rgba(255,255,255,.06)}
+.badge-savings{background:var(--badge-good-bg);color:var(--badge-good-ink)}
+.card-title{font:400 1.95rem/1.18 var(--serif);margin-bottom:8px}
+.card-desc{color:var(--soft);margin-bottom:20px;font-size:.97rem}
 .card strong{color:var(--sun)}
-.snippet-box{background:var(--deep);border:1px solid rgba(255,255,255,.1);border-radius:10px;overflow:hidden;margin-bottom:16px;min-width:0}
-.snippet-header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid rgba(255,255,255,.08);font:.8rem var(--mono);color:var(--soft)}
-.copy-btn{padding:5px 12px;border-radius:6px;background:var(--navy);border:1px solid rgba(255,255,255,.16);color:var(--cream);font:600 .75rem var(--mono);cursor:pointer}
-.copy-btn:hover,.copy-btn.copied{background:var(--accent);color:var(--night)}
-.copy-btn.copied{animation:pop .4s}
+.card-links{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.quick-run{font-size:.85rem;color:var(--text-dim);margin-top:4px}
+
+.snippet-box{background:var(--deep);border:1px solid rgba(255,255,255,.1);border-radius:10px;overflow:hidden;margin-bottom:12px;min-width:0}
+.snippet-header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid rgba(255,255,255,.08);font:.8rem var(--mono);color:var(--soft);background:rgba(255,255,255,.02)}
+.copy-btn{padding:5px 12px;border-radius:6px;background:var(--navy);border:1px solid rgba(255,255,255,.16);color:var(--cream);font:600 .75rem var(--mono);cursor:pointer;transition:background .15s,color .15s}
+.copy-btn:hover,.copy-btn.copied{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.copy-btn.copied{animation:pop .35s}
 pre{max-width:100%;max-height:420px;overflow:auto}
-pre code{display:block;padding:16px;font:.85rem/1.5 var(--mono);color:#E2E8F0}
-.btn-action{display:inline-block;padding:10px 18px;border-radius:8px;border:1px solid rgba(255,255,255,.18);color:var(--cream);text-decoration:none;font-size:.85rem;font-weight:600;transition:transform .2s;overflow-wrap:anywhere}
+pre code{display:block;padding:16px;font:.84rem/1.55 var(--mono);color:#E6EDF3}
+.btn-action{display:inline-block;padding:10px 18px;border-radius:8px;border:1px solid rgba(255,255,255,.18);color:var(--cream);text-decoration:none;font-size:.85rem;font-weight:600;transition:transform .2s,border-color .2s;overflow-wrap:anywhere}
 .btn-action:hover{transform:translateY(-2px);border-color:var(--accent)}
-.btn-primary-drop{background:var(--accent);border-color:var(--accent);color:var(--night);font-weight:700}
-footer{position:relative;text-align:center;background:linear-gradient(#2a1d2e,#6b3a30 70%,#0A131C);padding-top:60px;overflow:hidden}
+.btn-primary-drop{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700;position:relative;overflow:hidden}
+.lead-btn::after,.btn-primary-drop::after,.ribbon::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 3.2s ease-in-out infinite}
+
+.perch{position:absolute;bottom:100%;right:34px;width:74px;cursor:pointer;animation:bob 2.8s ease-in-out infinite;transform-origin:50% 100%}
+.perch svg{display:block;width:100%;height:auto}
+.perch.jump,.critter.jump svg,.runner.jump svg{animation:flip .8s ease}
+
+/* ---- Empty State ---- */
+.empty-state{padding:36px 24px;border-radius:18px;background:var(--card-bg);color:var(--cream);border:2px dashed rgba(var(--accent-rgb),.45);text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.empty-state h3{font:400 1.8rem var(--serif)}
+.empty-state p{color:var(--soft);max-width:460px;font-size:.94rem}
+.empty-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:4px}
+
+/* ---- Footer ---- */
+footer{position:relative;text-align:center;background:var(--footer-bg);padding-top:60px;overflow:hidden}
 footer .sun{top:130px}
 footer .container{display:flex;flex-direction:column;align-items:center;gap:14px}
-footer h2{font:400 clamp(2.4rem,6vw,3.6rem) var(--serif);text-shadow:0 3px 16px rgba(10,19,28,.9)}
-.dm-hint{max-width:560px;background:rgba(10,19,28,.84);border-radius:14px;padding:12px 18px;font-size:.9rem}
-.fine{position:relative;z-index:4;background:var(--deep);padding:6px 24px 28px;font-size:.82rem;color:var(--soft)}
+footer h2{font:400 clamp(2.4rem,6vw,3.6rem) var(--serif);text-shadow:0 3px 16px rgba(7,10,15,.9)}
+.dm-hint{max-width:580px;background:rgba(7,10,15,.82);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px 18px;font-size:.9rem}
+.dm-hint strong{color:var(--accent)}
+.fine{position:relative;z-index:4;background:var(--deep);padding:8px 24px 28px;font-size:.82rem;color:var(--soft)}
+
+/* ---- Ambient Motion Elements ---- */
+.shoot{position:absolute;width:110px;height:2px;background:linear-gradient(90deg,transparent,var(--sun));opacity:0;transform:rotate(24deg);animation:shoot 7s linear infinite;z-index:0;pointer-events:none}
+.fly{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--sun);box-shadow:0 0 12px 4px var(--sun-glow);animation:fly 8s ease-in-out infinite;z-index:0;pointer-events:none}
+.confetti{position:fixed;width:10px;height:8px;border-radius:2px;z-index:200;pointer-events:none}
+.runner{position:fixed;left:0;bottom:2px;width:32px;z-index:90;pointer-events:none;opacity:.9;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+.runner svg{display:block;width:100%;height:auto}
+.runner.running svg{animation:waddle .35s linear infinite}
+.paused *{animation-play-state:paused!important}
+
 @keyframes twinkle{50%{opacity:.15}}
 @keyframes rise{from{transform:translateY(140px);opacity:0}}
 @keyframes breathe{50%{transform:scale(1.06)}}
 @keyframes drift{50%{transform:translate(24px,-34px) rotate(160deg)}}
-@keyframes up{from{opacity:0;transform:translateY(34px)}}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
 @keyframes unfurl{from{transform:scaleX(0)}}
 @keyframes bob{50%{transform:translateY(-9px) scale(.99,1.015)}}
 @keyframes hop{40%{transform:translateY(-22px) rotate(-5deg)}70%{transform:translateY(0) scale(1.05,.95)}}
 @keyframes flow{to{transform:translateX(-50%)}}
 @keyframes pop{50%{transform:scale(1.15)}}
-.paused *{animation-play-state:paused!important}
-@media(max-width:640px){.hero h2{font-size:2.45rem}.hero h2 br{display:none}.container{padding:0 16px}.brand-text h1{font-size:1rem}.social-btn{padding:8px}.social-btn span{display:none}.lead-box{padding:22px 16px;border-radius:40px 40px 16px 16px}.lead-form{flex-direction:column}.card{padding:20px 16px}.sun{width:340px;height:340px;margin-left:-170px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.card.reveal{opacity:1;transform:none}}
-header{background:#0A131C}
-.hero{padding-top:36px}
-.hero .lead-box{max-width:640px;margin:20px auto 0;padding:16px 20px;gap:8px;border-radius:18px;background:rgba(23,35,49,.96);animation:up .8s .6s both,glow 3s 1.6s ease-in-out infinite;position:relative;z-index:5}
-.hero .lead-content h3{font-size:1.45rem}
-.hero .lead-content p{font-size:.84rem}
-.hero .hero-copy{font-size:.95rem;margin-top:14px}
-.lead-wrap{display:none}
-.lead-btn,.btn-primary-drop{position:relative;overflow:hidden}
-.lead-btn::after,.btn-primary-drop::after,.ribbon::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 3.2s ease-in-out infinite}
-.ribbon{position:relative;overflow:hidden}
-.shoot{position:absolute;width:110px;height:2px;background:linear-gradient(90deg,transparent,var(--sun));opacity:0;transform:rotate(24deg);animation:shoot 7s linear infinite}
-.fly{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--sun);box-shadow:0 0 12px 4px rgba(240,195,98,.55);animation:fly 8s ease-in-out infinite}
-.vault{overflow:clip;padding-top:84px}
-.vault::before,.vault::after{display:none}
-.ambient{position:sticky;top:0;height:100vh;margin-bottom:-100vh;pointer-events:none;overflow:hidden;z-index:1}
-.arch{position:absolute;bottom:-20px;width:300px;height:76vh;border:2px solid rgba(193,105,58,.35);border-bottom:0;border-radius:150px 150px 0 0;background:rgba(193,105,58,.07);animation:sway 9s ease-in-out infinite}
-.arch.l{left:-150px}.arch.r{right:-150px;animation-delay:-4s}
-.lantern{position:absolute;top:70px;width:2px;height:var(--len);background:var(--clay2);transform-origin:top;animation:swing 4s ease-in-out infinite}
-.lantern::after{content:'';position:absolute;bottom:-34px;left:-13px;width:28px;height:36px;border-radius:14px 14px 9px 9px;background:var(--sun);border:3px solid var(--clay2);box-shadow:0 0 26px 8px rgba(240,195,98,.65)}
-.leaf{position:absolute;top:-30px;width:16px;height:12px;border-radius:2px 10px;background:var(--clay);animation:fall linear infinite}
-.leaf:nth-of-type(3n){background:var(--accent)}.leaf:nth-of-type(3n+1){background:var(--cream);border-radius:2px}
-.cloud{position:absolute;left:0;width:170px;height:38px;border-radius:40px;background:rgba(255,248,232,.55);animation:cross linear infinite}
-.cloud::before{content:'';position:absolute;left:36px;bottom:12px;width:76px;height:54px;border-radius:50%;background:inherit}
-.section-head{position:relative}
-.rays{position:absolute;left:50%;top:50%;width:380px;height:380px;margin:-190px 0 0 -190px;border-radius:50%;background:repeating-conic-gradient(rgba(229,169,60,.3) 0 8deg,transparent 8deg 24deg);-webkit-mask:radial-gradient(#000 15%,transparent 68%);mask:radial-gradient(#000 15%,transparent 68%);animation:spin 30s linear infinite}
-.section-head h2,.section-head .ribbon{position:relative}
-.letter{display:inline-block;white-space:pre;animation:letter 2.4s ease-in-out infinite}
-.drop-chip{animation:chip 4s ease-in-out infinite}
-.drop-chip:nth-child(even){animation-delay:-2s}
-.vault-grid{gap:92px;margin-top:88px}
-.perch{position:absolute;bottom:100%;right:34px;width:74px;cursor:pointer;animation:bob 2.8s ease-in-out infinite;transform-origin:50% 100%}
-.perch svg{display:block;width:100%;height:auto}
-.perch.jump,.critter.jump svg,.runner.jump svg{animation:flip .8s ease}
-.card{transition:translate .25s}
-.card:hover{translate:0 -7px}
-.card.reveal{transform:translateX(-70px) rotate(-3deg);transition:opacity .6s,transform .8s cubic-bezier(.2,1.5,.4,1),translate .25s}
-.card.reveal:nth-of-type(even){transform:translateX(70px) rotate(3deg)}
-.card.reveal.in{transform:none}
-.card.in .card-meta span{animation:popin .5s cubic-bezier(.2,1.8,.4,1) both}
-.card.in .card-meta span:nth-child(2){animation-delay:.12s}
-.card.in .card-meta span:nth-child(3){animation-delay:.24s}
-.card.in .card-meta span:nth-child(4){animation-delay:.36s}
-.card.in .snippet-box{animation:up .6s .3s both}
-.card.in .snippet-box~.snippet-box{animation-delay:.5s}
-.card.featured-drop{animation:glow 2.6s ease-in-out infinite}
-.confetti{position:fixed;width:10px;height:8px;border-radius:2px;z-index:200;pointer-events:none}
-.runner{position:fixed;left:0;bottom:0;width:40px;z-index:90;pointer-events:none}
-.runner svg{display:block;width:100%;height:auto}
-.runner.running svg{animation:waddle .35s linear infinite}
-footer .leaf{animation-duration:11s}
-@keyframes glow{50%{box-shadow:0 0 34px 6px rgba(229,169,60,.45)}}
+@keyframes glow{50%{box-shadow:0 0 32px 5px rgba(var(--accent-rgb),.36)}}
 @keyframes shine{55%,100%{left:130%}}
 @keyframes shoot{0%{opacity:0;translate:0 0}4%{opacity:1}16%,100%{opacity:0;translate:320px 142px}}
 @keyframes fly{33%{transform:translate(38px,-46px)}66%{transform:translate(-30px,-18px);opacity:.3}}
@@ -184,37 +343,82 @@ footer .leaf{animation-duration:11s}
 @keyframes fall{to{transform:translate(90px,112vh) rotate(720deg)}}
 @keyframes cross{from{transform:translateX(-220px)}to{transform:translateX(105vw)}}
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes letter{0%,60%,100%{transform:none}30%{transform:translateY(-10px) rotate(-4deg)}}
+@keyframes letter{0%,60%,100%{transform:none}30%{transform:translateY(-9px) rotate(-4deg)}}
 @keyframes chip{50%{translate:0 -5px}}
 @keyframes popin{from{opacity:0;transform:scale(.3)}}
 @keyframes flip{45%{transform:translateY(-44px) rotate(180deg)}100%{transform:rotate(360deg)}}
 @keyframes waddle{25%{transform:translateY(-6px) rotate(-9deg)}75%{transform:translateY(-6px) rotate(9deg)}}
+
+/* ---- Responsive ---- */
 @media(max-width:1200px){.lantern,.arch{display:none}}
-@media(max-width:640px){.hero{padding-top:24px}.hero .lead-content p{display:none}.perch{width:58px;right:16px}.runner{width:28px}}
-@media(prefers-reduced-motion:reduce){.ambient,.shoot,.fly,.runner,.confetti,.rays{display:none}.card.reveal,.card.reveal:nth-of-type(even){transform:none}}
+@media(max-width:860px){
+  .nav-inner{grid-template-columns:1fr auto;grid-template-rows:auto auto;row-gap:10px}
+  .channel-switch{grid-column:1/-1;grid-row:2;width:100%;justify-content:center}
+  .ch-tab{flex:1;justify-content:center;padding:8px 10px}
+  .social-links{grid-column:2;grid-row:1}
+}
+@media(max-width:640px){
+  .container{padding:0 16px}
+  .brand-text h1{font-size:1.02rem}
+  .brand-pfp{width:36px;height:36px}
+  .social-btn{padding:8px}
+  .social-btn span{display:none}
+  .hero{padding-top:26px}
+  .hero h2{font-size:2.35rem}
+  .hero h2 br{display:none}
+  .hero .lead-box{padding:16px 14px}
+  .hero .lead-content p{display:none}
+  .lead-form{flex-direction:column}
+  .card{padding:20px 16px;scroll-margin-top:138px}
+  .sun{width:340px;height:340px;margin-left:-170px}
+  .perch{width:58px;right:16px}
+  .runner{width:24px}
+  .vault-grid{gap:76px;margin-top:72px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .ambient,.shoot,.fly,.runner,.confetti,.rays{display:none}
+  .card.reveal,.card.reveal:nth-of-type(even){opacity:1;transform:none}
+}
   </style>
 </head>
-<body>
+<body data-channel="ai">
 
   <!-- Header -->
   <header>
     <div class="container nav-inner">
-      <a href="#" class="brand">
-        <img src="./assets/sharpivo_pfp.svg" alt="Sharpivo Logo" class="brand-pfp" onerror="this.style.display='none'">
+      <a href="#ai" class="brand" id="brandHomeLink">
+        <img src="./assets/sharpivo_pfp.svg" alt="Sharpivo Logo" class="brand-pfp" id="brandPfp" onerror="this.style.display='none'">
         <div class="brand-text">
-          <h1>SHARPIVO <span>AI</span></h1>
+          <h1>SHARPIVO</h1>
+          <span class="brand-channel-tag" id="brandTag">AI</span>
         </div>
       </a>
+
+      <div class="channel-switch" role="tablist" aria-label="Choose Sharpivo channel">
+        <button type="button" class="ch-tab active" role="tab" aria-selected="true" data-target="ai" onclick="switchChannel('ai', { updateHash: true })">
+          <span class="ch-dot" aria-hidden="true"></span>
+          <span>Sharpivo AI</span>
+          <span class="ch-count" id="countAi">0</span>
+        </button>
+        <button type="button" class="ch-tab" role="tab" aria-selected="false" data-target="dev" onclick="switchChannel('dev', { updateHash: true })">
+          <span class="ch-dot" aria-hidden="true"></span>
+          <span>Sharpivo Dev</span>
+          <span class="ch-count" id="countDev">0</span>
+        </button>
+      </div>
+
       <div class="social-links">
-        <a href="https://youtube.com/@sharpivoai" target="_blank" rel="noopener" class="social-btn" aria-label="YouTube">
+        <a href="https://youtube.com/@sharpivoai" target="_blank" rel="noopener" class="social-btn" id="linkYt" aria-label="YouTube">
           <svg class="social-icon" role="img" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
           <span>YouTube</span>
         </a>
-        <a href="https://instagram.com/sharpivoai" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram">
+        <a href="https://instagram.com/sharpivoai" target="_blank" rel="noopener" class="social-btn" id="linkIg" aria-label="Instagram">
           <svg class="social-icon" role="img" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>
           <span>Instagram</span>
         </a>
-        <a href="https://x.com/sharpivoai" target="_blank" rel="noopener" class="social-btn" aria-label="X">
+        <a href="https://x.com/sharpivohq" target="_blank" rel="noopener" class="social-btn" id="linkX" aria-label="X (@sharpivohq)">
           <svg class="social-icon" role="img" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg>
           <span>X</span>
         </a>
@@ -223,16 +427,26 @@ footer .leaf{animation-duration:11s}
     <div class="progress" id="progress"></div>
   </header>
 
+  <!-- Hero -->
   <section class="hero scene">
-    <div class="stars"><i style="left:7%;top:5%;animation-delay:0.0s"></i><i style="left:44%;top:28%;animation-delay:0.3s"></i><i style="left:81%;top:51%;animation-delay:0.7s"></i><i style="left:21%;top:19%;animation-delay:1.0s"></i><i style="left:58%;top:42%;animation-delay:1.4s"></i><i style="left:95%;top:10%;animation-delay:1.8s"></i><i style="left:35%;top:33%;animation-delay:2.1s"></i><i style="left:72%;top:1%;animation-delay:2.4s"></i><i style="left:12%;top:24%;animation-delay:2.8s"></i><i style="left:49%;top:47%;animation-delay:3.1s"></i><i style="left:86%;top:15%;animation-delay:3.5s"></i><i style="left:26%;top:38%;animation-delay:3.8s"></i><i style="left:63%;top:6%;animation-delay:4.2s"></i><i style="left:3%;top:29%;animation-delay:4.5s"></i></div><div class="sun"></div><span class="paper" style="left:12%;top:90px;animation-delay:-0.0s"></span><span class="paper" style="left:82%;top:130px;animation-delay:-1.3s"></span><span class="paper" style="left:22%;top:300px;animation-delay:-2.6s"></span><span class="paper" style="left:74%;top:330px;animation-delay:-3.9s"></span><span class="paper" style="left:8%;top:230px;animation-delay:-5.2s"></span><span class="paper" style="left:90%;top:260px;animation-delay:-6.5s"></span>
+    <div class="stars"><i style="left:7%;top:5%;animation-delay:0.0s"></i><i style="left:44%;top:28%;animation-delay:0.3s"></i><i style="left:81%;top:51%;animation-delay:0.7s"></i><i style="left:21%;top:19%;animation-delay:1.0s"></i><i style="left:58%;top:42%;animation-delay:1.4s"></i><i style="left:95%;top:10%;animation-delay:1.8s"></i><i style="left:35%;top:33%;animation-delay:2.1s"></i><i style="left:72%;top:1%;animation-delay:2.4s"></i><i style="left:12%;top:24%;animation-delay:2.8s"></i><i style="left:49%;top:47%;animation-delay:3.1s"></i><i style="left:86%;top:15%;animation-delay:3.5s"></i><i style="left:26%;top:38%;animation-delay:3.8s"></i><i style="left:63%;top:6%;animation-delay:4.2s"></i><i style="left:3%;top:29%;animation-delay:4.5s"></i></div>
+    <div class="sun"></div>
+    <span class="paper" style="left:12%;top:90px;animation-delay:-0.0s"></span>
+    <span class="paper" style="left:82%;top:130px;animation-delay:-1.3s"></span>
+    <span class="paper" style="left:22%;top:300px;animation-delay:-2.6s"></span>
+    <span class="paper" style="left:74%;top:330px;animation-delay:-3.9s"></span>
+    <span class="paper" style="left:8%;top:230px;animation-delay:-5.2s"></span>
+    <span class="paper" style="left:90%;top:260px;animation-delay:-6.5s"></span>
+
     <div class="container">
-      <h2>Production AI Workflows &amp; <br>Open-Source Alternatives</h2>
-      <div class="ribbon dark">free builder resource vault</div>
+      <h2 id="heroHeadline">Production AI Workflows &amp; <br>Open-Source Alternatives</h2>
+      <div class="ribbon dark" id="heroRibbon">free builder resource vault</div>
+
       <!-- Email Lead Capture -->
       <div class="lead-box">
         <div class="lead-content">
-          <h3>⚡️ The Sharpivo Dispatch</h3>
-          <p>Get 1 battle-tested AI workflow and automation blueprint delivered to your inbox every Sunday. Zero fluff, 100% builder signal.</p>
+          <h3 id="leadHeading">⚡️ The Sharpivo Dispatch</h3>
+          <p id="leadDesc">Get 1 battle-tested AI workflow and automation blueprint delivered to your inbox every Sunday. Zero fluff, 100% builder signal.</p>
         </div>
         <form class="lead-form" action="https://app.kit.com/forms/10267675/subscriptions" method="post" onsubmit="handleSubscribe(event)">
           <input type="email" id="subscriber-email" name="email_address" class="lead-input" placeholder="Enter your email address..." required>
@@ -243,92 +457,111 @@ footer .leaf{animation-duration:11s}
         </div>
         <div id="sub-error" style="display:none; color: #F87171; font-size: 0.88rem; font-weight: 500;"></div>
       </div>
-      <p class="hero-copy">Every tool, script, and prompt featured on <strong>@sharpivoai</strong>. Copy-paste code, download blueprints, and save 5+ hours every week.</p>
+
+      <p class="hero-copy" id="heroCopy">Every tool, script, and prompt featured on <strong>@sharpivoai</strong>. Copy-paste code, download blueprints, and save 5+ hours every week.</p>
+      <div>
+        <button type="button" class="channel-bridge" id="channelBridge" onclick="switchChannel(activeChannel === 'ai' ? 'dev' : 'ai', { updateHash: true })">
+          <span>Looking for React internals &amp; code diffs?</span>
+          <span class="bridge-accent">Switch to Sharpivo Dev →</span>
+        </button>
+      </div>
     </div>
-    <div class="stage"><div class="critter " style="animation-delay:0.50s"><svg viewBox="20 40 200 236" aria-hidden="true"><ellipse cx="120" cy="264" rx="68" ry="12" fill="#080E16" opacity="0.4" />
-    <ellipse cx="96" cy="256" rx="18" ry="9" fill="#E5A93C" />
-    <ellipse cx="144" cy="256" rx="18" ry="9" fill="#E5A93C" />
-    <path d="M 62 96 L 44 48 L 92 78 Z" fill="#2A3E57" />
-    <path d="M 178 96 L 196 48 L 148 78 Z" fill="#2A3E57" />
-    <ellipse cx="120" cy="166" rx="76" ry="92" fill="#324B68" />
-    <ellipse cx="120" cy="192" rx="48" ry="58" fill="#F0DFC8" />
-    <path d="M 96 178 Q 108 190 120 178 Q 132 190 144 178" fill="none" stroke="#C9B293" stroke-width="4" stroke-linecap="round" />
-    <path d="M 102 204 Q 111 214 120 204 Q 129 214 138 204" fill="none" stroke="#C9B293" stroke-width="4" stroke-linecap="round" />
-    <path d="M 46 154 C 24 178, 30 226, 56 232 C 64 210, 62 176, 54 156 Z" fill="#24384F" />
-    <path d="M 194 154 C 216 178, 210 226, 184 232 C 176 210, 178 176, 186 156 Z" fill="#24384F" />
-    <ellipse cx="92" cy="118" rx="34" ry="34" fill="#F0DFC8" />
-    <ellipse cx="148" cy="118" rx="34" ry="34" fill="#F0DFC8" />
-    <circle cx="92" cy="118" r="16" fill="#18202B" />
-    <circle cx="97" cy="112" r="6" fill="#FFFFFF" />
-    <circle cx="148" cy="118" r="16" fill="#18202B" />
-    <circle cx="153" cy="112" r="6" fill="#FFFFFF" />
-    <circle cx="92" cy="118" r="26" fill="none" stroke="#E5A93C" stroke-width="6" />
-    <circle cx="148" cy="118" r="26" fill="none" stroke="#E5A93C" stroke-width="6" />
-    <line x1="118" y1="118" x2="122" y2="118" stroke="#E5A93C" stroke-width="6" />
-    <path d="M 110 132 L 130 132 L 120 150 Z" fill="#E5A93C" /></svg><div class="plinth"></div></div><div class="critter " style="animation-delay:0.65s"><svg viewBox="40 30 220 246" aria-hidden="true"><ellipse cx="122" cy="264" rx="68" ry="12" fill="#080E16" opacity="0.4" />
-    <path d="M 164 218 C 228 228, 250 156, 224 114 C 194 128, 174 172, 152 204 Z" fill="#C95E2C" />
-    <path d="M 224 114 C 236 128, 238 148, 228 164 L 198 148 C 204 132, 214 120, 224 114 Z" fill="#F4E5CE" />
-    <ellipse cx="96" cy="256" rx="18" ry="10" fill="#231915" />
-    <ellipse cx="144" cy="256" rx="18" ry="10" fill="#231915" />
-    <path d="M 68 156 C 50 206, 68 258, 120 258 C 172 258, 190 206, 172 156 Z" fill="#D46A34" />
-    <path d="M 88 166 C 78 206, 88 248, 120 248 C 152 248, 162 206, 152 166 Z" fill="#F4E5CE" />
-    <path d="M 74 152 Q 120 174 166 152 L 170 168 Q 120 190 70 168 Z" fill="#E5A93C" />
-    <path d="M 68 104 L 54 34 L 112 78 Z" fill="#D46A34" />
-    <path d="M 72 94 L 64 50 L 98 80 Z" fill="#231915" />
-    <path d="M 172 104 L 186 34 L 128 78 Z" fill="#D46A34" />
-    <path d="M 168 94 L 176 50 L 142 80 Z" fill="#231915" />
-    <ellipse cx="120" cy="116" rx="64" ry="50" fill="#D46A34" />
-    <path d="M 56 122 Q 84 164 120 156 Q 156 164 184 122 Q 152 128 120 116 Q 88 128 56 122 Z" fill="#F4E5CE" />
-    <circle cx="94" cy="108" r="11" fill="#1C1410" />
-    <circle cx="98" cy="104" r="4" fill="#FFFFFF" />
-    <circle cx="146" cy="108" r="11" fill="#1C1410" />
-    <circle cx="150" cy="104" r="4" fill="#FFFFFF" />
-    <ellipse cx="120" cy="134" rx="10" ry="7" fill="#1C1410" /></svg><div class="plinth"></div></div><div class="critter lead" style="animation-delay:0.35s"><svg viewBox="50 185 310 485" aria-hidden="true"><ellipse cx="170" cy="655" rx="115" ry="20" fill="#060910" opacity="0.6" />
-      <path
-        d="M 240 525 C 330 535, 360 435, 330 380 C 305 360, 270 415, 215 485 Z"
-        fill="#9D4E24"
-      />
-      <path
-        d="M 245 520 C 315 530, 345 450, 320 400 C 295 385, 270 425, 225 485 Z"
-        fill="#C1693A"
-      />
-      <path
-        d="M 105 400 C 65 520, 95 640, 170 640 C 245 640, 275 520, 235 400 C 220 365, 120 365, 105 400 Z"
-        fill="#C1693A"
-      />
-      <ellipse cx="120" cy="638" rx="34" ry="18" fill="#9D4E24" />
-      <ellipse cx="220" cy="638" rx="34" ry="18" fill="#9D4E24" />
-      <path
-        d="M 125 425 C 100 510, 115 615, 170 615 C 225 615, 240 510, 215 425 C 200 385, 140 385, 125 425 Z"
-        fill="#F0D5B8"
-      />
+
+    <div class="stage" id="heroStage">
+      <!-- Pip the Owl -->
+      <div class="critter" style="animation-delay:0.50s">
+        <svg viewBox="20 40 200 236" aria-hidden="true">
+          <ellipse cx="120" cy="264" rx="68" ry="12" fill="#080E16" opacity="0.4" />
+          <ellipse class="critter-accent-fill" cx="96" cy="256" rx="18" ry="9" fill="#E5A93C" />
+          <ellipse class="critter-accent-fill" cx="144" cy="256" rx="18" ry="9" fill="#E5A93C" />
+          <path d="M 62 96 L 44 48 L 92 78 Z" fill="#2A3E57" />
+          <path d="M 178 96 L 196 48 L 148 78 Z" fill="#2A3E57" />
+          <ellipse cx="120" cy="166" rx="76" ry="92" fill="#324B68" />
+          <ellipse cx="120" cy="192" rx="48" ry="58" fill="#F0DFC8" />
+          <path d="M 96 178 Q 108 190 120 178 Q 132 190 144 178" fill="none" stroke="#C9B293" stroke-width="4" stroke-linecap="round" />
+          <path d="M 102 204 Q 111 214 120 204 Q 129 214 138 204" fill="none" stroke="#C9B293" stroke-width="4" stroke-linecap="round" />
+          <path d="M 46 154 C 24 178, 30 226, 56 232 C 64 210, 62 176, 54 156 Z" fill="#24384F" />
+          <path d="M 194 154 C 216 178, 210 226, 184 232 C 176 210, 178 176, 186 156 Z" fill="#24384F" />
+          <ellipse cx="92" cy="118" rx="34" ry="34" fill="#F0DFC8" />
+          <ellipse cx="148" cy="118" rx="34" ry="34" fill="#F0DFC8" />
+          <circle cx="92" cy="118" r="16" fill="#18202B" />
+          <circle cx="97" cy="112" r="6" fill="#FFFFFF" />
+          <circle cx="148" cy="118" r="16" fill="#18202B" />
+          <circle cx="153" cy="112" r="6" fill="#FFFFFF" />
+          <circle class="critter-accent-stroke" cx="92" cy="118" r="26" fill="none" stroke="#E5A93C" stroke-width="6" />
+          <circle class="critter-accent-stroke" cx="148" cy="118" r="26" fill="none" stroke="#E5A93C" stroke-width="6" />
+          <line class="critter-accent-stroke" x1="118" y1="118" x2="122" y2="118" stroke="#E5A93C" stroke-width="6" />
+          <path class="critter-accent-fill" d="M 110 132 L 130 132 L 120 150 Z" fill="#E5A93C" />
+        </svg>
+        <div class="plinth"></div>
+      </div>
+
+      <!-- Riko the Fox -->
+      <div class="critter" style="animation-delay:0.65s">
+        <svg viewBox="40 30 220 246" aria-hidden="true">
+          <ellipse cx="122" cy="264" rx="68" ry="12" fill="#080E16" opacity="0.4" />
+          <path d="M 164 218 C 228 228, 250 156, 224 114 C 194 128, 174 172, 152 204 Z" fill="#C95E2C" />
+          <path d="M 224 114 C 236 128, 238 148, 228 164 L 198 148 C 204 132, 214 120, 224 114 Z" fill="#F4E5CE" />
+          <ellipse cx="96" cy="256" rx="18" ry="10" fill="#231915" />
+          <ellipse cx="144" cy="256" rx="18" ry="10" fill="#231915" />
+          <path d="M 68 156 C 50 206, 68 258, 120 258 C 172 258, 190 206, 172 156 Z" fill="#D46A34" />
+          <path d="M 88 166 C 78 206, 88 248, 120 248 C 152 248, 162 206, 152 166 Z" fill="#F4E5CE" />
+          <path class="critter-accent-fill" d="M 74 152 Q 120 174 166 152 L 170 168 Q 120 190 70 168 Z" fill="#E5A93C" />
+          <path d="M 68 104 L 54 34 L 112 78 Z" fill="#D46A34" />
+          <path d="M 72 94 L 64 50 L 98 80 Z" fill="#231915" />
+          <path d="M 172 104 L 186 34 L 128 78 Z" fill="#D46A34" />
+          <path d="M 168 94 L 176 50 L 142 80 Z" fill="#231915" />
+          <ellipse cx="120" cy="116" rx="64" ry="50" fill="#D46A34" />
+          <path d="M 56 122 Q 84 164 120 156 Q 156 164 184 122 Q 152 128 120 116 Q 88 128 56 122 Z" fill="#F4E5CE" />
+          <circle cx="94" cy="108" r="11" fill="#1C1410" />
+          <circle cx="98" cy="104" r="4" fill="#FFFFFF" />
+          <circle cx="146" cy="108" r="11" fill="#1C1410" />
+          <circle cx="150" cy="104" r="4" fill="#FFFFFF" />
+          <ellipse cx="120" cy="134" rx="10" ry="7" fill="#1C1410" />
+        </svg>
+        <div class="plinth"></div>
+      </div>
+
+      <!-- Builder Otter (wears indigo scarf + wrench automatically in Dev mode) -->
+      <div class="critter lead" style="animation-delay:0.35s">
+        <svg viewBox="50 185 310 485" aria-hidden="true">
+          <ellipse cx="170" cy="655" rx="115" ry="20" fill="#060910" opacity="0.6" />
+          <path d="M 240 525 C 330 535, 360 435, 330 380 C 305 360, 270 415, 215 485 Z" fill="#9D4E24" />
+          <path d="M 245 520 C 315 530, 345 450, 320 400 C 295 385, 270 425, 225 485 Z" fill="#C1693A" />
+          <path d="M 105 400 C 65 520, 95 640, 170 640 C 245 640, 275 520, 235 400 C 220 365, 120 365, 105 400 Z" fill="#C1693A" />
+          <ellipse cx="120" cy="638" rx="34" ry="18" fill="#9D4E24" />
+          <ellipse cx="220" cy="638" rx="34" ry="18" fill="#9D4E24" />
+          <path d="M 125 425 C 100 510, 115 615, 170 615 C 225 615, 240 510, 215 425 C 200 385, 140 385, 125 425 Z" fill="#F0D5B8" />
+          <!-- Dev Indigo Scarf (flat fills so clones always render identically) -->
+          <g class="dev-gear">
+            <path d="M 108 398 C 82 435, 86 485, 106 518 L 138 506 C 122 478, 122 436, 140 404 Z" fill="#4338CA" />
+            <rect x="97" y="484" width="38" height="7" rx="3" fill="#A5B4FC" transform="rotate(-19 116 488)" />
+            <path d="M 100 382 Q 170 422 240 382 L 246 410 Q 170 452 94 410 Z" fill="#6366F1" />
+            <path d="M 104 396 Q 170 434 236 396" fill="none" stroke="#A5B4FC" stroke-width="4" stroke-linecap="round" opacity="0.8" />
+          </g>
           <path d="M 90 425 C 65 470, 80 515, 105 515 C 120 515, 120 470, 108 425 Z" fill="#9D4E24" />
           <path d="M 240 425 C 275 460, 270 510, 245 510 C 230 510, 220 470, 225 425 Z" fill="#C1693A" />
-          <circle cx="258" cy="495" r="14" fill="#9D4E24" /><g transform="translate(0,-10)"><ellipse cx="85" cy="265" rx="17" ry="20" fill="#9D4E24" transform="rotate(-15, 85, 265)" />
-        <ellipse cx="85" cy="265" rx="9" ry="13" fill="#F0D5B8" transform="rotate(-15, 85, 265)" />
-        <ellipse cx="255" cy="265" rx="17" ry="20" fill="#9D4E24" transform="rotate(15, 255, 265)" />
-        <ellipse cx="255" cy="265" rx="9" ry="13" fill="#F0D5B8" transform="rotate(15, 255, 265)" />
-        <path
-          d="M 92 285 C 82 350, 115 395, 170 395 C 225 395, 258 350, 248 285 C 240 205, 100 205, 92 285 Z"
-          fill="#C1693A"
-        />
-        <ellipse cx="170" cy="335" rx="46" ry="30" fill="#F0D5B8" />
-        <path
-          d="M 161 318 C 165 315, 175 315, 179 318 C 183 322, 173 331, 170 331 C 167 331, 157 322, 161 318 Z"
-          fill="#2D150B"
-        />
+          <circle cx="258" cy="495" r="14" fill="#9D4E24" />
+          <!-- Dev Indigo-Chrome Wrench -->
+          <g class="dev-gear" transform="translate(258, 470) rotate(-22)">
+            <rect x="-4" y="-36" width="8" height="42" rx="3" fill="#CBD5E1" />
+            <path d="M -13 -36 C -13 -48, 13 -48, 13 -36 L 5 -36 C 5 -42, -5 -42, -5 -36 Z" fill="#818CF8" />
+            <circle cx="0" cy="0" r="5" fill="#A5B4FC" />
+          </g>
+          <g transform="translate(0,-10)">
+            <ellipse cx="85" cy="265" rx="17" ry="20" fill="#9D4E24" transform="rotate(-15, 85, 265)" />
+            <ellipse cx="85" cy="265" rx="9" ry="13" fill="#F0D5B8" transform="rotate(-15, 85, 265)" />
+            <ellipse cx="255" cy="265" rx="17" ry="20" fill="#9D4E24" transform="rotate(15, 255, 265)" />
+            <ellipse cx="255" cy="265" rx="9" ry="13" fill="#F0D5B8" transform="rotate(15, 255, 265)" />
+            <path d="M 92 285 C 82 350, 115 395, 170 395 C 225 395, 258 350, 248 285 C 240 205, 100 205, 92 285 Z" fill="#C1693A" />
+            <ellipse cx="170" cy="335" rx="46" ry="30" fill="#F0D5B8" />
+            <path d="M 161 318 C 165 315, 175 315, 179 318 C 183 322, 173 331, 170 331 C 167 331, 157 322, 161 318 Z" fill="#2D150B" />
             <path d="M 170 331 L 170 339" stroke="#2D150B" stroke-width="3" stroke-linecap="round" />
-            <path
-              d="M 155 341 C 162 346, 170 342, 170 339 C 170 342, 178 346, 185 341"
-              stroke="#2D150B"
-              stroke-width="3"
-              fill="none"
-              stroke-linecap="round"
-            />
-        <line x1="126" y1="334" x2="98" y2="330" stroke="#D3B796" stroke-width="2.2" stroke-linecap="round" />
-        <line x1="127" y1="341" x2="100" y2="343" stroke="#D3B796" stroke-width="2.2" stroke-linecap="round" />
-        <line x1="214" y1="334" x2="242" y2="330" stroke="#D3B796" stroke-width="2.2" stroke-linecap="round" />
-        <line x1="213" y1="341" x2="240" y2="343" stroke="#D3B796" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M 155 341 C 162 346, 170 342, 170 339 C 170 342, 178 346, 185 341" stroke="#2D150B" stroke-width="3" fill="none" stroke-linecap="round" />
+            <line x1="126" y1="334" x2="98" y2="330" stroke="#D3B796" stroke-width="2.2" stroke-linecap="round" />
+            <line x1="127" y1="341" x2="100" y2="343" stroke="#D3B796" stroke-width="2.2" stroke-linecap="round" />
+            <line x1="214" y1="334" x2="242" y2="330" stroke="#D3B796" stroke-width="2.2" stroke-linecap="round" />
+            <line x1="213" y1="341" x2="240" y2="343" stroke="#D3B796" stroke-width="2.2" stroke-linecap="round" />
             <ellipse cx="132" cy="292" rx="16" ry="19" fill="#21120B" />
             <circle cx="136" cy="287" r="6" fill="#FFFFFF" />
             <circle cx="128" cy="299" r="2.8" fill="#FFFFFF" />
@@ -336,182 +569,185 @@ footer .leaf{animation-duration:11s}
             <circle cx="212" cy="287" r="6" fill="#FFFFFF" />
             <circle cx="204" cy="299" r="2.8" fill="#FFFFFF" />
             <path d="M 120 266 C 130 262, 140 264, 144 268" stroke="#7C3B18" stroke-width="3.8" stroke-linecap="round" fill="none" />
-            <path d="M 196 268 C 200 264, 210 262, 220 266" stroke="#7C3B18" stroke-width="3.8" stroke-linecap="round" fill="none" /></g></svg><div class="plinth"></div></div><div class="critter " style="animation-delay:0.80s"><svg viewBox="36 55 216 221" aria-hidden="true"><ellipse cx="122" cy="264" rx="74" ry="12" fill="#080E16" opacity="0.4" />
-    <path d="M 164 218 C 218 228, 244 202, 232 178 C 218 162, 182 178, 158 202 Z" fill="#462B1E" />
-    <line x1="184" y1="204" x2="216" y2="188" stroke="#2D1B12" stroke-width="3" stroke-linecap="round" />
-    <line x1="194" y1="214" x2="226" y2="198" stroke="#2D1B12" stroke-width="3" stroke-linecap="round" />
-    <ellipse cx="94" cy="256" rx="22" ry="10" fill="#462B1E" />
-    <ellipse cx="146" cy="256" rx="22" ry="10" fill="#462B1E" />
-    <path d="M 56 150 C 40 206, 60 258, 120 258 C 180 258, 200 206, 184 150 Z" fill="#6F442C" />
-    <ellipse cx="120" cy="204" rx="46" ry="44" fill="#E6CAA8" />
-    <circle cx="72" cy="82" r="16" fill="#462B1E" />
-    <circle cx="168" cy="82" r="16" fill="#462B1E" />
-    <ellipse cx="120" cy="116" rx="60" ry="50" fill="#6F442C" />
-    <path d="M 68 92 A 52 38 0 0 1 172 92 Z" fill="#E5A93C" />
-    <rect x="60" y="88" width="120" height="12" rx="6" fill="#C48622" />
-    <ellipse cx="120" cy="134" rx="28" ry="18" fill="#E6CAA8" />
-    <rect x="111" y="142" width="8" height="12" rx="2" fill="#FFFFFF" />
-    <rect x="121" y="142" width="8" height="12" rx="2" fill="#FFFFFF" />
-    <ellipse cx="120" cy="126" rx="10" ry="7" fill="#2A170E" />
-    <circle cx="94" cy="110" r="10" fill="#1C1410" />
-    <circle cx="97" cy="106" r="3.5" fill="#FFFFFF" />
-    <circle cx="146" cy="110" r="10" fill="#1C1410" />
-    <circle cx="149" cy="106" r="3.5" fill="#FFFFFF" /></svg><div class="plinth"></div></div></div>
-    <div class="water"><svg viewBox="0 0 2400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q75 10 150 40 T300 40 Q375 10 450 40 T600 40 Q675 10 750 40 T900 40 Q975 10 1050 40 T1200 40 Q1275 10 1350 40 T1500 40 Q1575 10 1650 40 T1800 40 Q1875 10 1950 40 T2100 40 Q2175 10 2250 40 T2400 40 V90 H0Z" fill="#13212E" stroke="#7a6231" stroke-width="2"/></svg><svg viewBox="0 0 2400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q75 10 150 40 T300 40 Q375 10 450 40 T600 40 Q675 10 750 40 T900 40 Q975 10 1050 40 T1200 40 Q1275 10 1350 40 T1500 40 Q1575 10 1650 40 T1800 40 Q1875 10 1950 40 T2100 40 Q2175 10 2250 40 T2400 40 V90 H0Z" fill="#0A131C" stroke="#4d4530" stroke-width="2"/></svg></div>
+            <path d="M 196 268 C 200 264, 210 262, 220 266" stroke="#7C3B18" stroke-width="3.8" stroke-linecap="round" fill="none" />
+          </g>
+        </svg>
+        <div class="plinth"></div>
+      </div>
+
+      <!-- Bram the Beaver -->
+      <div class="critter" style="animation-delay:0.80s">
+        <svg viewBox="36 55 216 221" aria-hidden="true">
+          <ellipse cx="122" cy="264" rx="74" ry="12" fill="#080E16" opacity="0.4" />
+          <path d="M 164 218 C 218 228, 244 202, 232 178 C 218 162, 182 178, 158 202 Z" fill="#462B1E" />
+          <line x1="184" y1="204" x2="216" y2="188" stroke="#2D1B12" stroke-width="3" stroke-linecap="round" />
+          <line x1="194" y1="214" x2="226" y2="198" stroke="#2D1B12" stroke-width="3" stroke-linecap="round" />
+          <ellipse cx="94" cy="256" rx="22" ry="10" fill="#462B1E" />
+          <ellipse cx="146" cy="256" rx="22" ry="10" fill="#462B1E" />
+          <path d="M 56 150 C 40 206, 60 258, 120 258 C 180 258, 200 206, 184 150 Z" fill="#6F442C" />
+          <ellipse cx="120" cy="204" rx="46" ry="44" fill="#E6CAA8" />
+          <circle cx="72" cy="82" r="16" fill="#462B1E" />
+          <circle cx="168" cy="82" r="16" fill="#462B1E" />
+          <ellipse cx="120" cy="116" rx="60" ry="50" fill="#6F442C" />
+          <path class="critter-accent-fill" d="M 68 92 A 52 38 0 0 1 172 92 Z" fill="#E5A93C" />
+          <rect class="critter-accent-fill-dark" x="60" y="88" width="120" height="12" rx="6" fill="#C48622" />
+          <ellipse cx="120" cy="134" rx="28" ry="18" fill="#E6CAA8" />
+          <rect x="111" y="142" width="8" height="12" rx="2" fill="#FFFFFF" />
+          <rect x="121" y="142" width="8" height="12" rx="2" fill="#FFFFFF" />
+          <ellipse cx="120" cy="126" rx="10" ry="7" fill="#2A170E" />
+          <circle cx="94" cy="110" r="10" fill="#1C1410" />
+          <circle cx="97" cy="106" r="3.5" fill="#FFFFFF" />
+          <circle cx="146" cy="110" r="10" fill="#1C1410" />
+          <circle cx="149" cy="106" r="3.5" fill="#FFFFFF" />
+        </svg>
+        <div class="plinth"></div>
+      </div>
+    </div>
+
+    <div class="water">
+      <svg viewBox="0 0 2400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q75 10 150 40 T300 40 Q375 10 450 40 T600 40 Q675 10 750 40 T900 40 Q975 10 1050 40 T1200 40 Q1275 10 1350 40 T1500 40 Q1575 10 1650 40 T1800 40 Q1875 10 1950 40 T2100 40 Q2175 10 2250 40 T2400 40 V90 H0Z" fill="var(--wave-top-fill)" stroke="var(--wave-top-stroke)" stroke-width="2"/></svg>
+      <svg viewBox="0 0 2400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q75 10 150 40 T300 40 Q375 10 450 40 T600 40 Q675 10 750 40 T900 40 Q975 10 1050 40 T1200 40 Q1275 10 1350 40 T1500 40 Q1575 10 1650 40 T1800 40 Q1875 10 1950 40 T2100 40 Q2175 10 2250 40 T2400 40 V90 H0Z" fill="var(--wave-bot-fill)" stroke="var(--wave-bot-stroke)" stroke-width="2"/></svg>
+    </div>
   </section>
-  <main class="vault scene"><div class="ambient" aria-hidden="true"></div><div class="container">
-    <div class="section-head"><i class="rays"></i><h2>The Vault</h2><div class="ribbon dark">every drop from the videos</div></div>
 
-    <!-- Video Drops Quick-Jump Index -->
-    <div class="drops-quicknav" id="dropsQuickNav" style="display:none;">
-      <span class="drops-quicknav-label">🎬 LATEST VIDEO DROPS:</span>
-      <div id="dropsQuickLinks" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
-    </div>
-
-    <!-- Controls: Search & Category Filter -->
-    <div class="controls">
-      <div class="search-box">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="searchInput" placeholder="Search tools &amp; videos (e.g. photoshop, flow, antigravity)..." oninput="filterWorkflows()">
+  <!-- Vault Main -->
+  <main class="vault scene" id="vaultSection">
+    <div class="ambient" aria-hidden="true"></div>
+    <div class="container">
+      <div class="section-head">
+        <i class="rays"></i>
+        <h2 id="vaultHeading">AI Vault</h2>
+        <div class="ribbon dark" id="vaultRibbon">every drop from @sharpivoai</div>
       </div>
-      <div class="filter-pills" id="filterPills">
-        <button class="pill active" id="allPill" onclick="setCategory('all', this)">All</button>
+
+      <!-- Quick-Jump Index -->
+      <div class="drops-quicknav" id="dropsQuickNav" style="display:none;">
+        <span class="drops-quicknav-label" id="quickNavLabel">🎬 LATEST AI DROPS:</span>
+        <div id="dropsQuickLinks" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
+      </div>
+
+      <!-- Search & Category Filter -->
+      <div class="controls">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input type="text" id="searchInput" placeholder="Search AI tools &amp; videos (e.g. photoshop, browser, antigravity)..." oninput="filterWorkflows()" aria-label="Search drops">
+        </div>
+        <div class="filter-pills" id="filterPills">
+          <button type="button" class="pill active" onclick="setCategory('all', this)">All</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Cards Directory -->
+      <div class="vault-grid" id="vaultGrid">
+        <div id="dynamicDropsAnchor" style="display:contents;"></div>
+        <div id="emptyState" class="empty-state" style="display:none;"></div>
       </div>
     </div>
-
-    <!-- Workflow Cards Directory -->
-    <div class="vault-grid" id="vaultGrid">
-      <!-- Dynamic Video Drops from data/drops.json are rendered here -->
-      <div id="dynamicDropsAnchor" style="display:contents;"></div>
-    </div>
-  </div></main>
+  </main>
 
   <!-- Footer -->
   <footer class="scene">
     <div class="sun"></div>
     <div class="container">
-      <h2>Comment FLOW</h2>
-      <div class="ribbon">templates straight to your DMs</div>
-      <p class="dm-hint">Watching on Instagram or YouTube? Comment <strong>"FLOW"</strong> on any Reel or Short to get templates sent directly to your DMs.</p>
+      <h2 id="footerHeading">Comment FLOW</h2>
+      <div class="ribbon" id="footerRibbon">templates straight to your DMs</div>
+      <p class="dm-hint" id="footerHint">Watching on Instagram or YouTube? Comment <strong>"FLOW"</strong> on any Reel or Short to get templates sent directly to your DMs.</p>
     </div>
-    <div class="stage"><div class="critter " style="animation-delay:0.50s"><svg viewBox="20 40 200 236" aria-hidden="true"><ellipse cx="120" cy="264" rx="68" ry="12" fill="#080E16" opacity="0.4" />
-    <ellipse cx="96" cy="256" rx="18" ry="9" fill="#E5A93C" />
-    <ellipse cx="144" cy="256" rx="18" ry="9" fill="#E5A93C" />
-    <path d="M 62 96 L 44 48 L 92 78 Z" fill="#2A3E57" />
-    <path d="M 178 96 L 196 48 L 148 78 Z" fill="#2A3E57" />
-    <ellipse cx="120" cy="166" rx="76" ry="92" fill="#324B68" />
-    <ellipse cx="120" cy="192" rx="48" ry="58" fill="#F0DFC8" />
-    <path d="M 96 178 Q 108 190 120 178 Q 132 190 144 178" fill="none" stroke="#C9B293" stroke-width="4" stroke-linecap="round" />
-    <path d="M 102 204 Q 111 214 120 204 Q 129 214 138 204" fill="none" stroke="#C9B293" stroke-width="4" stroke-linecap="round" />
-    <path d="M 46 154 C 24 178, 30 226, 56 232 C 64 210, 62 176, 54 156 Z" fill="#24384F" />
-    <path d="M 194 154 C 216 178, 210 226, 184 232 C 176 210, 178 176, 186 156 Z" fill="#24384F" />
-    <ellipse cx="92" cy="118" rx="34" ry="34" fill="#F0DFC8" />
-    <ellipse cx="148" cy="118" rx="34" ry="34" fill="#F0DFC8" />
-    <circle cx="92" cy="118" r="16" fill="#18202B" />
-    <circle cx="97" cy="112" r="6" fill="#FFFFFF" />
-    <circle cx="148" cy="118" r="16" fill="#18202B" />
-    <circle cx="153" cy="112" r="6" fill="#FFFFFF" />
-    <circle cx="92" cy="118" r="26" fill="none" stroke="#E5A93C" stroke-width="6" />
-    <circle cx="148" cy="118" r="26" fill="none" stroke="#E5A93C" stroke-width="6" />
-    <line x1="118" y1="118" x2="122" y2="118" stroke="#E5A93C" stroke-width="6" />
-    <path d="M 110 132 L 130 132 L 120 150 Z" fill="#E5A93C" /></svg><div class="plinth"></div></div><div class="critter " style="animation-delay:0.65s"><svg viewBox="40 30 220 246" aria-hidden="true"><ellipse cx="122" cy="264" rx="68" ry="12" fill="#080E16" opacity="0.4" />
-    <path d="M 164 218 C 228 228, 250 156, 224 114 C 194 128, 174 172, 152 204 Z" fill="#C95E2C" />
-    <path d="M 224 114 C 236 128, 238 148, 228 164 L 198 148 C 204 132, 214 120, 224 114 Z" fill="#F4E5CE" />
-    <ellipse cx="96" cy="256" rx="18" ry="10" fill="#231915" />
-    <ellipse cx="144" cy="256" rx="18" ry="10" fill="#231915" />
-    <path d="M 68 156 C 50 206, 68 258, 120 258 C 172 258, 190 206, 172 156 Z" fill="#D46A34" />
-    <path d="M 88 166 C 78 206, 88 248, 120 248 C 152 248, 162 206, 152 166 Z" fill="#F4E5CE" />
-    <path d="M 74 152 Q 120 174 166 152 L 170 168 Q 120 190 70 168 Z" fill="#E5A93C" />
-    <path d="M 68 104 L 54 34 L 112 78 Z" fill="#D46A34" />
-    <path d="M 72 94 L 64 50 L 98 80 Z" fill="#231915" />
-    <path d="M 172 104 L 186 34 L 128 78 Z" fill="#D46A34" />
-    <path d="M 168 94 L 176 50 L 142 80 Z" fill="#231915" />
-    <ellipse cx="120" cy="116" rx="64" ry="50" fill="#D46A34" />
-    <path d="M 56 122 Q 84 164 120 156 Q 156 164 184 122 Q 152 128 120 116 Q 88 128 56 122 Z" fill="#F4E5CE" />
-    <circle cx="94" cy="108" r="11" fill="#1C1410" />
-    <circle cx="98" cy="104" r="4" fill="#FFFFFF" />
-    <circle cx="146" cy="108" r="11" fill="#1C1410" />
-    <circle cx="150" cy="104" r="4" fill="#FFFFFF" />
-    <ellipse cx="120" cy="134" rx="10" ry="7" fill="#1C1410" /></svg><div class="plinth"></div></div><div class="critter lead" style="animation-delay:0.35s"><svg viewBox="50 185 310 485" aria-hidden="true"><ellipse cx="170" cy="655" rx="115" ry="20" fill="#060910" opacity="0.6" />
-      <path
-        d="M 240 525 C 330 535, 360 435, 330 380 C 305 360, 270 415, 215 485 Z"
-        fill="#9D4E24"
-      />
-      <path
-        d="M 245 520 C 315 530, 345 450, 320 400 C 295 385, 270 425, 225 485 Z"
-        fill="#C1693A"
-      />
-      <path
-        d="M 105 400 C 65 520, 95 640, 170 640 C 245 640, 275 520, 235 400 C 220 365, 120 365, 105 400 Z"
-        fill="#C1693A"
-      />
-      <ellipse cx="120" cy="638" rx="34" ry="18" fill="#9D4E24" />
-      <ellipse cx="220" cy="638" rx="34" ry="18" fill="#9D4E24" />
-      <path
-        d="M 125 425 C 100 510, 115 615, 170 615 C 225 615, 240 510, 215 425 C 200 385, 140 385, 125 425 Z"
-        fill="#F0D5B8"
-      />
-          <path d="M 90 425 C 65 470, 80 515, 105 515 C 120 515, 120 470, 108 425 Z" fill="#9D4E24" />
-          <path d="M 240 425 C 275 460, 270 510, 245 510 C 230 510, 220 470, 225 425 Z" fill="#C1693A" />
-          <circle cx="258" cy="495" r="14" fill="#9D4E24" /><g transform="translate(0,-10)"><ellipse cx="85" cy="265" rx="17" ry="20" fill="#9D4E24" transform="rotate(-15, 85, 265)" />
-        <ellipse cx="85" cy="265" rx="9" ry="13" fill="#F0D5B8" transform="rotate(-15, 85, 265)" />
-        <ellipse cx="255" cy="265" rx="17" ry="20" fill="#9D4E24" transform="rotate(15, 255, 265)" />
-        <ellipse cx="255" cy="265" rx="9" ry="13" fill="#F0D5B8" transform="rotate(15, 255, 265)" />
-        <path
-          d="M 92 285 C 82 350, 115 395, 170 395 C 225 395, 258 350, 248 285 C 240 205, 100 205, 92 285 Z"
-          fill="#C1693A"
-        />
-        <ellipse cx="170" cy="335" rx="46" ry="30" fill="#F0D5B8" />
-        <path
-          d="M 161 318 C 165 315, 175 315, 179 318 C 183 322, 173 331, 170 331 C 167 331, 157 322, 161 318 Z"
-          fill="#2D150B"
-        />
-            <path d="M 170 331 L 170 339" stroke="#2D150B" stroke-width="3" stroke-linecap="round" />
-            <path
-              d="M 155 341 C 162 346, 170 342, 170 339 C 170 342, 178 346, 185 341"
-              stroke="#2D150B"
-              stroke-width="3"
-              fill="none"
-              stroke-linecap="round"
-            />
-        <line x1="126" y1="334" x2="98" y2="330" stroke="#D3B796" stroke-width="2.2" stroke-linecap="round" />
-        <line x1="127" y1="341" x2="100" y2="343" stroke="#D3B796" stroke-width="2.2" stroke-linecap="round" />
-        <line x1="214" y1="334" x2="242" y2="330" stroke="#D3B796" stroke-width="2.2" stroke-linecap="round" />
-        <line x1="213" y1="341" x2="240" y2="343" stroke="#D3B796" stroke-width="2.2" stroke-linecap="round" />
-            <ellipse cx="132" cy="292" rx="16" ry="19" fill="#21120B" />
-            <circle cx="136" cy="287" r="6" fill="#FFFFFF" />
-            <circle cx="128" cy="299" r="2.8" fill="#FFFFFF" />
-            <ellipse cx="208" cy="292" rx="16" ry="19" fill="#21120B" />
-            <circle cx="212" cy="287" r="6" fill="#FFFFFF" />
-            <circle cx="204" cy="299" r="2.8" fill="#FFFFFF" />
-            <path d="M 120 266 C 130 262, 140 264, 144 268" stroke="#7C3B18" stroke-width="3.8" stroke-linecap="round" fill="none" />
-            <path d="M 196 268 C 200 264, 210 262, 220 266" stroke="#7C3B18" stroke-width="3.8" stroke-linecap="round" fill="none" /></g></svg><div class="plinth"></div></div><div class="critter " style="animation-delay:0.80s"><svg viewBox="36 55 216 221" aria-hidden="true"><ellipse cx="122" cy="264" rx="74" ry="12" fill="#080E16" opacity="0.4" />
-    <path d="M 164 218 C 218 228, 244 202, 232 178 C 218 162, 182 178, 158 202 Z" fill="#462B1E" />
-    <line x1="184" y1="204" x2="216" y2="188" stroke="#2D1B12" stroke-width="3" stroke-linecap="round" />
-    <line x1="194" y1="214" x2="226" y2="198" stroke="#2D1B12" stroke-width="3" stroke-linecap="round" />
-    <ellipse cx="94" cy="256" rx="22" ry="10" fill="#462B1E" />
-    <ellipse cx="146" cy="256" rx="22" ry="10" fill="#462B1E" />
-    <path d="M 56 150 C 40 206, 60 258, 120 258 C 180 258, 200 206, 184 150 Z" fill="#6F442C" />
-    <ellipse cx="120" cy="204" rx="46" ry="44" fill="#E6CAA8" />
-    <circle cx="72" cy="82" r="16" fill="#462B1E" />
-    <circle cx="168" cy="82" r="16" fill="#462B1E" />
-    <ellipse cx="120" cy="116" rx="60" ry="50" fill="#6F442C" />
-    <path d="M 68 92 A 52 38 0 0 1 172 92 Z" fill="#E5A93C" />
-    <rect x="60" y="88" width="120" height="12" rx="6" fill="#C48622" />
-    <ellipse cx="120" cy="134" rx="28" ry="18" fill="#E6CAA8" />
-    <rect x="111" y="142" width="8" height="12" rx="2" fill="#FFFFFF" />
-    <rect x="121" y="142" width="8" height="12" rx="2" fill="#FFFFFF" />
-    <ellipse cx="120" cy="126" rx="10" ry="7" fill="#2A170E" />
-    <circle cx="94" cy="110" r="10" fill="#1C1410" />
-    <circle cx="97" cy="106" r="3.5" fill="#FFFFFF" />
-    <circle cx="146" cy="110" r="10" fill="#1C1410" />
-    <circle cx="149" cy="106" r="3.5" fill="#FFFFFF" /></svg><div class="plinth"></div></div></div>
-    <div class="water"><svg viewBox="0 0 2400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q75 10 150 40 T300 40 Q375 10 450 40 T600 40 Q675 10 750 40 T900 40 Q975 10 1050 40 T1200 40 Q1275 10 1350 40 T1500 40 Q1575 10 1650 40 T1800 40 Q1875 10 1950 40 T2100 40 Q2175 10 2250 40 T2400 40 V90 H0Z" fill="#13212E" stroke="#7a6231" stroke-width="2"/></svg><svg viewBox="0 0 2400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q75 10 150 40 T300 40 Q375 10 450 40 T600 40 Q675 10 750 40 T900 40 Q975 10 1050 40 T1200 40 Q1275 10 1350 40 T1500 40 Q1575 10 1650 40 T1800 40 Q1875 10 1950 40 T2100 40 Q2175 10 2250 40 T2400 40 V90 H0Z" fill="#0A131C" stroke="#4d4530" stroke-width="2"/></svg></div>
-    <div class="fine"><strong>Sharpivo AI</strong> — Practical AI Workflows &amp; Tool Arbitrage.<br>&copy; 2026 Sharpivo Studio. All rights reserved. Built for builders.</div>
+    <div class="stage" id="footerStage"></div>
+    <div class="water">
+      <svg viewBox="0 0 2400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q75 10 150 40 T300 40 Q375 10 450 40 T600 40 Q675 10 750 40 T900 40 Q975 10 1050 40 T1200 40 Q1275 10 1350 40 T1500 40 Q1575 10 1650 40 T1800 40 Q1875 10 1950 40 T2100 40 Q2175 10 2250 40 T2400 40 V90 H0Z" fill="var(--wave-top-fill)" stroke="var(--wave-top-stroke)" stroke-width="2"/></svg>
+      <svg viewBox="0 0 2400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q75 10 150 40 T300 40 Q375 10 450 40 T600 40 Q675 10 750 40 T900 40 Q975 10 1050 40 T1200 40 Q1275 10 1350 40 T1500 40 Q1575 10 1650 40 T1800 40 Q1875 10 1950 40 T2100 40 Q2175 10 2250 40 T2400 40 V90 H0Z" fill="var(--wave-bot-fill)" stroke="var(--wave-bot-stroke)" stroke-width="2"/></svg>
+    </div>
+    <div class="fine" id="footerFine"><strong>Sharpivo AI</strong> — Practical AI Workflows &amp; Tool Arbitrage.<br>&copy; 2026 Sharpivo Studio &middot; Unified X: <strong>@sharpivohq</strong></div>
   </footer>
 
-  <!-- Scripts -->
+  <!-- App Logic -->
   <script>
+    const CHANNEL_META = {
+      ai: {
+        id: 'ai',
+        name: 'Sharpivo AI',
+        tag: 'AI',
+        pfp: './assets/sharpivo_pfp.svg',
+        favicon: './assets/sharpivo_pfp.svg',
+        title: 'Sharpivo AI — Builder Workflows & Automation Vault',
+        yt: 'https://youtube.com/@sharpivoai',
+        ig: 'https://instagram.com/sharpivoai',
+        x: 'https://x.com/sharpivohq',
+        heroHeadline: 'Production AI Workflows &amp; <br>Open-Source Alternatives',
+        heroRibbon: 'free builder resource vault',
+        leadHeading: '⚡️ The Sharpivo Dispatch',
+        leadDesc: 'Get 1 battle-tested AI workflow and automation blueprint delivered to your inbox every Sunday. Zero fluff, 100% builder signal.',
+        leadBtn: 'Get Free Workflows →',
+        heroCopy: 'Every tool, script, and prompt featured on <strong>@sharpivoai</strong>. Copy-paste code, download blueprints, and save 5+ hours every week.',
+        bridgePrompt: 'React internals &amp; code diffs?',
+        bridgeCta: 'Sharpivo Dev →',
+        bridgeAccent: '#818CF8',
+        vaultHeading: 'AI Vault',
+        vaultRibbon: 'every drop from @sharpivoai',
+        quickNavLabel: '🎬 LATEST AI DROPS:',
+        searchPlaceholder: 'Search AI tools & prompts...',
+        featuredBadge: '🔥 Latest Reel',
+        footerHeading: 'Comment FLOW',
+        footerRibbon: 'templates straight to your DMs',
+        footerHint: 'Watching on Instagram or YouTube? Comment <strong>"FLOW"</strong> on any Reel or Short to get templates sent directly to your DMs.',
+        footerFine: '<strong>Sharpivo AI</strong> — Practical AI Workflows &amp; Tool Arbitrage.<br>&copy; 2026 Sharpivo Studio &middot; Unified X: <strong>@sharpivohq</strong>',
+        confetti: ['#E5A93C', '#C1693A', '#F6EFE2', '#58B388']
+      },
+      dev: {
+        id: 'dev',
+        name: 'Sharpivo Dev',
+        tag: 'DEV',
+        pfp: './assets/sharpivo_dev_pfp.png',
+        favicon: './assets/sharpivo_dev_pfp.png',
+        title: 'Sharpivo Dev — Software Engineering Internals & Code Vault',
+        yt: 'https://youtube.com/@sharpivodev',
+        ig: 'https://instagram.com/sharpivodev',
+        x: 'https://x.com/sharpivohq',
+        heroHeadline: 'Software Engineering, <br>Visually Explained',
+        heroRibbon: 'free code &amp; internals vault',
+        leadHeading: '&lt;/&gt; The Sharpivo Dispatch',
+        leadDesc: 'Weekly visual engineering breakdowns and AI builder workflows delivered to your inbox. Zero fluff, pure signal.',
+        leadBtn: 'Get Weekly Breakdowns →',
+        heroCopy: 'Every code diff, diagram, and internals cheat sheet featured on <strong>@sharpivodev</strong>. Copy-paste snippets, save for PR reviews, and ship faster.',
+        bridgePrompt: 'AI workflows &amp; free tools?',
+        bridgeCta: 'Sharpivo AI →',
+        bridgeAccent: '#E5A93C',
+        vaultHeading: 'Dev Vault',
+        vaultRibbon: 'every breakdown from @sharpivodev',
+        quickNavLabel: '</> DEV BREAKDOWNS:',
+        searchPlaceholder: 'Search dev topics & code...',
+        featuredBadge: '⚡ Start Here',
+        footerHeading: 'Save &amp; Bookmark',
+        footerRibbon: 'code diffs &amp; diagrams for PR reviews',
+        footerHint: 'Every breakdown on <strong>@sharpivodev</strong> is standalone and screenshot-ready. Bookmark this Vault or follow along on YouTube, Instagram &amp; X (<strong>@sharpivohq</strong>).',
+        footerFine: '<strong>Sharpivo Dev</strong> — Software Engineering, Visually Explained.<br>&copy; 2026 Sharpivo Studio &middot; Unified X: <strong>@sharpivohq</strong>',
+        confetti: ['#818CF8', '#A5B4FC', '#34D399', '#F0F6FC']
+      }
+    };
+
+    const FALLBACK_AI = [
+      {
+        slug: 'antigravity',
+        postNumber: 1,
+        category: 'desktop-ai',
+        badgeCat: 'Desktop AI',
+        badgeType: 'Video #1 Drop',
+        badgeSavings: 'Saves $20–$200/mo',
+        keywords: 'antigravity google claude desktop free app workspace',
+        title: 'Google Antigravity App — Free Claude Desktop Alternative',
+        summary: 'Download the official Antigravity Desktop App ($0/mo Individual tier), drop in any folder, and connect Google Workspace.',
+        links: [{ label: '⬇️ Download Antigravity App (antigravity.google)', url: 'https://antigravity.google/download', primary: true }],
+        prompts: [],
+        quickRun: 'Install Antigravity App → Open Customizations → Marketplace.'
+      }
+    ];
+
+    const dropsByChannel = { ai: [], dev: [] };
+    let activeChannel = 'ai';
+    let activeCategory = 'all';
+    let dataLoaded = false;
+
     function escapeHtml(str) {
       return String(str)
         .replace(/&/g, '&amp;')
@@ -520,7 +756,19 @@ footer .leaf{animation-duration:11s}
         .replace(/"/g, '&quot;');
     }
 
-    function renderDropCard(drop, isLatest) {
+    function animateHeadingText(el, text) {
+      if (!el) return;
+      el.setAttribute('aria-label', text);
+      el.innerHTML = [...text].map((c, i) => `<span class="letter" aria-hidden="true" style="animation-delay:${i * 0.07}s">${c === ' ' ? '&nbsp;' : escapeHtml(c)}</span>`).join('');
+    }
+
+    function matchesDropQuery(drop, query) {
+      if (!query) return true;
+      const hay = `${drop.title || ''} ${drop.summary || ''} ${drop.keywords || ''} ${drop.slug || ''} ${drop.badgeCat || ''}`.toLowerCase();
+      return hay.includes(query);
+    }
+
+    function renderDropCard(drop, isFeatured, meta) {
       const linksHtml = (drop.links || []).map(l => `
         <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener" class="btn-action ${l.primary ? 'btn-primary-drop' : ''}">
           ${escapeHtml(l.label)}
@@ -530,12 +778,10 @@ footer .leaf{animation-duration:11s}
       const promptsHtml = (drop.prompts || []).map((p, idx) => {
         const pid = `dropPrompt_${drop.slug}_${idx}`;
         return `
-          <div class="snippet-box" style="margin-bottom: 12px;">
+          <div class="snippet-box">
             <div class="snippet-header">
               <span>${escapeHtml(p.title)}</span>
-              <button class="copy-btn" onclick="copyCode('${pid}', this)">
-                <span>Copy</span>
-              </button>
+              <button type="button" class="copy-btn" onclick="copyCode('${pid}', this)">Copy</button>
             </div>
             <pre><code id="${pid}">${escapeHtml(p.code)}</code></pre>
           </div>
@@ -543,180 +789,320 @@ footer .leaf{animation-duration:11s}
       }).join('');
 
       return `
-        <div class="card ${isLatest ? 'featured-drop' : ''}" id="${escapeHtml(drop.slug)}" data-category="${escapeHtml(drop.category || 'desktop-ai')}" data-keywords="${escapeHtml(drop.keywords || '')}">
+        <div class="card ${isFeatured ? 'featured-drop' : ''}" id="${escapeHtml(drop.slug)}" data-category="${escapeHtml(drop.category || 'general')}" data-keywords="${escapeHtml(drop.keywords || '')}">
           <div class="card-header">
             <div class="card-meta">
-              ${isLatest ? '<span class="badge-cat" style="background:var(--accent);color:#090A0F;">🔥 Latest Reel</span>' : ''}
+              ${isFeatured ? `<span class="badge-cat badge-featured">${escapeHtml(meta.featuredBadge)}</span>` : ''}
               <span class="badge-cat">${escapeHtml(drop.badgeCat || 'Video Drop')}</span>
               <span class="badge-type">${escapeHtml(drop.badgeType || ('Video #' + drop.postNumber))}</span>
               ${drop.badgeSavings ? `<span class="badge-savings">${escapeHtml(drop.badgeSavings)}</span>` : ''}
             </div>
-            <button class="copy-btn" onclick="copyShareLink('${escapeHtml(drop.slug)}', this)">Copy Direct Link</button>
+            <button type="button" class="copy-btn" onclick="copyShareLink('${escapeHtml(drop.slug)}', this)">Copy Direct Link</button>
           </div>
           <h3 class="card-title">${escapeHtml(drop.title)}</h3>
           <p class="card-desc">${escapeHtml(drop.summary)}</p>
-          ${linksHtml ? `<div style="display:flex; gap:12px; margin-bottom:16px; flex-wrap:wrap;">${linksHtml}</div>` : ''}
+          ${linksHtml ? `<div class="card-links">${linksHtml}</div>` : ''}
           ${promptsHtml}
-          ${drop.quickRun ? `<div style="font-size:0.85rem; color:var(--text-dim);">⚡️ <strong>Quick Setup:</strong> ${escapeHtml(drop.quickRun)}</div>` : ''}
+          ${drop.quickRun ? `<div class="quick-run">⚡️ <strong>Quick Setup:</strong> ${escapeHtml(drop.quickRun)}</div>` : ''}
         </div>
       `;
     }
 
-    function copyShareLink(slug, btn) {
-      const url = `${window.location.origin}${window.location.pathname}#${slug}`;
-      navigator.clipboard.writeText(url).then(() => {
-        const originalText = btn.innerText;
-        btn.innerText = 'Link Copied! ✓';
-        btn.classList.add('copied');
-        setTimeout(() => {
-          btn.innerText = originalText;
-          btn.classList.remove('copied');
-        }, 2000);
+    const revealer = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        revealer.unobserve(e.target);
+      }
+    }), { rootMargin: '0px 0px -30px 0px' });
+
+    function revealCards() {
+      document.querySelectorAll('#vaultGrid .card').forEach(c => {
+        c.classList.add('reveal');
+        const rect = c.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 1.15) {
+          c.classList.add('in');
+        } else {
+          revealer.observe(c);
+        }
       });
     }
 
-    function highlightHashTarget() {
-      const slug = (window.location.hash || '').replace(/^#/, '').trim();
-      document.querySelectorAll('.card.hash-target').forEach(el => el.classList.remove('hash-target'));
-      if (!slug) return;
-      const target = document.getElementById(slug);
-      if (target && target.classList.contains('card')) {
-        target.classList.add('hash-target');
-        setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
-      }
+    function attachPerches() {
+      const heroSvgs = [...document.querySelectorAll('#heroStage .critter svg')];
+      if (!heroSvgs.length) return;
+      document.querySelectorAll('#vaultGrid .card').forEach((card, i) => {
+        if (card.querySelector('.perch')) return;
+        const p = document.createElement('i');
+        p.className = 'perch';
+        p.appendChild(heroSvgs[i % heroSvgs.length].cloneNode(true));
+        p.addEventListener('click', () => triggerJump(p));
+        card.appendChild(p);
+      });
     }
 
-    async function loadDrops() {
-      const fallbackDrops = [
-        {
-          slug: 'antigravity',
-          postNumber: 1,
-          category: 'desktop-ai',
-          badgeCat: 'Desktop AI',
-          badgeType: 'Video #1 Drop',
-          badgeSavings: 'Saves $20–$200/mo',
-          keywords: 'antigravity google claude desktop free app workspace gmail drive docs sheets calendar scheduled tasks voice mode remote control',
-          title: 'Google Antigravity App — Free Claude Desktop Alternative',
-          summary: 'Download the official Antigravity Desktop App ($0/mo Individual tier), drop in any folder, connect Notion/GitHub/Google Workspace in Marketplace, and automate morning email & Monday calendar briefs.',
-          links: [
-            { label: '⬇️ Download Antigravity App (antigravity.google)', url: 'https://antigravity.google/download', primary: true },
-            { label: '💰 View Free $0/mo Individual Tier', url: 'https://antigravity.google/pricing', primary: false }
-          ],
-          prompts: [
-            {
-              title: '1. Connect Google Workspace & Morning Brief (Scheduled Task)',
-              code: 'Go to Customizations → Marketplace → Add Google Docs, Sheets, Drive, Calendar & Gmail.\n\nPrompt to save as a Daily 8:30 AM Automation:\n"Read my unread Gmail from the last 12 hours, group urgent client replies vs newsletters, check today\'s Google Calendar events, and give me a 5-bullet morning brief."'
-            },
-            {
-              title: '2. Messy Folder Organizer + PDF to Google Sheet',
-              code: 'Open your Downloads or Client folder inside Antigravity App and run:\n"Read every PDF invoice in this folder, extract vendor, date, and total amount into a clean summary spreadsheet, and organize the PDFs into subfolders by month."'
-            }
-          ],
-          quickRun: 'Install Antigravity App → Open Customizations → Marketplace → Add Google Workspace & partner tools.'
-        }
-      ];
+    function triggerJump(el) {
+      el.classList.remove('jump');
+      void el.offsetWidth;
+      el.classList.add('jump');
+      setTimeout(() => el.classList.remove('jump'), 850);
+    }
 
-      let drops = fallbackDrops;
-      try {
-        const res = await fetch('./data/drops.json', { cache: 'no-store' });
-        if (res.ok) {
-          const parsed = await res.json();
-          if (Array.isArray(parsed) && parsed.length > 0) drops = parsed;
-        }
-      } catch (_) {}
+    function applyChannelChrome(ch) {
+      const meta = CHANNEL_META[ch];
+      document.body.setAttribute('data-channel', ch);
+      document.title = meta.title;
 
+      const pfp = document.getElementById('brandPfp');
+      if (pfp) { pfp.src = meta.pfp; pfp.style.display = ''; }
+      const fav = document.getElementById('siteFavicon');
+      if (fav) fav.href = meta.favicon;
+      const brandHome = document.getElementById('brandHomeLink');
+      if (brandHome) brandHome.href = `#${ch}`;
+      const brandTag = document.getElementById('brandTag');
+      if (brandTag) brandTag.textContent = meta.tag;
+
+      document.querySelectorAll('.ch-tab').forEach(tab => {
+        const isActive = tab.getAttribute('data-target') === ch;
+        tab.classList.toggle('active', isActive);
+        tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+
+      const yt = document.getElementById('linkYt');
+      const ig = document.getElementById('linkIg');
+      const x = document.getElementById('linkX');
+      if (yt) yt.href = meta.yt;
+      if (ig) ig.href = meta.ig;
+      if (x) x.href = meta.x;
+
+      document.getElementById('heroHeadline').innerHTML = meta.heroHeadline;
+      document.getElementById('heroRibbon').innerHTML = meta.heroRibbon;
+      document.getElementById('leadHeading').innerHTML = meta.leadHeading;
+      document.getElementById('leadDesc').textContent = meta.leadDesc;
+      const subBtn = document.getElementById('sub-btn');
+      if (subBtn && !subBtn.disabled) subBtn.textContent = meta.leadBtn;
+      document.getElementById('heroCopy').innerHTML = meta.heroCopy;
+
+      const bridge = document.getElementById('channelBridge');
+      if (bridge) {
+        bridge.style.setProperty('--bridge-accent', meta.bridgeAccent);
+        bridge.innerHTML = `<span>${meta.bridgePrompt}</span><span class="bridge-accent">${meta.bridgeCta}</span>`;
+      }
+
+      animateHeadingText(document.getElementById('vaultHeading'), meta.vaultHeading);
+      document.getElementById('vaultRibbon').textContent = meta.vaultRibbon;
+      document.getElementById('quickNavLabel').textContent = meta.quickNavLabel;
+      document.getElementById('searchInput').placeholder = meta.searchPlaceholder;
+
+      animateHeadingText(document.getElementById('footerHeading'), meta.footerHeading.replace('&amp;', '&'));
+      document.getElementById('footerRibbon').innerHTML = meta.footerRibbon;
+      document.getElementById('footerHint').innerHTML = meta.footerHint;
+      document.getElementById('footerFine').innerHTML = meta.footerFine;
+    }
+
+    function renderActiveChannelDrops(targetSlug) {
+      const meta = CHANNEL_META[activeChannel];
+      const drops = dropsByChannel[activeChannel] || [];
       const anchor = document.getElementById('dynamicDropsAnchor');
       const quickNav = document.getElementById('dropsQuickNav');
       const quickLinks = document.getElementById('dropsQuickLinks');
+      const filterPills = document.getElementById('filterPills');
+
       if (anchor) {
-        anchor.innerHTML = drops.map((d, idx) => renderDropCard(d, idx === 0)).join('');
-      }
-      if (quickNav && quickLinks && drops.length > 0) {
-        quickLinks.innerHTML = drops.map((d, idx) => `
-          <a href="#${escapeHtml(d.slug)}" class="drop-chip">
-            ${idx === 0 ? '🔥' : '#' + d.postNumber} ${escapeHtml(d.slug.replace(/-/g, ' '))}
-          </a>
-        `).join('');
-        quickNav.style.display = 'flex';
+        anchor.innerHTML = drops.map((d, idx) => renderDropCard(d, idx === 0, meta)).join('');
       }
 
-      const filterPills = document.getElementById('filterPills');
+      if (quickNav && quickLinks) {
+        if (drops.length > 0) {
+          quickLinks.innerHTML = drops.map((d, idx) => `
+            <a href="#${escapeHtml(d.slug)}" class="drop-chip">
+              ${idx === 0 ? (activeChannel === 'dev' ? '⚡' : '🔥') : '#' + escapeHtml(d.postNumber)} ${escapeHtml((d.slug || '').replace(/-/g, ' '))}
+            </a>
+          `).join('');
+          quickNav.style.display = 'flex';
+        } else {
+          quickNav.style.display = 'none';
+        }
+      }
+
       if (filterPills) {
         const categories = [];
         const seen = new Set();
         drops.forEach(d => {
-          const cat = d.category || 'desktop-ai';
+          const cat = d.category || 'general';
           if (!seen.has(cat)) {
             seen.add(cat);
             categories.push({ id: cat, label: d.badgeCat || cat });
           }
         });
         filterPills.innerHTML = [
-          `<button class="pill active" id="allPill" onclick="setCategory('all', this)">All (${drops.length})</button>`,
-          ...categories.map(c => `<button class="pill" onclick="setCategory('${escapeHtml(c.id)}', this)">${escapeHtml(c.label)}</button>`)
+          `<button type="button" class="pill active" onclick="setCategory('all', this)">All (${drops.length})</button>`,
+          ...categories.map(c => `<button type="button" class="pill" onclick="setCategory('${escapeHtml(c.id)}', this)">${escapeHtml(c.label)}</button>`)
         ].join('');
       }
+
+      activeCategory = 'all';
+      document.getElementById('searchInput').value = '';
+      const emptyState = document.getElementById('emptyState');
+      if (emptyState) emptyState.style.display = 'none';
+
+      attachPerches();
       revealCards();
-      highlightHashTarget();
+
+      if (targetSlug) {
+        highlightCard(targetSlug);
+      }
     }
 
-    const revealer = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('in'); revealer.unobserve(e.target); }
-    }), { rootMargin: '0px 0px -40px 0px' });
-    function revealCards() {
-      document.querySelectorAll('#vaultGrid .card').forEach(c => { c.classList.add('reveal'); revealer.observe(c); });
+    function highlightCard(slug) {
+      document.querySelectorAll('.card.hash-target').forEach(el => el.classList.remove('hash-target'));
+      if (!slug) return;
+      const target = document.getElementById(slug);
+      if (target && target.classList.contains('card')) {
+        target.classList.add('in', 'hash-target');
+        setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+      }
     }
-    const pauser = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('paused', !e.isIntersecting)));
-    document.querySelectorAll('.scene').forEach(s => pauser.observe(s));
-    addEventListener('scroll', () => {
-      const max = document.documentElement.scrollHeight - innerHeight;
-      document.getElementById('progress').style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-    }, { passive: true });
 
-    window.addEventListener('hashchange', highlightHashTarget);
-    document.addEventListener('DOMContentLoaded', loadDrops);
+    function switchChannel(ch, opts = {}) {
+      if (ch !== 'ai' && ch !== 'dev') ch = 'ai';
+      const changed = ch !== activeChannel || opts.force;
+      activeChannel = ch;
+      applyChannelChrome(ch);
 
-    let activeCategory = 'all';
+      if (changed) {
+        renderActiveChannelDrops(opts.targetSlug || null);
+      } else if (opts.targetSlug) {
+        highlightCard(opts.targetSlug);
+      }
+
+      if (opts.updateHash) {
+        history.replaceState(null, '', `#${ch}`);
+        if (opts.searchQuery) {
+          const input = document.getElementById('searchInput');
+          input.value = opts.searchQuery;
+          filterWorkflows();
+          document.getElementById('vaultSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (!opts.targetSlug && window.scrollY > 560) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+    }
+
+    function resolveHash(rawHash) {
+      const token = (rawHash || '').replace(/^#/, '').trim();
+      if (token === 'dev') return { channel: 'dev', targetSlug: null };
+      if (token === 'ai') return { channel: 'ai', targetSlug: null };
+      if (token) {
+        if ((dropsByChannel.dev || []).some(d => d.slug === token)) return { channel: 'dev', targetSlug: token };
+        if ((dropsByChannel.ai || []).some(d => d.slug === token)) return { channel: 'ai', targetSlug: token };
+      }
+      const param = new URLSearchParams(window.location.search).get('channel');
+      if (param === 'dev' || param === 'ai') return { channel: param, targetSlug: null };
+      return { channel: 'ai', targetSlug: null };
+    }
 
     function setCategory(cat, el) {
       activeCategory = cat;
       document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
-      el.classList.add('active');
+      if (el) el.classList.add('active');
+      filterWorkflows();
+    }
+
+    function clearSearchAndFilter() {
+      document.getElementById('searchInput').value = '';
+      activeCategory = 'all';
+      const firstPill = document.querySelector('#filterPills .pill');
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      if (firstPill) firstPill.classList.add('active');
       filterWorkflows();
     }
 
     function filterWorkflows() {
       const query = document.getElementById('searchInput').value.toLowerCase().trim();
       const cards = document.querySelectorAll('#vaultGrid .card');
+      let visibleCount = 0;
 
       cards.forEach(card => {
         const cat = card.getAttribute('data-category');
-        const keywords = card.getAttribute('data-keywords') || '';
+        const keywords = (card.getAttribute('data-keywords') || '').toLowerCase();
         const title = card.querySelector('.card-title').innerText.toLowerCase();
         const desc = card.querySelector('.card-desc').innerText.toLowerCase();
 
         const matchesCategory = (activeCategory === 'all' || cat === activeCategory);
-        const matchesQuery = !query || title.includes(query) || desc.includes(query) || keywords.includes(query);
+        const matchesQuery = !query || title.includes(query) || desc.includes(query) || keywords.includes(query) || card.id.toLowerCase().includes(query);
 
         if (matchesCategory && matchesQuery) {
           card.style.display = 'block';
+          card.classList.add('in');
+          visibleCount += 1;
         } else {
           card.style.display = 'none';
         }
       });
+
+      const emptyState = document.getElementById('emptyState');
+      if (!emptyState) return;
+      if (visibleCount === 0) {
+        const other = activeChannel === 'ai' ? 'dev' : 'ai';
+        const otherMeta = CHANNEL_META[other];
+        const otherMatches = (dropsByChannel[other] || []).filter(d => matchesDropQuery(d, query)).length;
+        const safeQ = escapeHtml(query);
+        emptyState.innerHTML = `
+          <h3>No matches in ${escapeHtml(CHANNEL_META[activeChannel].name)}</h3>
+          <p>${query ? `Nothing matched <strong>"${safeQ}"</strong> here.` : 'No drops match this category filter yet.'}${otherMatches > 0 ? ` Found <strong>${otherMatches}</strong> matching ${otherMatches === 1 ? 'drop' : 'drops'} in ${escapeHtml(otherMeta.name)}.` : ''}</p>
+          <div class="empty-actions">
+            <button type="button" class="btn-action" onclick="clearSearchAndFilter()">Clear Search</button>
+            ${otherMatches > 0 ? `<button type="button" class="btn-action btn-primary-drop" data-switch-other="${other}" id="switchOtherBtn">Search ${escapeHtml(otherMeta.name)} (${otherMatches}) →</button>` : ''}
+          </div>
+        `;
+        const switchBtn = document.getElementById('switchOtherBtn');
+        if (switchBtn) {
+          switchBtn.addEventListener('click', () => switchChannel(other, { updateHash: true, searchQuery: query }));
+        }
+        emptyState.style.display = 'flex';
+      } else {
+        emptyState.style.display = 'none';
+      }
     }
 
-    function copyCode(elementId, btn) {
-      const code = document.getElementById(elementId).innerText;
-      navigator.clipboard.writeText(code).then(() => {
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      ta.remove();
+    }
+
+    function copyTextWithFeedback(text, btn, doneLabel) {
+      const onDone = () => {
         const originalText = btn.innerText;
-        btn.innerText = 'Copied! ✓';
+        btn.innerText = doneLabel;
         btn.classList.add('copied');
         setTimeout(() => {
           btn.innerText = originalText;
           btn.classList.remove('copied');
         }, 2000);
-      });
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(onDone).catch(() => { fallbackCopy(text); onDone(); });
+      } else {
+        fallbackCopy(text);
+        onDone();
+      }
+    }
+
+    function copyShareLink(slug, btn) {
+      const url = `${window.location.origin}${window.location.pathname}#${slug}`;
+      copyTextWithFeedback(url, btn, 'Link Copied! ✓');
+    }
+
+    function copyCode(elementId, btn) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      copyTextWithFeedback(el.innerText, btn, 'Copied! ✓');
     }
 
     async function handleSubscribe(e) {
@@ -762,72 +1148,105 @@ footer .leaf{animation-duration:11s}
         btn.textContent = originalText;
       }
     }
+
+    async function loadAllDrops() {
+      const [aiRes, devRes] = await Promise.allSettled([
+        fetch('./data/ai_drops.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null),
+        fetch('./data/dev_drops.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null)
+      ]);
+
+      const aiData = aiRes.status === 'fulfilled' && Array.isArray(aiRes.value) && aiRes.value.length > 0 ? aiRes.value : FALLBACK_AI;
+      const devData = devRes.status === 'fulfilled' && Array.isArray(devRes.value) ? devRes.value : [];
+
+      dropsByChannel.ai = aiData;
+      dropsByChannel.dev = devData;
+      dataLoaded = true;
+
+      document.getElementById('countAi').textContent = String(aiData.length);
+      document.getElementById('countDev').textContent = String(devData.length);
+
+      const initial = resolveHash(window.location.hash);
+      switchChannel(initial.channel, { force: true, targetSlug: initial.targetSlug });
+    }
+
+    window.addEventListener('hashchange', () => {
+      if (!dataLoaded) return;
+      const target = resolveHash(window.location.hash);
+      switchChannel(target.channel, { targetSlug: target.targetSlug });
+    });
+
+    document.addEventListener('DOMContentLoaded', loadAllDrops);
   </script>
+
+  <!-- Ambient World, Footer Crew Clone, Scroll Runner & Confetti -->
   <script>
     (() => {
       const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const rand = (a, b) => a + Math.random() * (b - a);
       const add = (parent, cls, style) => {
         const el = document.createElement('i');
-        el.className = cls; el.style.cssText = style || '';
-        parent.appendChild(el); return el;
+        el.className = cls;
+        el.style.cssText = style || '';
+        parent.appendChild(el);
+        return el;
       };
+
+      // Clone hero woodland crew cleanly into footer (avoids duplicating 100 lines of SVG)
+      const heroStage = document.getElementById('heroStage');
+      const footerStage = document.getElementById('footerStage');
+      if (heroStage && footerStage) {
+        footerStage.innerHTML = heroStage.innerHTML;
+      }
+
       const hero = document.querySelector('.hero');
       for (let i = 0; i < 3; i++) add(hero, 'shoot', `left:${rand(0, 60)}%;top:${rand(4, 30)}%;animation-delay:${i * 2.3}s`);
       for (let i = 0; i < 12; i++) add(hero, 'fly', `left:${rand(3, 95)}%;top:${rand(45, 92)}%;animation-delay:-${rand(0, 8)}s`);
 
       const sky = document.querySelector('.ambient');
-      add(sky, 'arch l'); add(sky, 'arch r');
-      [['4%', 90, 0], ['9%', 190, -1.5], ['89%', 150, -.7], ['94%', 70, -2.4]].forEach(([x, len, d]) =>
+      add(sky, 'arch l');
+      add(sky, 'arch r');
+      [['4%', 90, 0], ['9%', 190, -1.5], ['89%', 150, -0.7], ['94%', 70, -2.4]].forEach(([x, len, d]) =>
         add(sky, 'lantern', `left:${x};--len:${len}px;animation-delay:${d}s`));
       for (let i = 0; i < 3; i++) add(sky, 'cloud', `top:${14 + i * 27}%;animation-duration:${38 + i * 14}s;animation-delay:-${i * 17}s`);
       const few = innerWidth < 640 ? 9 : 20;
       for (let i = 0; i < few; i++) add(sky, 'leaf', `left:${rand(0, 97)}%;animation-duration:${rand(7, 15)}s;animation-delay:-${rand(0, 15)}s`);
 
-      document.querySelectorAll('.section-head h2, footer h2').forEach(h => {
-        const text = h.textContent;
-        h.setAttribute('aria-label', text);
-        h.innerHTML = [...text].map((c, i) => `<span class="letter" aria-hidden="true" style="animation-delay:${i * .08}s">${c}</span>`).join('');
-      });
+      document.querySelectorAll('.critter').forEach(c => c.addEventListener('click', () => triggerJump(c)));
 
-      const art = [...document.querySelectorAll('.hero .critter svg')];
-      const jump = el => { el.classList.remove('jump'); void el.offsetWidth; el.classList.add('jump'); setTimeout(() => el.classList.remove('jump'), 850); };
-      document.querySelectorAll('.critter').forEach(c => c.addEventListener('click', () => jump(c)));
+      const pauser = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('paused', !e.isIntersecting)));
+      document.querySelectorAll('.scene').forEach(s => pauser.observe(s));
 
-      new MutationObserver(() => {
-        document.querySelectorAll('#vaultGrid .card').forEach((card, i) => {
-          if (card.querySelector('.perch')) return;
-          const p = add(card, 'perch');
-          p.appendChild(art[i % art.length].cloneNode(true));
-          p.addEventListener('click', () => jump(p));
-        });
-      }).observe(document.getElementById('vaultGrid'), { childList: true, subtree: true });
-
+      // Progress bar & scroll-linked otter runner (automatically inherits Dev indigo gear via CSS)
+      const art = [...document.querySelectorAll('#heroStage .critter svg')];
       const runner = add(document.body, 'runner');
-      runner.appendChild(art[2].cloneNode(true));
+      if (art[2]) runner.appendChild(art[2].cloneNode(true));
       let last = scrollY, stop;
-      const move = () => {
+      const onScroll = () => {
         const max = document.documentElement.scrollHeight - innerHeight;
-        const x = (max > 0 ? scrollY / max : 0) * (document.documentElement.clientWidth - runner.offsetWidth);
+        const pct = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+        document.getElementById('progress').style.transform = `scaleX(${pct})`;
+        const x = pct * (document.documentElement.clientWidth - runner.offsetWidth);
         runner.style.transform = `translateX(${x}px) scaleX(${scrollY < last ? -1 : 1})`;
         last = scrollY;
         runner.classList.add('running');
-        clearTimeout(stop); stop = setTimeout(() => runner.classList.remove('running'), 180);
+        clearTimeout(stop);
+        stop = setTimeout(() => runner.classList.remove('running'), 180);
       };
-      addEventListener('scroll', move, { passive: true });
+      addEventListener('scroll', onScroll, { passive: true });
 
       const burst = (x, y) => {
         if (calm) return;
-        const colors = ['#E5A93C', '#C1693A', '#F6EFE2', '#58B388'];
-        for (let i = 0; i < 26; i++) {
-          const bit = add(document.body, 'confetti', `left:${x}px;top:${y}px;background:${colors[i % 4]}`);
-          bit.animate([{ transform: 'none', opacity: 1 },
-            { transform: `translate(${rand(-130, 130)}px,${rand(-140, 90)}px) rotate(${rand(-540, 540)}deg)`, opacity: 0 }],
-            { duration: rand(600, 1100), easing: 'cubic-bezier(.15,.7,.3,1)' }).onfinish = () => bit.remove();
+        const colors = (CHANNEL_META[activeChannel] || CHANNEL_META.ai).confetti;
+        for (let i = 0; i < 24; i++) {
+          const bit = add(document.body, 'confetti', `left:${x}px;top:${y}px;background:${colors[i % colors.length]}`);
+          bit.animate(
+            [{ transform: 'none', opacity: 1 }, { transform: `translate(${rand(-130, 130)}px,${rand(-140, 90)}px) rotate(${rand(-540, 540)}deg)`, opacity: 0 }],
+            { duration: rand(600, 1100), easing: 'cubic-bezier(.15,.7,.3,1)' }
+          ).onfinish = () => bit.remove();
         }
       };
       addEventListener('click', e => {
-        const b = e.target.closest('.copy-btn, .btn-action, .lead-btn, .pill');
+        const b = e.target.closest('.copy-btn, .btn-action, .lead-btn, .pill, .ch-tab');
         if (b) burst(e.clientX, e.clientY);
       });
     })();

@@ -1,0 +1,113 @@
+[
+  {
+    "slug": "react-class-vs-element",
+    "postNumber": 1,
+    "category": "react-internals",
+    "badgeCat": "React Internals",
+    "badgeType": "Dev #1 Drop",
+    "badgeSavings": "Avoid Subtree Remount",
+    "keywords": "react performance reconciliation element type swap div aside classname toggle react.memo unmount remount state refs videoplayer mobilelayout desktoplayout pr review",
+    "title": "Why Swapping Element Types Kills React Performance",
+    "summary": "Swapping <div> for <aside> — or MobileLayout for DesktopLayout — changes element.type. React checks key, type, and props on every render: when type doesn't match, it unmounts the entire subtree, runs cleanups, wipes state & refs, destroys DOM nodes, and remounts from zero. Keep one element type and toggle className instead.",
+    "links": [
+      {
+        "label": "📘 React Docs: Preserving and Resetting State",
+        "url": "https://react.dev/learn/preserving-and-resetting-state",
+        "primary": true
+      },
+      {
+        "label": "⚛️ React Docs: React.memo",
+        "url": "https://react.dev/reference/react/memo"
+      }
+    ],
+    "prompts": [
+      {
+        "title": "1. Bad vs. Good Diff — Element Swap vs. className Toggle",
+        "code": "// BAD — type flips between \"div\" and \"aside\" → FULL SUBTREE TEARDOWN\nfunction PlayerCard({ isPinned }) {\n  if (isPinned) {\n    return (\n      <aside className=\"player pinned\">\n        <VideoPlayer />   {/* Unmounted! State, refs & playback wiped */}\n      </aside>\n    );\n  }\n  return (\n    <div className=\"player\">\n      <VideoPlayer />\n    </div>\n  );\n}\n\n// GOOD — same element type (\"div\") → PATCH ONLY className IN PLACE\nconst VideoPlayer = React.memo(function VideoPlayer() {\n  return /* heavy player UI */;\n});\n\nfunction PlayerCard({ isPinned }) {\n  return (\n    <div className={isPinned ? \"player pinned\" : \"player\"}>\n      <VideoPlayer />     {/* DOM node kept · props unchanged → skipped */}\n    </div>\n  );\n}"
+      },
+      {
+        "title": "2. The Sneaky Wrapper Trap (Function Reference Swap)",
+        "code": "// BAD — even if BOTH components return <div>, React compares function\n// references BEFORE calling them (MobileLayout !== DesktopLayout).\nconst Layout = isMobile ? MobileLayout : DesktopLayout;\nreturn (\n  <Layout>\n    <VideoPlayer />       {/* Still unmounted & wiped on resize! */}\n  </Layout>\n);\n\n// GOOD — render ONE stable wrapper & pass layout mode as a prop\nreturn (\n  <Layout mode={isMobile ? \"mobile\" : \"desktop\"}>\n    <VideoPlayer />\n  </Layout>\n);"
+      },
+      {
+        "title": "3. PR Review Checklist (3-Step React Check)",
+        "code": "1. Does a ternary/if branch swap the outer HTML tag (<div> ↔ <aside>/<section>)?\n   → Unify to one tag and toggle className or data-* attributes.\n2. Does a conditional pick between two component functions (<Layout /> = A : B)?\n   → Same trap: React compares function identity before calling either one.\n3. Heavy child inside a frequently toggling wrapper?\n   → Wrap the child in React.memo (and keep props referentially stable)."
+      }
+    ],
+    "quickRun": "Keep element.type identical across renders → mutate className/props instead of swapping tags or wrapper functions → memoize expensive children."
+  },
+  {
+    "slug": "react-vdom-diffing",
+    "postNumber": 2,
+    "category": "react-internals",
+    "badgeCat": "React Internals",
+    "badgeType": "Dev #2 Drop",
+    "badgeSavings": "O(n³) → O(n) Heuristics",
+    "keywords": "react virtual dom diffing reconciliation algorithm o(n) o(n3) heuristic element type props patch list keys index key reorder frontend interview",
+    "title": "How React Virtual DOM Diffing Works — O(n³) to O(n)",
+    "summary": "General tree edit distance takes O(n³) — 1,000 nodes would need ~1 billion comparisons and freeze the frame. React gets linear O(n) reconciliation with 3 pragmatic heuristics: tear down on different element type, patch changed props in place on same type, and match list siblings using stable keys.",
+    "links": [
+      {
+        "label": "📘 React Docs: Rendering Lists & Keys",
+        "url": "https://react.dev/learn/rendering-lists",
+        "primary": true
+      },
+      {
+        "label": "⚛️ Legacy Reference: Reconciliation Heuristics",
+        "url": "https://legacy.reactjs.org/docs/reconciliation.html"
+      }
+    ],
+    "prompts": [
+      {
+        "title": "1. Saveable Cheat Sheet — The 3 O(n) Diffing Rules",
+        "code": "RULE 01 · DIFFERENT TYPE       <div> ≠ <section>\n  → Unmount old subtree, wipe state & refs, mount new subtree fresh.\n\nRULE 02 · SAME TYPE            className: \"a\" → \"b\"\n  → Keep DOM node & state alive, patch ONLY changed attributes in place.\n\nRULE 03 · LIST KEYS            key={item.id}\n  → No key (or index key) shifts indices & mutates every row on prepend.\n  → Stable ID key matches existing nodes & inserts only the new row."
+      },
+      {
+        "title": "2. List Keys Diff — Prepending an Item (Bad vs. Good)",
+        "code": "// BAD — no key (or key={index}) on a list that prepends/reorders\n// Before: [\"Alice\", \"Bob\"]  →  After: [\"Zoe\", \"Alice\", \"Bob\"]\n// React sees index 0 changed Alice→Zoe, index 1 changed Bob→Alice, creates Bob!\n{users.map((u, idx) => (\n  <UserRow key={idx} user={u} />   // Mutates every row + scrambles input state\n))}\n\n// GOOD — stable, unique ID key tied to the record\n{users.map((u) => (\n  <UserRow key={u.id} user={u} />  // Reuses Alice & Bob · inserts ONLY Zoe\n))}"
+      },
+      {
+        "title": "3. Why O(n³) Breaks 60fps Budgets",
+        "code": "• 60fps frame budget:  16.6 ms\n• 1,000 nodes @ O(n³): ~1,000,000,000 ops (instant main-thread stall)\n• 1,000 nodes @ O(n):  ~1,000 level-by-level checks (minimal DOM patches)"
+      }
+    ],
+    "quickRun": "Level-by-level tree walk → same type patches changed props only → always use stable IDs for dynamic list keys (never array index when order changes)."
+  },
+  {
+    "slug": "react-fiber",
+    "postNumber": 3,
+    "category": "react-internals",
+    "badgeCat": "React Internals",
+    "badgeType": "Dev #3 Drop",
+    "badgeSavings": "5ms Yield · Zero Torn UI",
+    "keywords": "react fiber architecture reconciler linked list child sibling return alternate double buffer render phase commit phase 5ms scheduler shouldyieldtohost interruptible rendering",
+    "title": "React Fiber Explained — Interruptible Rendering & Double Buffering",
+    "summary": "Before Fiber, recursive rendering locked the JavaScript call stack until the whole tree finished — freezing clicks and dropping frames. Fiber turns every component into a plain object linked via child, sibling, and return pointers so an iterative loop can pause every ~5ms, yield to urgent user input, and flush one atomic Commit Phase with zero torn UI.",
+    "links": [
+      {
+        "label": "📘 Lin Clark's Fiber Architecture (GitHub Notes)",
+        "url": "https://github.com/acdlite/react-fiber-architecture",
+        "primary": true
+      },
+      {
+        "label": "⚛️ React Docs: Render and Commit",
+        "url": "https://react.dev/learn/render-and-commit"
+      }
+    ],
+    "prompts": [
+      {
+        "title": "1. Core Fiber Node Shape (Linked-List Unit of Work)",
+        "code": "const fiberNode = {\n  tag: \"FunctionComponent\",\n  type: Feed,               // HTML tag string or component function\n  key: null,\n\n  // Singly linked-list tree traversal (no recursive call stack!)\n  child: firstChildFiber,   // First nested child\n  sibling: nextSibling,     // Next peer at same level\n  return: parentFiber,      // Parent to climb back up to\n\n  // Double buffering link between Current (on-screen) & WorkInProgress\n  alternate: currentFiber,\n  pendingProps: { /* next */ },\n  memoizedState: { /* hooks linked list */ },\n};"
+      },
+      {
+        "title": "2. Saveable Blueprint — Render Phase vs. Commit Phase",
+        "code": "┌──────────────────────────┐    ┌──────────────────────────┐\n│ RENDER PHASE             │    │ COMMIT PHASE             │\n│ (Off-screen WIP tree)    │───▶│ (Real DOM flush)         │\n├──────────────────────────┤    ├──────────────────────────┤\n│ • Interruptible (~5ms)   │    │ • Synchronous (atomic)   │\n│ • Can pause/resume/abort │    │ • Cannot be interrupted  │\n│ • ZERO DOM mutations     │    │ • Flips root.current ptr │\n│ • Yields to clicks/keys  │    │ • Runs layout effects    │\n└──────────────────────────┘    └──────────────────────────┘\nResult: Urgent input paints immediately · ZERO torn UI frames."
+      },
+      {
+        "title": "3. Cooperative Work Loop (5ms Time Slicing)",
+        "code": "function workLoopConcurrent() {\n  // Processes one Fiber unit at a time — pauses as soon as frame budget hits ~5ms\n  while (workInProgress !== null && !shouldYieldToHost()) {\n    performUnitOfWork(workInProgress);\n  }\n}\n// High-priority click/typing (SyncLane) preempts background transitions,\n// paints first, then resumes or discards stale work-in-progress nodes."
+      }
+    ],
+    "quickRun": "Fiber replaces recursion with a child/sibling/return linked list → yields every ~5ms in Render Phase → swaps alternate root pointer atomically in Commit Phase."
+  }
+]
