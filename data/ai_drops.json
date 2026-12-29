@@ -1,5 +1,46 @@
 [
   {
+    "slug": "voicestudio-free",
+    "postNumber": 15,
+    "category": "local-ai",
+    "badgeCat": "Local AI",
+    "badgeType": "Video #15 Drop",
+    "badgeSavings": "$22/mo → $0/mo · 136.7K★",
+    "keywords": "voicestudio elevenlabs alternative free open source local voice cloning video dubbing voice design offline kittentts moss-tts voxcpm2 commercial ok cpu ai voice",
+    "title": "VoiceStudio — Free Local ElevenLabs Alternative (Commercial OK Guide)",
+    "summary": "ElevenLabs charges $22/mo — VoiceStudio (136.7K★, AGPL-3.0) runs voice cloning, synced video dubbing, and 646-language prompt voice design completely offline on your own machine. Includes one-line installers, the default OmniVoice non-commercial license note, free Commercial OK swaps (including CPU realtime options), and an anti-lag checklist.",
+    "links": [
+      {
+        "label": "🌐 Official Site (voicestudio.sh)",
+        "url": "https://voicestudio.sh/",
+        "primary": true
+      },
+      {
+        "label": "⭐ GitHub Repo (136.7K★, AGPL-3.0)",
+        "url": "https://github.com/debpalash/VoiceStudio"
+      },
+      {
+        "label": "⬇️ Latest Releases (Win / Mac / Linux / Android)",
+        "url": "https://github.com/debpalash/VoiceStudio/releases/latest"
+      }
+    ],
+    "prompts": [
+      {
+        "title": "1. One-Line Install Commands",
+        "code": "# macOS (Apple Silicon) / Linux\ncurl -fsSL https://voicestudio.sh/install | sh\n\n# Windows PowerShell\nirm https://voicestudio.sh/install.ps1 | iex\n\n# macOS Homebrew\nbrew tap debpalash/tap && brew trust --cask debpalash/tap/voicestudio && brew install --cask debpalash/tap/voicestudio"
+      },
+      {
+        "title": "2. Commercial OK Model Swaps (CPU & GPU Tiers)",
+        "code": "⚠️ DEFAULT MODEL CATCH:\n• k2-fsa/OmniVoice (2.40 GB) weights are CC-BY-NC (non-commercial).\n  Check Settings → Models before paid client work.\n\n✅ FREE COMMERCIAL OK SWAPS (inside Settings → Models):\n• KittenTTS      —  81.9 MB  · English, 8 voices, CPU realtime\n• MOSS-TTS-Nano  — 409.6 MB  · 20 langs, 48 kHz, CPU realtime\n• VoxCPM2        —   5.00 GB · 30 langs, studio 48 kHz, voice design\n• CosyVoice 3    —   9.80 GB · Apache-2.0\n• GPT-SoVITS     —   2.00 GB · MIT"
+      },
+      {
+        "title": "3. Hardware Floor & Anti-Lag Checklist",
+        "code": "• No GPU / older laptop: stick to KittenTTS (81.9 MB) or MOSS-TTS-Nano (409.6 MB)\n• Heavy cloning / dubbing: plan 16 GB RAM + 8–24 GB VRAM\n• Anti-lag fix: Settings → Performance → verify CUDA (NVIDIA) or MPS (Apple Silicon) is active\n• First cold load takes ~8s (normal)\n• Intel Macs run the UI only (connect to a remote backend)\n• Save reference transcripts on cloning profiles to skip repeated ASR passes\n• Responsible use: clone voices only with explicit permission"
+      }
+    ],
+    "quickRun": "Install via voicestudio.sh/install → Settings → Models → pick KittenTTS (CPU) or MOSS-TTS-Nano (CPU, 20 langs) for free commercial use."
+  },
+  {
     "slug": "agent-browser-guide",
     "postNumber": 13,
     "category": "ai-engineering",
