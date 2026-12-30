@@ -1,5 +1,50 @@
 [
   {
+    "slug": "umber-finch",
+    "postNumber": 17,
+    "category": "desktop-ai",
+    "badgeCat": "Desktop AI",
+    "badgeType": "Video #17 Drop",
+    "badgeSavings": "10-Sec Audit · Free",
+    "keywords": "umber finch claude desktop anthropic spyware data collection hidden file glistening summit verification 20.3155.2 20.10192.1 privacy check script claude code telemetry opt out",
+    "title": "Claude Desktop Hidden File (Umber Finch) — Free Audit Script & Clean Versions",
+    "summary": "Did Claude Desktop's removed Umber Finch device check run on your machine? Get the free read-only offline Python checker (no network calls), clean Claude Desktop version thresholds (updated Dec 30 for Glistening Summit), the verified fact-check vs. spyware rumor, and Claude Code CLI telemetry opt-out flags.",
+    "links": [
+      {
+        "label": "🔍 Offline Checker: LayoutXML/Umber-Finch-check",
+        "url": "https://github.com/LayoutXML/Umber-Finch-check",
+        "primary": true
+      },
+      {
+        "label": "📄 Official Anthropic Statement (Dec 2026)",
+        "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+      },
+      {
+        "label": "🔬 LiteLoaderCC Technical Report (incl. Dec 30 Update)",
+        "url": "https://github.com/LiteLoaderCC/claude-risk-control-report"
+      }
+    ],
+    "prompts": [
+      {
+        "title": "1. Free Read-Only Local Check (Mac · Win · Linux)",
+        "code": "# Requires Python 3.9+ — read-only, zero network calls\ngit clone https://github.com/LayoutXML/Umber-Finch-check.git\ncd Umber-Finch-check\npython3 umber_finch_check.py\n\n# Windows (if python3 isn't mapped)\npy umber_finch_check.py\n\n# WHAT THE RESULTS MEAN:\n• No trace  → No local logs/records found (note: logs rotate)\n• Started   → umber-finch.json exists (asked server for permission; does NOT prove it ran)\n• Activated → Worker forked after server sent decryption key\n• Ran       → umber-finch-3.json saved after server accepted a report\n\n⚠️ Privacy tip: do NOT publicly upload raw umber-finch*.json files (they can contain keys / account ID hashes)."
+      },
+      {
+        "title": "2. Clean Claude Desktop Versions (Verified Dec 30, 2026)",
+        "code": "✅ LATEST CHANNEL:     >= 20.10192.1  (Umber Finch + Glistening Summit both gone)\n✅ STABLE CHANNEL:     >= 20.3155.2   (Umber Finch removed; Glistening Summit was off by default)\n✅ STAGGERED CHANNEL:  >= 19.39161.8  (Clean build)\n✅ LINUX (apt):        sudo apt update && sudo apt upgrade\n📱 MOBILE:             iOS & Android tests disabled; removal updates rolling out\n\n🛡️ EXCLUDED FROM UMBER FINCH:\n• Team, Enterprise, API accounts, Claude Code CLI & Claude for Government\n• Note: personal accounts used on a work machine could still have been included"
+      },
+      {
+        "title": "3. Fact-Check Summary (Rumor vs. Primary Evidence)",
+        "code": "• WHAT IT WAS: Encrypted resources/umber-finch.bin (255 KB in 20.3155.1), unlocked via a server-sent AES-256-GCM grant key into a 61.7 KB WebAssembly module.\n• WHAT IT COULD CHECK: 26 checks in 1 live capture; 153 native queries / 136 JSON fields in an offline lab harness (hardware/TPM IDs, BitLocker, antivirus, proxy ports, hosts edits, loaded DLLs, and a 5-second mouse/key EVENT COUNT).\n• WHAT IT DID NOT DO: Did NOT read your chats, documents, or typed keystrokes (confirmed by both LiteLoaderCC and Anthropic).\n• ANTHROPIC'S ADMISSION: Ran Dec 15–27 on <10% of personal accounts, admitted the code was \"broader than the test required,\" disabled it globally, and says collected data is being deleted.\n• DEC 30 UPDATE (Glistening Summit / cai_glistening_summit): Web-side SendBrowserReport was switched off in 20.3155.2 and removed completely in 20.10192.0 / 20.10192.1 (macOS 20.10767.0). Bundled web code still includes Sift config."
+      },
+      {
+        "title": "4. Claude Code CLI — Optional Telemetry Opt-Out Flags",
+        "code": "# Add to your shell profile (~/.bashrc / ~/.zshrc) to stop first-party events & GrowthBook:\nexport DISABLE_TELEMETRY=1\nexport DO_NOT_TRACK=1\nexport CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1\nexport DISABLE_ERROR_REPORTING=1\nexport DISABLE_GROWTHBOOK=1\n\n# IMPORTANT GOTCHAS (from LiteLoaderCC Chapter 3):\n• Any non-empty value counts as enabled — even \"0\". Unset to re-enable.\n• Setting ANTHROPIC_BASE_URL alone does NOT stop telemetry to api.anthropic.com.\n• These flags do NOT strip device_id / account_uuid / cwd / Git context from model requests."
+      }
+    ],
+    "quickRun": "Clone LayoutXML/Umber-Finch-check → run python3 umber_finch_check.py → update Claude Desktop to >= 20.10192.1 (Latest) or >= 20.3155.2 (Stable), or sudo apt upgrade on Linux."
+  },
+  {
     "slug": "voicestudio-free",
     "postNumber": 15,
     "category": "local-ai",
